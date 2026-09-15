@@ -35,7 +35,7 @@ export function LeaderboardRow({ c, showTrend, gridCols, locked = false }: { c: 
       <div className="cell cell-sector">
         <SectorPills sectorIds={c.sectors} />
       </div>
-      <div className="cell cell-elo" aria-label="Points">
+      <div className="cell cell-elo" aria-label="Aura">
         <span className="elo-num">{Math.round(c.effElo)}</span>
       </div>
       {showTrend && (

@@ -88,7 +88,7 @@ export function ChartScreen({ state }: { state: StoreState }) {
 
   return (
     <div className="chart-screen">
-      <section className="card chart-card" aria-label="Points history chart">
+      <section className="card chart-card" aria-label="Aura history chart">
         {selected.length === 0 ? (
           <div className="chart-empty">
             <p>No companies selected.</p>
@@ -142,7 +142,7 @@ export function ChartScreen({ state }: { state: StoreState }) {
                 <div className="wsector">{c.sectors.map(s => sectorLabel[s] ?? s).slice(0, 1).join('')}</div>
               </div>
               <div className="wval">
-                <div className="welo" aria-label="Points">{c.elo.toFixed(0)}</div>
+                <div className="welo" aria-label="Aura">{c.elo.toFixed(0)}</div>
                 <TrendArrow value={c.delta24h} />
               </div>
               <button className="wremove" aria-label={`Remove ${c.name}`} onClick={() => remove(id)}>×</button>
@@ -166,7 +166,7 @@ export function ChartScreen({ state }: { state: StoreState }) {
                     <button onClick={() => add(c.id)}>
                       <Logo company={c} size={18} />
                       <span>{c.name}</span>
-                      <span className="wadd-elo" aria-label="Points">{c.elo.toFixed(0)}</span>
+                      <span className="wadd-elo" aria-label="Aura">{c.elo.toFixed(0)}</span>
                     </button>
                   </li>
                 ))}
@@ -332,11 +332,11 @@ function PrestigeChart({ series, state, range }: { series: Series[]; state: Stor
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Points history for ${names.join(', ')}, ${range}`}
+        aria-label={`Aura history for ${names.join(', ')}, ${range}`}
         onPointerMove={onMove}
         onPointerLeave={() => setHoverTs(null)}
       >
-        {/* gridlines + y labels (Points values) */}
+        {/* gridlines + y labels (Aura values) */}
         {geo.yTicks.map((_, i) => {
           const gy = PAD.t + PH * (1 - i / 4);
           return (
@@ -405,8 +405,8 @@ function PrestigeChart({ series, state, range }: { series: Series[]; state: Stor
 
       {/* screen-reader data table */}
       <table className="sr-only">
-        <caption>Points history, {range}</caption>
-        <thead><tr><th>Company</th><th>Points</th></tr></thead>
+        <caption>Aura history, {range}</caption>
+        <thead><tr><th>Company</th><th>Aura</th></tr></thead>
         <tbody>
           {series.map(s => (
             <tr key={s.companyId}>

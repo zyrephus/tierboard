@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "How Rankings Work",
   description:
-    "TierBoard ranks companies with the Bradley-Terry model, distilling thousands of anonymous head-to-head votes into a single strength score. Learn how matchups become Points.",
+    "TierBoard ranks companies with the Bradley-Terry model, distilling thousands of anonymous head-to-head votes into a single strength score. Learn how matchups become Aura.",
 };
 
 export default function MethodologyPage() {
@@ -83,11 +83,11 @@ export default function MethodologyPage() {
             every pair. Higher strength = more likely to win any given matchup.
           </p>
           <p className="method-body">
-            That strength maps to the displayed <strong>Points</strong>:
+            That strength maps to the displayed <strong>Aura</strong>:
           </p>
           <div className="method-formula">
             <span className="method-mono method-formula-text">
-              Points = 1500 + 120 × log₁₀(p)
+              Aura = 1500 + 120 × log₁₀(p)
             </span>
           </div>
           <p className="method-body">
@@ -130,7 +130,7 @@ export default function MethodologyPage() {
             Bradley-Terry is a <strong>global fit</strong>. It doesn't replay
             the log chronologically but rather solves for the single set of strength
             values that best explains all votes simultaneously. The same votes,
-            in any order, always produce the same Points for every company.
+            in any order, always produce the same Aura for every company.
           </p>
           <div className="method-callout method-callout-trust">
             <span className="method-callout-label">KEY PROPERTY</span>
@@ -147,7 +147,7 @@ export default function MethodologyPage() {
           <p className="method-body">
             Rankings update <strong>hourly</strong>. Every vote is logged
             immediately, but the solver runs as a single batch — one full
-            recompute of the Points for all companies from all votes. The
+            recompute of the Aura for all companies from all votes. The
             displayed index reflects the last completed recompute, not an
             instant per-vote tally.
           </p>
