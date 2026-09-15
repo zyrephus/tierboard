@@ -20,6 +20,7 @@ export const SECTORS: Sector[] = [
   { id: 'creative',label: 'Creative',  tint: 'oklch(0.95 0.04 70)',  fg: 'oklch(0.42 0.13 70)' },
   { id: 'commerce',label: 'Commerce',  tint: 'oklch(0.95 0.04 130)', fg: 'oklch(0.42 0.14 130)' },
   { id: 'travel',  label: 'Travel',    tint: 'oklch(0.95 0.03 235)', fg: 'oklch(0.4 0.13 235)' },
+  { id: 'education',label: 'Education', tint: 'oklch(0.95 0.03 305)', fg: 'oklch(0.42 0.16 305)' },
 ];
 
 export const COHORTS: Cohort[] = [
