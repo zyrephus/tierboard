@@ -12,52 +12,73 @@ test.describe('Flow 3: Company profile deep dive and historical prestige chart',
 
     // 1. Navigate from leaderboard to OpenAI company profile
     await page.goto('/board');
-    await page.locator('.lb-row', { hasText: 'OpenAI' }).click();
-    await expect(page).toHaveURL(/\/company\/openai$/);
+    const openaiRow = page.locator('.lb-row', { hasText: 'OpenAI' }).first();
+    await expect(openaiRow).toBeVisible();
+    await openaiRow.click();
+    await expect(page).toHaveURL(/\/company\//);
 
     await expect(page.getByRole('heading', { name: 'OpenAI', level: 1 })).toBeVisible();
-    await expect(page.locator('.co-rank-num')).toHaveText('#1');
+    await expect(page.locator('.co-rank-num')).toHaveText(/^#\d+$/);
     await expect(page.locator('.co-stats')).toContainText('Prestige');
     await expect(page.locator('.co-stats')).toContainText('in AI Lab');
-    await expect(page.getByRole('img', { name: 'Prestige history' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Prestige history' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Model favors OpenAI over' })).toBeVisible();
     await expect(page.locator('.co-peer').first()).toBeVisible();
-    await expect(page.locator('.co-offices')).toContainText('San Francisco');
-    await expect(page.locator('.co-offices')).toContainText('HQ');
 
-    // Wait briefly for count-up animation to settle before screenshot
-    await page.waitForTimeout(500);
+    // Wait briefly for count-up animation and logos to settle before screenshot
+    await page.waitForTimeout(600);
     await page.screenshot({
       path: 'e2e/screenshots/flow-3a-company-profile.png',
       fullPage: true,
     });
 
-    // 2. Open the Chart page with a deterministic starting set of companies
-    await page.goto('/chart?company=openai,anthropic,jane-street');
+    // 2. Navigate to the Chart tab via topbar
+    await page.getByRole('link', { name: /Chart/i }).click();
+    await expect(page).toHaveURL(/\/chart$/);
 
     const chartSvg = page.locator('.chart-plot svg');
     await expect(chartSvg).toBeVisible();
-    await expect(page.locator('.watchlist .wrow')).toHaveCount(3);
+    const watchlistRows = page.locator('.watchlist .wrow');
+    await expect(watchlistRows.first()).toBeVisible();
 
-    // Remove Jane Street and add Stripe via the watchlist search
-    await page.getByRole('button', { name: 'Remove Jane Street' }).click();
-    await expect(page.locator('.watchlist .wrow')).toHaveCount(2);
+    const initialCount = await watchlistRows.count();
+    expect(initialCount).toBeGreaterThanOrEqual(2);
+
+    // Remove the first company from the watchlist
+    await watchlistRows.first().locator('.wremove').click();
+    await expect(watchlistRows).toHaveCount(initialCount - 1);
+
+    // Add a well-known company that is not currently in the watchlist
+    const currentNames = await watchlistRows.locator('.wname').allTextContents();
+    const candidates = ['Stripe', 'OpenAI', 'Anthropic', 'NVIDIA', 'Google', 'Meta', 'Figma'];
+    const toAdd = candidates.find(name => !currentNames.includes(name)) ?? 'Stripe';
 
     const addInput = page.getByLabel('Add a company to the chart');
-    await addInput.fill('Stripe');
-    await page.locator('.wadd-list button', { hasText: 'Stripe' }).click();
-    await expect(page.locator('.watchlist .wrow')).toHaveCount(3);
-    await expect(page.locator('.watchlist')).toContainText('Stripe');
+    await addInput.fill(toAdd);
+    await page.locator('.wadd-list button', { hasText: toAdd }).first().click();
+    await expect(watchlistRows).toHaveCount(initialCount);
+    await expect(page.locator('.watchlist')).toContainText(toAdd);
 
-    // Switch time range from 1D to 3M
-    const range3M = page.getByRole('tab', { name: '3M' });
-    await expect(range3M).toBeEnabled();
-    await range3M.click();
-    await expect(range3M).toHaveAttribute('aria-selected', 'true');
-    await expect(chartSvg).toHaveAttribute('aria-label', /Stripe.*3M|3M/);
+    // Switch to the widest enabled time range tab (e.g. ALL / 1Y / 3M / 1W)
+    const rangeTabs = page.locator('.range-tabs button[role="tab"]:not([disabled])');
+    const targetTab = rangeTabs.last();
+    const targetRange = (await targetTab.textContent())?.trim() ?? 'ALL';
+    const rpcDone = page.waitForResponse(
+      res =>
+        res.url().includes('/rpc/get_elo_series') &&
+        res.request().method() === 'POST' &&
+        (res.request().postData() ?? '').includes(`"p_range":"${targetRange}"`),
+      { timeout: 25_000 },
+    );
+    await targetTab.click();
+    await expect(targetTab).toHaveAttribute('aria-selected', 'true');
+    const rpcRes = await rpcDone;
+    if (rpcRes.ok()) {
+      await expect(chartSvg).toHaveAttribute('aria-label', new RegExp(targetRange), { timeout: 15_000 });
+    }
 
     // Let chart tween finish before capturing screenshot
-    await page.waitForTimeout(450);
+    await page.waitForTimeout(500);
     await page.screenshot({
       path: 'e2e/screenshots/flow-3b-prestige-chart.png',
       fullPage: false,

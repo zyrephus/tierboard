@@ -59,7 +59,10 @@ npm start
 
 ### End-to-end tests (Playwright)
 
-End-to-end tests live in `e2e/` and run against the local Next.js app using Playwright. `playwright.config.ts` starts the local dev server automatically and the tests intercept Supabase and API routes via `e2e/fixtures/mockApi.ts`, so the suite runs deterministically without a `.env.local` file or live Supabase project.
+End-to-end tests live in `e2e/` and run against the local Next.js app using Playwright. `playwright.config.ts` starts the local dev server automatically:
+
+- **With `.env.local` present**: tests read live company data, logos, and history from Supabase while still intercepting write routes (`/api/vote`, `/api/suggest`) so tests never mutate the database.
+- **Without `.env.local` (or with `PLAYWRIGHT_MOCK_API=1`)**: `e2e/fixtures/mockApi.ts` intercepts both Supabase reads and API writes with deterministic fixtures, so the suite runs offline and in CI without credentials.
 
 Install the Playwright Chromium browser once after `npm ci`:
 

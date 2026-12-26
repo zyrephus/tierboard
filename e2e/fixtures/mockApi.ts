@@ -1,5 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { SECTORS } from '../../lib/data';
+
+export function isLiveReadsMode(): boolean {
+  if (process.env.PLAYWRIGHT_MOCK_API === '1') return false;
+  return (
+    fs.existsSync(path.resolve(process.cwd(), '.env.local')) ||
+    Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL)
+  );
+}
 
 export interface MockCompanyRow {
   id: string;
@@ -324,64 +334,69 @@ export interface MockApiHandle {
 export async function mockTierboardApi(page: Page): Promise<MockApiHandle> {
   const votes: RecordedVote[] = [];
   const suggestions: RecordedSuggestion[] = [];
+  const liveReads = isLiveReadsMode();
 
-  // Intercept Supabase REST queries
-  await page.route('**/rest/v1/companies*', async route => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(MOCK_COMPANIES),
+  // Only mock Supabase read endpoints when no local Supabase env is configured
+  // (or PLAYWRIGHT_MOCK_API=1 is explicitly set). Write endpoints (/api/vote,
+  // /api/suggest) are always intercepted so tests never mutate a live database.
+  if (!liveReads) {
+    await page.route('**/rest/v1/companies*', async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(MOCK_COMPANIES),
+      });
     });
-  });
 
-  await page.route('**/rest/v1/sectors*', async route => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(SECTORS),
+    await page.route('**/rest/v1/sectors*', async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(SECTORS),
+      });
     });
-  });
 
-  await page.route('**/rest/v1/company_offices*', async route => {
-    const url = new URL(route.request().url());
-    const eqParam = url.searchParams.get('company_id') ?? '';
-    const companyId = eqParam.replace(/^eq\./, '');
-    const offices = MOCK_OFFICES[companyId] ?? [
-      { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
-    ];
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(offices),
+    await page.route('**/rest/v1/company_offices*', async route => {
+      const url = new URL(route.request().url());
+      const eqParam = url.searchParams.get('company_id') ?? '';
+      const companyId = eqParam.replace(/^eq\./, '');
+      const offices = MOCK_OFFICES[companyId] ?? [
+        { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
+      ];
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(offices),
+      });
     });
-  });
 
-  await page.route('**/rest/v1/elo_snapshots*', async route => {
-    const earliest = new Date(Date.now() - 120 * 86_400_000).toISOString();
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([{ t: earliest }]),
+    await page.route('**/rest/v1/elo_snapshots*', async route => {
+      const earliest = new Date(Date.now() - 120 * 86_400_000).toISOString();
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([{ t: earliest }]),
+      });
     });
-  });
 
-  await page.route('**/rest/v1/rpc/get_elo_series*', async route => {
-    let body: { p_company_ids?: string[]; p_range?: string } = {};
-    try {
-      body = route.request().postDataJSON() ?? {};
-    } catch {
-      body = {};
-    }
-    const ids = Array.isArray(body.p_company_ids) ? body.p_company_ids : [];
-    const range = typeof body.p_range === 'string' ? body.p_range : '1D';
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(buildSeries(ids, range)),
+    await page.route('**/rest/v1/rpc/get_elo_series*', async route => {
+      let body: { p_company_ids?: string[]; p_range?: string } = {};
+      try {
+        body = route.request().postDataJSON() ?? {};
+      } catch {
+        body = {};
+      }
+      const ids = Array.isArray(body.p_company_ids) ? body.p_company_ids : [];
+      const range = typeof body.p_range === 'string' ? body.p_range : '1D';
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(buildSeries(ids, range)),
+      });
     });
-  });
+  }
 
-  // Intercept Next.js API routes
+  // Always intercept Next.js write API routes so tests never pollute a live DB
   await page.route('**/api/vote', async route => {
     const payload = route.request().postDataJSON() as RecordedVote;
     votes.push(payload);
