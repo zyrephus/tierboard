@@ -55,4 +55,44 @@ npm run build
 npm start
 ```
 
-The repository also includes database tests under `supabase/tests/database/`; they require a suitably configured Supabase database and its existing schema. There is no npm test or lint script currently defined.
+## Testing
+
+### End-to-end tests (Playwright)
+
+End-to-end tests live in `e2e/` and run against the local Next.js app using Playwright. `playwright.config.ts` starts the local dev server automatically and the tests intercept Supabase and API routes via `e2e/fixtures/mockApi.ts`, so the suite runs deterministically without a `.env.local` file or live Supabase project.
+
+Install the Playwright Chromium browser once after `npm ci`:
+
+```sh
+npx playwright install chromium
+```
+
+Run the E2E suite:
+
+```sh
+# Run all E2E tests headless
+npm run test:e2e
+
+# Run with a visible browser window
+npm run test:e2e:headed
+
+# Open Playwright's interactive UI runner
+npm run test:e2e:ui
+
+# Run a single test file
+npx playwright test e2e/voting-gauntlet.spec.ts
+
+# Open the last HTML test report
+npm run test:e2e:report
+```
+
+Covered core user flows (screenshots are written to `e2e/screenshots/`):
+
+- `e2e/voting-gauntlet.spec.ts` — Pairwise voting, gauntlet reigning-champion streak, matchup skipping, and unlocking the 3-vote leaderboard gate.
+- `e2e/leaderboard-suggest.spec.ts` — Leaderboard 3-vote gate, search, sector filtering, column sorting, and submitting a missing-company suggestion.
+- `e2e/company-and-chart.spec.ts` — Navigating from the board to a company profile (stats, prestige history, peer win probabilities, offices) and comparing companies across time ranges on the historical chart.
+
+### Unit and database tests
+
+- Pure logic tests in `lib/company.test.ts` and `lib/gauntlet.test.ts` use Node's built-in test runner (`node --experimental-strip-types --test lib/company.test.ts lib/gauntlet.test.ts` on Node 22.6–22.17, or `node --test ...` on Node 22.18+).
+- Database tests under `supabase/tests/database/` require a suitably configured Supabase database and its existing schema.

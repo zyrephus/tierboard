@@ -1,0 +1,406 @@
+import type { Page } from '@playwright/test';
+import { SECTORS } from '../../lib/data';
+
+export interface MockCompanyRow {
+  id: string;
+  name: string;
+  tagline: string;
+  logo_url: string | null;
+  website_url: string | null;
+  elo: number;
+  starting_elo: number;
+  votes: number;
+  wins: number;
+  losses: number;
+  delta_24h: number;
+  games: number;
+  index_se: number;
+  company_sectors: { sector_id: string }[];
+}
+
+export const MOCK_COMPANIES: MockCompanyRow[] = [
+  {
+    id: 'openai',
+    name: 'OpenAI',
+    tagline: 'Frontier AI research and deployment lab behind GPT and o-series models.',
+    logo_url: null,
+    website_url: 'https://openai.com',
+    elo: 1920,
+    starting_elo: 1840,
+    votes: 4820,
+    wins: 3120,
+    losses: 1700,
+    delta_24h: 14,
+    games: 2410,
+    index_se: 6.2,
+    company_sectors: [{ sector_id: 'ai' }],
+  },
+  {
+    id: 'anthropic',
+    name: 'Anthropic',
+    tagline: 'AI safety and research company building reliable, steerable Claude models.',
+    logo_url: null,
+    website_url: 'https://anthropic.com',
+    elo: 1905,
+    starting_elo: 1810,
+    votes: 4510,
+    wins: 2890,
+    losses: 1620,
+    delta_24h: 19,
+    games: 2255,
+    index_se: 6.5,
+    company_sectors: [{ sector_id: 'ai' }],
+  },
+  {
+    id: 'jane-street',
+    name: 'Jane Street',
+    tagline: 'Quantitative trading firm and global liquidity provider built on OCaml.',
+    logo_url: null,
+    website_url: 'https://janestreet.com',
+    elo: 1890,
+    starting_elo: 1875,
+    votes: 5120,
+    wins: 3340,
+    losses: 1780,
+    delta_24h: 6,
+    games: 2560,
+    index_se: 5.9,
+    company_sectors: [{ sector_id: 'quant' }],
+  },
+  {
+    id: 'citadel',
+    name: 'Citadel',
+    tagline: 'Multi-strategy alternative investment manager and market maker.',
+    logo_url: null,
+    website_url: 'https://citadel.com',
+    elo: 1855,
+    starting_elo: 1860,
+    votes: 4100,
+    wins: 2480,
+    losses: 1620,
+    delta_24h: -4,
+    games: 2050,
+    index_se: 6.8,
+    company_sectors: [{ sector_id: 'quant' }],
+  },
+  {
+    id: 'stripe',
+    name: 'Stripe',
+    tagline: 'Programmable financial infrastructure and payments APIs for the internet.',
+    logo_url: null,
+    website_url: 'https://stripe.com',
+    elo: 1810,
+    starting_elo: 1790,
+    votes: 3980,
+    wins: 2290,
+    losses: 1690,
+    delta_24h: 8,
+    games: 1990,
+    index_se: 7.0,
+    company_sectors: [{ sector_id: 'fintech' }, { sector_id: 'unicorn' }],
+  },
+  {
+    id: 'nvidia',
+    name: 'NVIDIA',
+    tagline: 'Accelerated computing, GPUs, and CUDA powering modern AI infrastructure.',
+    logo_url: null,
+    website_url: 'https://nvidia.com',
+    elo: 1795,
+    starting_elo: 1740,
+    votes: 4450,
+    wins: 2510,
+    losses: 1940,
+    delta_24h: 11,
+    games: 2225,
+    index_se: 6.7,
+    company_sectors: [{ sector_id: 'hardware' }, { sector_id: 'ai' }],
+  },
+  {
+    id: 'deepmind',
+    name: 'Google DeepMind',
+    tagline: 'AI research laboratory behind AlphaFold, Gemini, and reinforcement learning.',
+    logo_url: null,
+    website_url: 'https://deepmind.google',
+    elo: 1780,
+    starting_elo: 1775,
+    votes: 3650,
+    wins: 2040,
+    losses: 1610,
+    delta_24h: 3,
+    games: 1825,
+    index_se: 7.4,
+    company_sectors: [{ sector_id: 'ai' }, { sector_id: 'bigtech' }],
+  },
+  {
+    id: 'hudson-river',
+    name: 'Hudson River Trading',
+    tagline: 'Algorithmic trading firm combining scientific research and low-latency systems.',
+    logo_url: null,
+    website_url: 'https://hudsonrivertrading.com',
+    elo: 1755,
+    starting_elo: 1760,
+    votes: 3210,
+    wins: 1720,
+    losses: 1490,
+    delta_24h: -2,
+    games: 1605,
+    index_se: 7.8,
+    company_sectors: [{ sector_id: 'quant' }],
+  },
+  {
+    id: 'meta',
+    name: 'Meta',
+    tagline: 'Social platforms, open-weights AI research, and global-scale infrastructure.',
+    logo_url: null,
+    website_url: 'https://meta.com',
+    elo: 1720,
+    starting_elo: 1745,
+    votes: 4320,
+    wins: 2180,
+    losses: 2140,
+    delta_24h: -7,
+    games: 2160,
+    index_se: 6.9,
+    company_sectors: [{ sector_id: 'bigtech' }],
+  },
+  {
+    id: 'google',
+    name: 'Google',
+    tagline: 'Search, cloud, Android, and foundational distributed systems at global scale.',
+    logo_url: null,
+    website_url: 'https://google.com',
+    elo: 1705,
+    starting_elo: 1720,
+    votes: 4610,
+    wins: 2290,
+    losses: 2320,
+    delta_24h: -3,
+    games: 2305,
+    index_se: 6.6,
+    company_sectors: [{ sector_id: 'bigtech' }],
+  },
+  {
+    id: 'anduril',
+    name: 'Anduril',
+    tagline: 'Autonomous defense systems, Lattice OS, and next-generation aerospace.',
+    logo_url: null,
+    website_url: 'https://anduril.com',
+    elo: 1680,
+    starting_elo: 1640,
+    votes: 2890,
+    wins: 1410,
+    losses: 1480,
+    delta_24h: 12,
+    games: 1445,
+    index_se: 8.1,
+    company_sectors: [{ sector_id: 'defense' }, { sector_id: 'unicorn' }],
+  },
+  {
+    id: 'vercel',
+    name: 'Vercel',
+    tagline: 'Frontend cloud platform and creators of Next.js.',
+    logo_url: null,
+    website_url: 'https://vercel.com',
+    elo: 1650,
+    starting_elo: 1630,
+    votes: 2440,
+    wins: 1120,
+    losses: 1320,
+    delta_24h: 5,
+    games: 1220,
+    index_se: 8.5,
+    company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'startup' }],
+  },
+  {
+    id: 'figma',
+    name: 'Figma',
+    tagline: 'Collaborative browser-based interface design and prototyping platform.',
+    logo_url: null,
+    website_url: 'https://figma.com',
+    elo: 1630,
+    starting_elo: 1620,
+    votes: 2780,
+    wins: 1260,
+    losses: 1520,
+    delta_24h: 2,
+    games: 1390,
+    index_se: 8.3,
+    company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'unicorn' }],
+  },
+  {
+    id: 'linear',
+    name: 'Linear',
+    tagline: 'High-craft issue tracking and product planning for software teams.',
+    logo_url: null,
+    website_url: 'https://linear.app',
+    elo: 1610,
+    starting_elo: 1585,
+    votes: 2150,
+    wins: 980,
+    losses: 1170,
+    delta_24h: 9,
+    games: 1075,
+    index_se: 8.9,
+    company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'startup' }],
+  },
+];
+
+const MOCK_OFFICES: Record<string, { city: string; region: string | null; country: string; is_hq: boolean }[]> = {
+  openai: [
+    { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
+    { city: 'New York', region: 'NY', country: 'US', is_hq: false },
+    { city: 'London', region: null, country: 'UK', is_hq: false },
+    { city: 'Dublin', region: null, country: 'IE', is_hq: false },
+  ],
+  anthropic: [
+    { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
+    { city: 'New York', region: 'NY', country: 'US', is_hq: false },
+    { city: 'London', region: null, country: 'UK', is_hq: false },
+  ],
+  stripe: [
+    { city: 'South San Francisco', region: 'CA', country: 'US', is_hq: true },
+    { city: 'Dublin', region: null, country: 'IE', is_hq: false },
+    { city: 'Seattle', region: 'WA', country: 'US', is_hq: false },
+  ],
+};
+
+const RANGE_HOURS: Record<string, number> = {
+  '1D': 24,
+  '1W': 24 * 7,
+  '3M': 24 * 90,
+  '1Y': 24 * 120,
+  ALL: 24 * 120,
+};
+
+function buildSeries(companyIds: string[], range: string) {
+  const now = Date.now();
+  const totalHours = RANGE_HOURS[range] ?? 24;
+  const steps = 18;
+  const rows: { company_id: string; t: string; elo: number }[] = [];
+
+  for (const id of companyIds) {
+    const company = MOCK_COMPANIES.find(c => c.id === id);
+    if (!company) continue;
+    const base = company.starting_elo;
+    const end = company.elo;
+    const seed = id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+
+    for (let i = 0; i <= steps; i++) {
+      const frac = i / steps;
+      const ts = now - (1 - frac) * totalHours * 3_600_000;
+      const wave = Math.sin(frac * Math.PI * 2 + seed) * 12;
+      const elo = Math.round((base + (end - base) * frac + (i === steps ? 0 : wave)) * 10) / 10;
+      rows.push({
+        company_id: id,
+        t: new Date(ts).toISOString(),
+        elo,
+      });
+    }
+  }
+  return rows;
+}
+
+export interface RecordedVote {
+  winnerId: string;
+  loserId: string;
+  cohort: string;
+  sessionId: string;
+  source: string | null;
+}
+
+export interface RecordedSuggestion {
+  type: string;
+  companyName: string;
+  tagline?: string;
+  sectors: string[];
+  tagAction?: string;
+}
+
+export interface MockApiHandle {
+  votes: RecordedVote[];
+  suggestions: RecordedSuggestion[];
+}
+
+export async function mockTierboardApi(page: Page): Promise<MockApiHandle> {
+  const votes: RecordedVote[] = [];
+  const suggestions: RecordedSuggestion[] = [];
+
+  // Intercept Supabase REST queries
+  await page.route('**/rest/v1/companies*', async route => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(MOCK_COMPANIES),
+    });
+  });
+
+  await page.route('**/rest/v1/sectors*', async route => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(SECTORS),
+    });
+  });
+
+  await page.route('**/rest/v1/company_offices*', async route => {
+    const url = new URL(route.request().url());
+    const eqParam = url.searchParams.get('company_id') ?? '';
+    const companyId = eqParam.replace(/^eq\./, '');
+    const offices = MOCK_OFFICES[companyId] ?? [
+      { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
+    ];
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(offices),
+    });
+  });
+
+  await page.route('**/rest/v1/elo_snapshots*', async route => {
+    const earliest = new Date(Date.now() - 120 * 86_400_000).toISOString();
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{ t: earliest }]),
+    });
+  });
+
+  await page.route('**/rest/v1/rpc/get_elo_series*', async route => {
+    let body: { p_company_ids?: string[]; p_range?: string } = {};
+    try {
+      body = route.request().postDataJSON() ?? {};
+    } catch {
+      body = {};
+    }
+    const ids = Array.isArray(body.p_company_ids) ? body.p_company_ids : [];
+    const range = typeof body.p_range === 'string' ? body.p_range : '1D';
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(buildSeries(ids, range)),
+    });
+  });
+
+  // Intercept Next.js API routes
+  await page.route('**/api/vote', async route => {
+    const payload = route.request().postDataJSON() as RecordedVote;
+    votes.push(payload);
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ data: { ok: true } }),
+    });
+  });
+
+  await page.route('**/api/suggest', async route => {
+    const payload = route.request().postDataJSON() as RecordedSuggestion;
+    suggestions.push(payload);
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: true }),
+    });
+  });
+
+  return { votes, suggestions };
+}
