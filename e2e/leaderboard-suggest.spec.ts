@@ -89,4 +89,46 @@ test.describe('Flow 2: Leaderboard gate, filtering, sorting, and company suggest
     await dialog.getByRole('button', { name: 'Done' }).click();
     await expect(dialog).toHaveCount(0);
   });
+
+  test('sorts sector dropdown alphabetically below All sectors and scrolls on shorter viewports', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 600 });
+    await mockTierboardApi(page);
+
+    await page.goto('/board');
+    await page.evaluate(() => {
+      localStorage.setItem('tierboard:userVotes', '3');
+    });
+    await page.reload();
+
+    await page.getByRole('button', { name: /All sectors/i }).click();
+    const menu = page.locator('.cohort-menu.sector-menu');
+    await expect(menu).toBeVisible();
+
+    const labels = await menu.locator('.cohort-opt span:first-child').allTextContents();
+    expect(labels[0]).toBe('All sectors');
+
+    const sectorLabels = labels.slice(1);
+    const expectedSorted = [...sectorLabels].sort((a, b) =>
+      a.localeCompare(b, undefined, { sensitivity: 'base' })
+    );
+    expect(sectorLabels).toEqual(expectedSorted);
+
+    const metrics = await menu.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        overflowY: style.overflowY,
+        clientHeight: el.clientHeight,
+        scrollHeight: el.scrollHeight,
+      };
+    });
+    expect(metrics.overflowY).toBe('auto');
+    expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+    expect(metrics.clientHeight).toBeLessThanOrEqual(320);
+
+    const lastOption = menu.locator('.cohort-opt').last();
+    await lastOption.scrollIntoViewIfNeeded();
+    await expect(lastOption).toBeVisible();
+    await lastOption.click();
+    await expect(menu).toHaveCount(0);
+  });
 });
