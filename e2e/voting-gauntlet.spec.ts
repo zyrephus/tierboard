@@ -14,7 +14,8 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
 
     // "Your votes" UI counter is removed; Total Votes is visible and animates to the loaded total
     await expect(page.locator('.meta-stat', { hasText: 'your votes' })).toHaveCount(0);
-    const totalVotesNum = page.locator('.meta-stat', { hasText: 'total votes' }).locator('.meta-num');
+    const totalVotesStat = page.locator('.meta-stat', { hasText: 'total votes' });
+    const totalVotesNum = totalVotesStat.locator('.meta-num');
     await expect(totalVotesNum).toBeVisible();
 
     // Wait for the initial count-up animation (~700ms) to settle before reading the baseline
@@ -29,6 +30,9 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
       return stable;
     }, { intervals: [200], timeout: 5_000 }).toBe(true);
 
+    const totalVotesBoxBefore = await totalVotesStat.boundingBox();
+    expect(totalVotesBoxBefore).not.toBeNull();
+
     // Capture the left company name and vote for it
     const firstWinnerName = (await cards.nth(0).locator('.card-name').textContent())?.trim() ?? '';
     expect(firstWinnerName.length).toBeGreaterThan(0);
@@ -42,6 +46,16 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
     await expect(page.locator('.meta-streak')).toContainText('1-0');
     await expect(page.locator('.meta-streak')).toContainText(`${firstWinnerName} reigning`);
     await expect(cards.nth(0).locator('.card-name')).toHaveText(firstWinnerName);
+
+    // Streak badge must appear strictly to the left of Total Votes without shifting Total Votes horizontally
+    const streakBox = await page.locator('.meta-streak').boundingBox();
+    const totalVotesBoxAfter = await totalVotesStat.boundingBox();
+    expect(streakBox).not.toBeNull();
+    expect(totalVotesBoxAfter).not.toBeNull();
+    expect(streakBox!.x + streakBox!.width).toBeLessThan(totalVotesBoxAfter!.x);
+    const rightBefore = totalVotesBoxBefore!.x + totalVotesBoxBefore!.width;
+    const rightAfter = totalVotesBoxAfter!.x + totalVotesBoxAfter!.width;
+    expect(Math.abs(rightAfter - rightBefore)).toBeLessThanOrEqual(1);
 
     expect(api.votes).toHaveLength(1);
     expect(api.votes[0]).toMatchObject({
