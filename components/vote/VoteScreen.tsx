@@ -20,20 +20,20 @@ interface LastResult {
 
 function SkeletonCompanyCard() {
   return (
-    <div className="company-card" aria-hidden="true">
+    <div className="company-card--skeleton" aria-hidden="true">
       <div className="card-top">
-        <div className="skeleton" style={{ width: 72, height: 72, borderRadius: 12 }} />
-        <div className="skeleton" style={{ width: 90, height: 22 }} />
+        <div className="skeleton" style={{ width: 58, height: 58, borderRadius: 12 }} />
+        <div className="skeleton" style={{ width: 76, height: 22 }} />
       </div>
       <div className="card-mid">
-        <div className="skeleton" style={{ width: '60%', height: 30, marginBottom: 6 }} />
+        <div className="skeleton" style={{ width: '60%', height: 26, marginBottom: 6 }} />
         <div className="skeleton" style={{ width: '90%', height: 14 }} />
       </div>
       <div className="card-bottom">
         {Array.from({ length: 4 }).map((_, i) => (
           <div className="card-stat" key={i}>
-            <div className="skeleton" style={{ width: 28, height: 9, marginBottom: 5 }} />
-            <div className="skeleton" style={{ width: 40, height: 18 }} />
+            <div className="skeleton" style={{ width: 42, height: 9, marginBottom: 5 }} />
+            <div className="skeleton" style={{ width: 64, height: 16 }} />
           </div>
         ))}
       </div>

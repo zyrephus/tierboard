@@ -1,5 +1,4 @@
-import { Logo } from '@/components/Logo';
-import { SectorPills } from '@/components/SectorPills';
+import { CollectibleCompanyCard } from '@/components/CollectibleCompanyCard';
 import type { CompanyState, CohortId } from '@/lib/types';
 
 interface CompanyCardProps {
@@ -10,36 +9,32 @@ interface CompanyCardProps {
   picked: boolean;
   dimmed: boolean;
   isChampion?: boolean;
+  disabled?: boolean;
 }
 
-export function CompanyCard({ company, onClick, picked, dimmed, side, isChampion }: CompanyCardProps) {
-  const trend = company.delta24h || 0;
+export function CompanyCard({
+  company,
+  onClick,
+  picked,
+  dimmed,
+  side,
+  isChampion,
+  disabled,
+}: CompanyCardProps) {
   return (
-    <button
-      className={`company-card ${picked ? 'picked' : ''} ${dimmed ? 'dimmed' : ''} side-${side}`}
-      onClick={onClick}
-      aria-label={`Vote for ${company.name}${isChampion ? ' (reigning champion)' : ''}`}
-    >
-      <div className="card-top">
-        <Logo company={company} size={72} />
-        <SectorPills sectorIds={company.sectors} max={3} size="md" />
-      </div>
-      <div className="card-mid">
-        <h2 className="card-name">{company.name}</h2>
-        <p className="card-tagline">{company.tagline}</p>
-      </div>
-      <div className="card-bottom">
-        <div className="card-stat">
-          <div className="stat-label">VOTES</div>
-          <div className="stat-num">{company.votes.toLocaleString()}</div>
-        </div>
-        <div className="card-stat">
-          <div className="stat-label">24H</div>
-          <div className={`stat-num trend ${trend > 0 ? 'up' : trend < 0 ? 'down' : ''}`}>
-            {trend > 0.5 ? '+' : ''}{Math.round(trend)}
-          </div>
-        </div>
-      </div>
-    </button>
+    <CollectibleCompanyCard
+      company={company}
+      showTier={false}
+      onSelect={onClick}
+      disabled={disabled}
+      isChampion={isChampion}
+      picked={picked}
+      dimmed={dimmed}
+      showFooterCta
+      hotkeyLabel={side === 'left' ? '←' : '→'}
+      side={side}
+      variant="vote"
+      className="company-card"
+    />
   );
 }

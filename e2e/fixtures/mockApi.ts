@@ -25,6 +25,11 @@ export interface MockCompanyRow {
   delta_24h: number;
   games: number;
   index_se: number;
+  stage?: 'Public' | 'Late' | 'Growth' | 'Early' | 'Private' | 'Subsidiary' | null;
+  hq_city?: string | null;
+  founded_year?: number | null;
+  employee_band?: '<50' | '50–250' | '250–1k' | '1k–10k' | '10k+' | null;
+  valuation?: string | null;
   company_sectors: { sector_id: string }[];
 }
 
@@ -43,6 +48,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 14,
     games: 2410,
     index_se: 6.2,
+    stage: 'Late',
+    hq_city: 'San Francisco, CA',
+    founded_year: 2015,
+    employee_band: '1k–10k',
+    valuation: '$300B',
     company_sectors: [{ sector_id: 'ai' }],
   },
   {
@@ -59,6 +69,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 19,
     games: 2255,
     index_se: 6.5,
+    stage: 'Late',
+    hq_city: 'San Francisco, CA',
+    founded_year: 2021,
+    employee_band: '1k–10k',
+    valuation: '$61.5B',
     company_sectors: [{ sector_id: 'ai' }],
   },
   {
@@ -75,6 +90,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 6,
     games: 2560,
     index_se: 5.9,
+    stage: 'Private',
+    hq_city: 'New York, NY',
+    founded_year: 2000,
+    employee_band: '1k–10k',
+    valuation: 'Private',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -91,6 +111,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: -4,
     games: 2050,
     index_se: 6.8,
+    stage: 'Private',
+    hq_city: 'Miami, FL',
+    founded_year: 1990,
+    employee_band: '1k–10k',
+    valuation: '$65B AUM',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -107,6 +132,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 8,
     games: 1990,
     index_se: 7.0,
+    stage: 'Late',
+    hq_city: 'South San Francisco, CA',
+    founded_year: 2010,
+    employee_band: '1k–10k',
+    valuation: '$91.5B',
     company_sectors: [{ sector_id: 'fintech' }, { sector_id: 'unicorn' }],
   },
   {
@@ -123,6 +153,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 11,
     games: 2225,
     index_se: 6.7,
+    stage: 'Public',
+    hq_city: 'Santa Clara, CA',
+    founded_year: 1993,
+    employee_band: '10k+',
+    valuation: '$3.2T',
     company_sectors: [{ sector_id: 'hardware' }, { sector_id: 'ai' }],
   },
   {
@@ -139,6 +174,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 3,
     games: 1825,
     index_se: 7.4,
+    stage: 'Subsidiary',
+    hq_city: 'London, UK',
+    founded_year: 2010,
+    employee_band: '1k–10k',
+    valuation: 'Alphabet',
     company_sectors: [{ sector_id: 'ai' }, { sector_id: 'bigtech' }],
   },
   {
@@ -155,6 +195,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: -2,
     games: 1605,
     index_se: 7.8,
+    stage: 'Private',
+    hq_city: 'New York, NY',
+    founded_year: 2002,
+    employee_band: '250–1k',
+    valuation: 'Private',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -171,6 +216,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: -7,
     games: 2160,
     index_se: 6.9,
+    stage: 'Public',
+    hq_city: 'Menlo Park, CA',
+    founded_year: 2004,
+    employee_band: '10k+',
+    valuation: '$1.6T',
     company_sectors: [{ sector_id: 'bigtech' }],
   },
   {
@@ -187,6 +237,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: -3,
     games: 2305,
     index_se: 6.6,
+    stage: 'Public',
+    hq_city: 'Mountain View, CA',
+    founded_year: 1998,
+    employee_band: '10k+',
+    valuation: '$2.1T',
     company_sectors: [{ sector_id: 'bigtech' }],
   },
   {
@@ -203,6 +258,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 12,
     games: 1445,
     index_se: 8.1,
+    stage: 'Late',
+    hq_city: 'Costa Mesa, CA',
+    founded_year: 2017,
+    employee_band: '1k–10k',
+    valuation: '$28B',
     company_sectors: [{ sector_id: 'defense' }, { sector_id: 'unicorn' }],
   },
   {
@@ -219,6 +279,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 5,
     games: 1220,
     index_se: 8.5,
+    stage: 'Growth',
+    hq_city: 'San Francisco, CA',
+    founded_year: 2015,
+    employee_band: '250–1k',
+    valuation: '$3.25B',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'startup' }],
   },
   {
@@ -235,6 +300,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 2,
     games: 1390,
     index_se: 8.3,
+    stage: 'Late',
+    hq_city: 'San Francisco, CA',
+    founded_year: 2012,
+    employee_band: '1k–10k',
+    valuation: '$12.5B',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'unicorn' }],
   },
   {
@@ -251,6 +321,11 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 9,
     games: 1075,
     index_se: 8.9,
+    stage: 'Growth',
+    hq_city: 'San Francisco, CA',
+    founded_year: 2019,
+    employee_band: '50–250',
+    valuation: '$400M',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'startup' }],
   },
 ];
