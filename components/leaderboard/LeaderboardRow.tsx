@@ -2,15 +2,14 @@ import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { SectorPills } from '@/components/SectorPills';
 import { TrendArrow } from './TrendArrow';
-import { Sparkline } from './Sparkline';
 import type { RowData } from './types';
 import { TierEmblem } from '@/components/TierEmblem';
 import { tierFor } from '@/lib/tier';
 
 export function LeaderboardRow({ c, showTrend, gridCols, locked = false }: { c: RowData; showTrend: boolean; gridCols: string; locked?: boolean }) {
   const trend = c.delta24h || 0;
-  const rankChange = c.rankPrev != null ? c.rankPrev - (c.rank ?? c.rankPrev) : 0;
   const tierBadge = tierFor(c.rank ?? c.displayRank);
+  const stageSlug = c.stage ? c.stage.toLowerCase() : null;
   const cells = (
     <>
       <div className="cell cell-rank">
@@ -29,6 +28,20 @@ export function LeaderboardRow({ c, showTrend, gridCols, locked = false }: { c: 
       <div className="cell cell-sector">
         <SectorPills sectorIds={c.sectors} />
       </div>
+      <div className="cell cell-stage" aria-label="Stage">
+        {c.stage ? (
+          <span className={`stage-tag stage-tag--${stageSlug}`}>{c.stage}</span>
+        ) : (
+          <span className="cell-empty">—</span>
+        )}
+      </div>
+      <div className="cell cell-hq" aria-label="HQ">
+        {c.hqCity ? (
+          <span className="hq-text" title={c.hqCity}>{c.hqCity}</span>
+        ) : (
+          <span className="cell-empty">—</span>
+        )}
+      </div>
       <div className="cell cell-elo" aria-label="Aura">
         <span className="elo-num">{Math.round(c.effElo)}</span>
       </div>
@@ -37,12 +50,6 @@ export function LeaderboardRow({ c, showTrend, gridCols, locked = false }: { c: 
           <TrendArrow value={trend} />
         </div>
       )}
-      <div className="cell cell-votes">
-        <span className="votes-num">{c.votes.toLocaleString()}</span>
-      </div>
-      <div className="cell cell-spark">
-        <Sparkline elo={c.effElo} startElo={c.startingElo} rankChange={rankChange} />
-      </div>
     </>
   );
 

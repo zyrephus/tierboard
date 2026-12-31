@@ -17,7 +17,7 @@ interface LeaderboardProps {
   cohort: CohortId;
 }
 
-type SortKey = 'elo' | 'name' | 'votes' | 'trend' | 'sector';
+type SortKey = 'elo' | 'name' | 'trend' | 'sector' | 'stage' | 'hq';
 type SortDir = 'asc' | 'desc';
 
 // Votes owed before the board past FREE_ROWS is legible.
@@ -39,10 +39,10 @@ function SkeletonRow({ gridCols }: { gridCols: string }) {
         </div>
       </div>
       <div className="cell cell-sector"><div className="skeleton" style={{ width: 70, height: 18 }} /></div>
+      <div className="cell cell-stage"><div className="skeleton" style={{ width: 56, height: 18, borderRadius: 4 }} /></div>
+      <div className="cell cell-hq"><div className="skeleton" style={{ width: 84, height: 12 }} /></div>
       <div className="cell cell-elo"><div className="skeleton" style={{ width: 40, height: 13, marginLeft: 'auto' }} /></div>
       <div className="cell cell-trend"><div className="skeleton" style={{ width: 30, height: 13, marginLeft: 'auto' }} /></div>
-      <div className="cell cell-votes"><div className="skeleton" style={{ width: 36, height: 13, marginLeft: 'auto' }} /></div>
-      <div className="cell cell-spark"><div className="skeleton" style={{ width: '100%', height: 14 }} /></div>
     </div>
   );
 }
@@ -90,9 +90,26 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
       let av: string | number, bv: string | number;
       switch (sortBy) {
         case 'name':   av = a.name;            bv = b.name;            break;
-        case 'votes':  av = a.votes;           bv = b.votes;           break;
         case 'trend':  av = a.delta24h || 0;   bv = b.delta24h || 0;   break;
         case 'sector': av = a.sectors[0] ?? ''; bv = b.sectors[0] ?? ''; break;
+        case 'stage': {
+          const sa = a.stage ?? '';
+          const sb = b.stage ?? '';
+          if (!sa && sb) return 1;
+          if (sa && !sb) return -1;
+          av = sa;
+          bv = sb;
+          break;
+        }
+        case 'hq': {
+          const ha = a.hqCity ?? '';
+          const hb = b.hqCity ?? '';
+          if (!ha && hb) return 1;
+          if (ha && !hb) return -1;
+          av = ha;
+          bv = hb;
+          break;
+        }
         case 'elo':
         default: {
           av = a.effElo;
@@ -110,10 +127,10 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
 
   const toggleSort = (key: SortKey) => {
     if (sortBy === key) setSortDir(d => d === 'asc' ? 'desc' : 'asc');
-    else { setSortBy(key); setSortDir(key === 'name' || key === 'sector' ? 'asc' : 'desc'); }
+    else { setSortBy(key); setSortDir(key === 'name' || key === 'sector' || key === 'stage' || key === 'hq' ? 'asc' : 'desc'); }
   };
 
-  const gridCols = '90px 1fr 100px 90px 90px 90px 160px';
+  const gridCols = '90px 1fr 120px 100px 140px 84px 80px';
 
   function SortHead({ id, label, align = 'left' }: { id: SortKey; label: string; align?: 'left' | 'right' }) {
     return (
@@ -184,10 +201,10 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
           <SortHead id="elo" label="#" />
           <SortHead id="name" label="Company" />
           <SortHead id="sector" label="Sector" />
+          <SortHead id="stage" label="Stage" />
+          <SortHead id="hq" label="HQ" />
           <SortHead id="elo" label="Aura" align="right" />
           <SortHead id="trend" label="24h" align="right" />
-          <SortHead id="votes" label="Votes" align="right" />
-          <div className="th th-noclick">Movement</div>
         </div>
         <div className={`lb-tbody ${state.loaded && animate ? 'fade-in' : ''}`}>
           {!state.loaded

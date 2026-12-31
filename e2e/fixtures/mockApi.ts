@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { SECTORS } from '../../lib/data';
+import type { CompanyStage } from '../../lib/types';
 
 export function isLiveReadsMode(): boolean {
   if (process.env.PLAYWRIGHT_MOCK_API === '1') return false;
@@ -25,6 +26,8 @@ export interface MockCompanyRow {
   delta_24h: number;
   games: number;
   index_se: number;
+  stage: CompanyStage | null;
+  hq_city: string | null;
   company_sectors: { sector_id: string }[];
 }
 
@@ -43,6 +46,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 14,
     games: 2410,
     index_se: 6.2,
+    stage: 'Late',
+    hq_city: 'San Francisco',
     company_sectors: [{ sector_id: 'ai' }],
   },
   {
@@ -59,6 +64,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 19,
     games: 2255,
     index_se: 6.5,
+    stage: 'Late',
+    hq_city: 'San Francisco',
     company_sectors: [{ sector_id: 'ai' }],
   },
   {
@@ -75,6 +82,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 6,
     games: 2560,
     index_se: 5.9,
+    stage: 'Private',
+    hq_city: 'New York',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -91,6 +100,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: -4,
     games: 2050,
     index_se: 6.8,
+    stage: 'Private',
+    hq_city: 'Miami',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -107,6 +118,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 8,
     games: 1990,
     index_se: 7.0,
+    stage: 'Late',
+    hq_city: 'South San Francisco',
     company_sectors: [{ sector_id: 'fintech' }, { sector_id: 'unicorn' }],
   },
   {
@@ -123,6 +136,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 11,
     games: 2225,
     index_se: 6.7,
+    stage: 'Public',
+    hq_city: 'Santa Clara',
     company_sectors: [{ sector_id: 'hardware' }, { sector_id: 'ai' }],
   },
   {
@@ -139,6 +154,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 3,
     games: 1825,
     index_se: 7.4,
+    stage: 'Subsidiary',
+    hq_city: 'London',
     company_sectors: [{ sector_id: 'ai' }, { sector_id: 'bigtech' }],
   },
   {
@@ -155,6 +172,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: -2,
     games: 1605,
     index_se: 7.8,
+    stage: 'Private',
+    hq_city: 'New York',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -171,6 +190,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: -7,
     games: 2160,
     index_se: 6.9,
+    stage: 'Public',
+    hq_city: 'Menlo Park',
     company_sectors: [{ sector_id: 'bigtech' }],
   },
   {
@@ -187,6 +208,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: -3,
     games: 2305,
     index_se: 6.6,
+    stage: 'Public',
+    hq_city: 'Mountain View',
     company_sectors: [{ sector_id: 'bigtech' }],
   },
   {
@@ -203,6 +226,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 12,
     games: 1445,
     index_se: 8.1,
+    stage: 'Late',
+    hq_city: 'Costa Mesa',
     company_sectors: [{ sector_id: 'defense' }, { sector_id: 'unicorn' }],
   },
   {
@@ -219,6 +244,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 5,
     games: 1220,
     index_se: 8.5,
+    stage: 'Growth',
+    hq_city: 'San Francisco',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'startup' }],
   },
   {
@@ -235,6 +262,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 2,
     games: 1390,
     index_se: 8.3,
+    stage: 'Late',
+    hq_city: 'San Francisco',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'unicorn' }],
   },
   {
@@ -251,6 +280,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     delta_24h: 9,
     games: 1075,
     index_se: 8.9,
+    stage: 'Early',
+    hq_city: 'San Francisco',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'startup' }],
   },
 ];
