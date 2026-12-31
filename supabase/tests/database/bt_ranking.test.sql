@@ -2,7 +2,7 @@
 -- Run with: supabase test db   (or: pg_prove against the database)
 -- Wrapped in begin/rollback so every mutation auto-reverts.
 begin;
-select plan(8);
+select plan(10);
 
 -- Pick three real company ids to drive deterministic scenarios. They exist in the
 -- seed data; using them keeps the FK on votes/elo_snapshots satisfied.
@@ -177,6 +177,72 @@ begin
   rollback to savepoint s_se;
 end $$;
 select ok(true, 'index_se equals 400/sqrt(max(games,1))');
+
+-- RECENCY DECAY: a recent vote outweighs an older vote between the same pair,
+-- while raw deduped games/wins/losses remain integer counts.
+savepoint s_decay;
+delete from public.votes;
+delete from public.elo_snapshots;
+do $$
+declare
+  v_secret text := (select value from public.app_secrets where name = 'vote_secret');
+  v_recent_s numeric;
+  v_older_s  numeric;
+  v_games    int;
+  v_wins     int;
+  v_losses   int;
+begin
+  -- Recent win for citadel over openai (age 0d -> weight 1.0).
+  perform public.process_vote('citadel', 'openai', 'all', 'sess_rec_1', v_secret);
+  -- Older win for openai over citadel (age 60d -> weight 0.25).
+  perform public.process_vote('openai', 'citadel', 'all', 'sess_rec_2', v_secret);
+  update public.votes
+     set created_at = now() - interval '60 days'
+   where session_id = 'sess_rec_2';
+
+  perform public.recompute_rankings();
+
+  select strength, games, wins, losses
+    into v_recent_s, v_games, v_wins, v_losses
+    from public.companies where id = 'citadel';
+  select strength into v_older_s from public.companies where id = 'openai';
+
+  assert v_recent_s > v_older_s,
+    format('recent vote must outweigh 60-day-old vote (citadel %s vs openai %s)', v_recent_s, v_older_s);
+  assert v_games = 2 and v_wins = 1 and v_losses = 1,
+    format('raw deduped counts must remain 2/1/1, got %s/%s/%s', v_games, v_wins, v_losses);
+end $$;
+rollback to savepoint s_decay;
+select ok(true, 'recency decay: recent votes outweigh older votes while raw counts stay intact');
+
+-- RECENCY FLOOR: very old votes still retain the 0.05 weight floor so
+-- low-volume companies remain anchored rather than collapsing to 0 weight.
+savepoint s_floor;
+delete from public.votes;
+delete from public.elo_snapshots;
+do $$
+declare
+  v_secret text := (select value from public.app_secrets where name = 'vote_secret');
+  v_win_s  numeric;
+  v_lose_s numeric;
+begin
+  perform public.process_vote('citadel', 'openai', 'all', 'sess_old_1', v_secret);
+  update public.votes
+     set created_at = now() - interval '365 days'
+   where session_id = 'sess_old_1';
+
+  perform public.recompute_rankings();
+
+  select strength into v_win_s  from public.companies where id = 'citadel';
+  select strength into v_lose_s from public.companies where id = 'openai';
+
+  assert v_win_s is not null and v_lose_s is not null,
+    'very old votes must still produce finite non-null strengths';
+  assert v_win_s > v_lose_s * 1.02,
+    format('0.05 decay floor must keep old vote meaningful (citadel %s vs openai %s)', v_win_s, v_lose_s);
+end $$;
+rollback to savepoint s_floor;
+select ok(true, 'recency floor: 365-day-old vote retains 0.05 floor weight');
 
 select * from finish();
 rollback;
