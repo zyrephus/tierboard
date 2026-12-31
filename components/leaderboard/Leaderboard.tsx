@@ -64,7 +64,7 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
   const [sectorFilter, setSectorFilter] = useState('all');
   const [modal, setModal] = useState<'missing_company' | 'tag_edit' | null>(null);
   const locked = state.loaded && state.userVotes < VOTES_REQUIRED;
-  const animatedTotalVotes = useCountUp(state.totalVotes);
+  const animatedTotalVotes = useCountUp(state.totalVotes, 700, { onceKey: 'tierboard:totalVotesSeen' });
 
   const rows = useMemo<RowData[]>(() => {
     let arr: RowData[] = Object.values(state.companies).map(c => ({

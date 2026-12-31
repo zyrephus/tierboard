@@ -88,4 +88,45 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
     const unlockedCount = await page.locator('.lb-row:not(.lb-row--locked)').count();
     expect(unlockedCount).toBeGreaterThan(10);
   });
+
+  test('total votes only rolls up from 0 on first load, not on reload or route switch', async ({ page }) => {
+    await mockTierboardApi(page);
+
+    await page.goto('/');
+    const totalVotesNum = page.locator('.meta-stat', { hasText: 'total votes' }).locator('.meta-num');
+    await expect(totalVotesNum).toBeVisible();
+
+    // Wait for first-load count-up to settle
+    let prevText = '';
+    let initialTotalVotes = 0;
+    await expect.poll(async () => {
+      const text = ((await totalVotesNum.textContent()) ?? '').trim();
+      const parsed = Number(text.replace(/,/g, ''));
+      const stable = parsed > 0 && text === prevText;
+      prevText = text;
+      if (stable) initialTotalVotes = parsed;
+      return stable;
+    }, { intervals: [200], timeout: 5_000 }).toBe(true);
+
+    expect(await page.evaluate(() => localStorage.getItem('tierboard:totalVotesSeen'))).toBe('1');
+
+    // Reloading should jump directly to the full total without restarting from 0
+    await page.reload();
+    await expect(totalVotesNum).toBeVisible();
+    const afterReload = Number(((await totalVotesNum.textContent()) ?? '0').replace(/,/g, ''));
+    expect(afterReload).toBe(initialTotalVotes);
+
+    // Switching / -> /board -> / should keep the full total immediately
+    await page.getByRole('link', { name: /Board/i }).click();
+    await expect(page).toHaveURL(/\/board$/);
+    await expect(page.locator('.lb-results-count strong')).toHaveText(initialTotalVotes.toLocaleString());
+
+    await page.getByRole('link', { name: /Vote/i }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(totalVotesNum).toHaveText(initialTotalVotes.toLocaleString());
+
+    // Incremental vote still updates the counter cleanly
+    await page.locator('button.company-card').nth(0).click();
+    await expect(totalVotesNum).toHaveText((initialTotalVotes + 1).toLocaleString());
+  });
 });
