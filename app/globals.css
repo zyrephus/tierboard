@@ -220,9 +220,31 @@ kbd {
 }
 
 .company-card--skeleton {
-  display: flex; flex-direction: column; gap: 20px; padding: 24px;
-  width: 100%; max-width: 440px; min-height: 430px; justify-self: center;
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 432px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #253044 0%, #192233 58%, #131a28 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 16px 36px rgba(15, 23, 42, 0.16),
+    0 4px 12px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.cc-skeleton-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.skeleton--dark {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.08) 63%);
+  background-size: 400% 100%;
+}
+.company-link--skeleton {
+  pointer-events: none;
 }
 .company-link {
   grid-row: 2; margin-top: 12px;
