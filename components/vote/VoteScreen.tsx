@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import { CompanyCard } from './CompanyCard';
 import { useShell } from '@/components/Shell';
+import { useCountUp } from '@/lib/useCountUp';
 import type { StoreState, CompanyState, CohortId } from '@/lib/types';
 
 interface VoteScreenProps {
@@ -47,6 +48,7 @@ export function VoteScreen({ state, cohort }: VoteScreenProps) {
   const [picked, setPicked] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(false);
   const [lastResult, setLastResult] = useState<LastResult | null>(null);
+  const animatedTotalVotes = useCountUp(state.totalVotes);
 
   // Clear the picked highlight whenever the matchup changes (next / cohort swap).
   // Cooldown is left to its own 2s timer so the input lock isn't cut short.
@@ -92,10 +94,6 @@ export function VoteScreen({ state, cohort }: VoteScreenProps) {
           <h1 className="vote-prompt">Would you rather work at</h1>
           <div className="vote-meta">
             <div className="meta-stat">
-              <span className="skeleton" style={{ width: 48, height: 22 }} />
-              <span className="meta-label">your votes</span>
-            </div>
-            <div className="meta-stat">
               <span className="skeleton" style={{ width: 64, height: 22 }} />
               <span className="meta-label">total votes</span>
             </div>
@@ -123,11 +121,7 @@ export function VoteScreen({ state, cohort }: VoteScreenProps) {
         <h1 className="vote-prompt">Would you rather work at</h1>
         <div className="vote-meta">
           <div className="meta-stat">
-            <span className="meta-num">{state.userVotes.toString().padStart(3, '0')}</span>
-            <span className="meta-label">your votes</span>
-          </div>
-          <div className="meta-stat">
-            <span className="meta-num">{state.totalVotes.toLocaleString()}</span>
+            <span className="meta-num">{Math.round(animatedTotalVotes).toLocaleString()}</span>
             <span className="meta-label">total votes</span>
           </div>
           {champion && gauntlet.streak > 0 && (

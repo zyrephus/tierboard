@@ -16,6 +16,10 @@ export function useCountUp(target: number, ms = 700): number {
       return;
     }
     const start = current.current;
+    if (start === target) {
+      setValue(target);
+      return;
+    }
     const t0 = performance.now();
     let raf = 0;
     const step = (now: number) => {

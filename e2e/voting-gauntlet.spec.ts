@@ -12,8 +12,22 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
     const cards = page.locator('button.company-card');
     await expect(cards).toHaveCount(2);
 
-    const userVotesNum = page.locator('.meta-stat', { hasText: 'your votes' }).locator('.meta-num');
-    await expect(userVotesNum).toHaveText('000');
+    // "Your votes" UI counter is removed; Total Votes is visible and animates to the loaded total
+    await expect(page.locator('.meta-stat', { hasText: 'your votes' })).toHaveCount(0);
+    const totalVotesNum = page.locator('.meta-stat', { hasText: 'total votes' }).locator('.meta-num');
+    await expect(totalVotesNum).toBeVisible();
+
+    // Wait for the initial count-up animation (~700ms) to settle before reading the baseline
+    let prevText = '';
+    let initialTotalVotes = 0;
+    await expect.poll(async () => {
+      const text = ((await totalVotesNum.textContent()) ?? '').trim();
+      const parsed = Number(text.replace(/,/g, ''));
+      const stable = parsed > 0 && text === prevText;
+      prevText = text;
+      if (stable) initialTotalVotes = parsed;
+      return stable;
+    }, { intervals: [200], timeout: 5_000 }).toBe(true);
 
     // Capture the left company name and vote for it
     const firstWinnerName = (await cards.nth(0).locator('.card-name').textContent())?.trim() ?? '';
@@ -21,8 +35,9 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
 
     await cards.nth(0).click();
 
-    // Vote 1: user votes increment, vote API is called, and winner becomes reigning champion (1-0)
-    await expect(userVotesNum).toHaveText('001');
+    // Vote 1: total votes increment, localStorage userVotes tracks behind the scenes, and winner becomes reigning champion (1-0)
+    await expect(totalVotesNum).toHaveText((initialTotalVotes + 1).toLocaleString());
+    expect(await page.evaluate(() => localStorage.getItem('tierboard:userVotes'))).toBe('1');
     await expect(page.locator('.vote-result .result-line')).toContainText(firstWinnerName);
     await expect(page.locator('.meta-streak')).toContainText('1-0');
     await expect(page.locator('.meta-streak')).toContainText(`${firstWinnerName} reigning`);
@@ -47,7 +62,8 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
 
     // Vote 2: pick the reigning champion again -> streak becomes 2-0 and source is 'gauntlet'
     await cards.nth(0).click();
-    await expect(userVotesNum).toHaveText('002');
+    await expect(totalVotesNum).toHaveText((initialTotalVotes + 2).toLocaleString());
+    expect(await page.evaluate(() => localStorage.getItem('tierboard:userVotes'))).toBe('2');
     await expect(page.locator('.meta-streak')).toContainText('2-0');
     expect(api.votes).toHaveLength(2);
     expect(api.votes[1].source).toBe('gauntlet');
@@ -59,12 +75,14 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
 
     // Vote 3: pick the right-hand card -> reaches 3 votes (unlock threshold for full leaderboard)
     await cards.nth(1).click();
-    await expect(userVotesNum).toHaveText('003');
+    await expect(totalVotesNum).toHaveText((initialTotalVotes + 3).toLocaleString());
+    expect(await page.evaluate(() => localStorage.getItem('tierboard:userVotes'))).toBe('3');
     expect(api.votes).toHaveLength(3);
 
-    // Navigate to the Board tab and verify the 3-vote gate is unlocked (more than 10 free rows visible)
+    // Navigate to the Board tab and verify Total Votes is shown and the 3-vote gate is unlocked
     await page.getByRole('link', { name: /Board/i }).click();
     await expect(page).toHaveURL(/\/board$/);
+    await expect(page.locator('.lb-results-count')).toContainText(`${(initialTotalVotes + 3).toLocaleString()} total votes`);
     await expect(page.locator('.lb-gate')).toHaveCount(0);
     await expect(page.locator('.lb-search input')).toBeEnabled();
     const unlockedCount = await page.locator('.lb-row:not(.lb-row--locked)').count();

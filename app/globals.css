@@ -313,7 +313,7 @@ kbd {
 .lb-toggle { margin-left: auto; }
 .lb-toggle label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); cursor: pointer; }
 .lb-toggle input { accent-color: var(--accent); }
-.lb-results-count { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+.lb-results-count { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .lb-results-count strong { color: var(--text); font-weight: 600; }
 
 .lb-table { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; flex: 1; min-height: 0; }

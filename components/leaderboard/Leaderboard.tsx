@@ -6,6 +6,7 @@ import { LeaderboardRow } from './LeaderboardRow';
 import { SuggestModal } from './SuggestModal';
 import { SectorDropdown } from './SectorDropdown';
 import { effectiveElo } from '@/lib/store';
+import { useCountUp } from '@/lib/useCountUp';
 import { useShell } from '@/components/Shell';
 import { useSectors } from '@/lib/sectors-context';
 import type { StoreState, CohortId } from '@/lib/types';
@@ -63,6 +64,7 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
   const [sectorFilter, setSectorFilter] = useState('all');
   const [modal, setModal] = useState<'missing_company' | 'tag_edit' | null>(null);
   const locked = state.loaded && state.userVotes < VOTES_REQUIRED;
+  const animatedTotalVotes = useCountUp(state.totalVotes);
 
   const rows = useMemo<RowData[]>(() => {
     let arr: RowData[] = Object.values(state.companies).map(c => ({
@@ -168,7 +170,7 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
         {state.loaded ? (
           <>
             <span className="dot">·</span>
-            <span>{state.totalVotes.toLocaleString()} total votes</span>
+            <span><strong>{Math.round(animatedTotalVotes).toLocaleString()}</strong> total votes</span>
             <span className="dot">·</span>
             <span>Rankings update hourly</span>
           </>
