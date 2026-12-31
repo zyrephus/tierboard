@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import type { Sector } from '@/lib/types';
 
 interface Props {
@@ -22,6 +22,11 @@ export function SectorDropdown({ sectors, value, onChange, disabled = false }: P
     return () => document.removeEventListener('mousedown', onDoc);
   }, []);
 
+  const sortedSectors = useMemo(
+    () => [...sectors].sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: 'base' })),
+    [sectors]
+  );
+
   const current = value === 'all' ? 'All sectors' : (sectors.find(s => s.id === value)?.label ?? 'All sectors');
 
   return (
@@ -31,7 +36,7 @@ export function SectorDropdown({ sectors, value, onChange, disabled = false }: P
         <span style={{ fontSize: 8, color: 'var(--text-dim)' }}>{open ? '▲' : '▼'}</span>
       </button>
       {open && (
-        <div className="cohort-menu">
+        <div className="cohort-menu sector-menu">
           <button
             className={`cohort-opt ${value === 'all' ? 'active' : ''}`}
             onClick={() => { onChange('all'); setOpen(false); }}
@@ -39,7 +44,7 @@ export function SectorDropdown({ sectors, value, onChange, disabled = false }: P
             <span>All sectors</span>
             {value === 'all' && <span className="cohort-check">✓</span>}
           </button>
-          {sectors.map(s => (
+          {sortedSectors.map(s => (
             <button
               key={s.id}
               className={`cohort-opt ${s.id === value ? 'active' : ''}`}
