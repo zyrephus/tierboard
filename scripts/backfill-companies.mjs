@@ -59,9 +59,10 @@ function loadEnvLocal(cwd) {
 }
 
 function parseArgs(argv) {
-  const opts = { dryRun: false, dir: 'data/backfill' };
+  const opts = { dryRun: false, onlyMissing: false, dir: 'data/backfill' };
   for (const arg of argv) {
     if (arg === '--dry-run') opts.dryRun = true;
+    else if (arg === '--only-missing') opts.onlyMissing = true;
     else if (arg.startsWith('--dir=')) opts.dir = arg.slice('--dir='.length);
   }
   return opts;
@@ -84,7 +85,7 @@ function validateRecord(rec, sourceFile, idx, errors, warnings) {
     errors.push(`${ctx}: hq_city must be a non-empty string`);
   }
   if (rec.founded_year != null) {
-    if (!Number.isInteger(rec.founded_year) || rec.founded_year < 1800 || rec.founded_year > 2027) {
+    if (!Number.isInteger(rec.founded_year) || rec.founded_year < 1700 || rec.founded_year > 2027) {
       errors.push(`${ctx}: invalid founded_year "${rec.founded_year}"`);
     }
   }
@@ -171,7 +172,7 @@ function validateRecord(rec, sourceFile, idx, errors, warnings) {
 async function main() {
   const cwd = process.cwd();
   loadEnvLocal(cwd);
-  const { dryRun, dir } = parseArgs(process.argv.slice(2));
+  const { dryRun, onlyMissing, dir } = parseArgs(process.argv.slice(2));
   const backfillDir = path.resolve(cwd, dir);
 
   if (!fs.existsSync(backfillDir)) {
@@ -226,13 +227,15 @@ async function main() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   let supabase = null;
 
+  let existingPopulated = new Set();
   if (url && key) {
     supabase = createClient(url, key, { auth: { persistSession: false } });
-    const { data: dbCompanies, error: dbErr } = await supabase.from('companies').select('id');
+    const { data: dbCompanies, error: dbErr } = await supabase.from('companies').select('id, stage');
     if (dbErr) {
       errors.push(`Supabase coverage query failed: ${dbErr.message}`);
     } else {
       const dbIds = new Set((dbCompanies ?? []).map(c => c.id));
+      existingPopulated = new Set((dbCompanies ?? []).filter(c => c.stage != null).map(c => c.id));
       const missingInBatch = [...dbIds].filter(id => !seenIds.has(id)).sort();
       const unknownInBatch = [...seenIds.keys()].filter(id => !dbIds.has(id)).sort();
 
@@ -274,40 +277,51 @@ async function main() {
     return;
   }
 
+  async function withRetry(label, fn, attempts = 5) {
+    let lastErr;
+    for (let i = 1; i <= attempts; i++) {
+      const { error } = await fn();
+      if (!error) return;
+      lastErr = error;
+      if (i < attempts) {
+        await new Promise(r => setTimeout(r, 2000 * i));
+      }
+    }
+    throw new Error(`${label}: ${lastErr.message}`);
+  }
+
   let updatedCompanies = 0;
   let syncedOffices = 0;
 
-  for (const rec of records) {
-    const { error: upErr } = await supabase
-      .from('companies')
-      .update({
-        stage: rec.stage ?? null,
-        hq_city: rec.hq_city ?? null,
-        founded_year: rec.founded_year ?? null,
-        employee_count: rec.employee_count ?? null,
-        employee_band: rec.employee_band ?? null,
-        valuation: rec.valuation ?? null,
-        work_policy: rec.work_policy ?? null,
-        core_focus: rec.core_focus ?? null,
-        description: rec.description ?? null,
-        funding_summary: rec.funding_summary ?? null,
-      })
-      .eq('id', rec.id);
+  const targetRecords = onlyMissing ? records.filter(r => !existingPopulated.has(r.id)) : records;
+  if (onlyMissing) {
+    console.log(`--only-missing: ${targetRecords.length} remaining companies to backfill.`);
+  }
 
-    if (upErr) {
-      throw new Error(`Failed updating company ${rec.id}: ${upErr.message}`);
-    }
+  for (const rec of targetRecords) {
+    await withRetry(`Failed updating company ${rec.id}`, () =>
+      supabase
+        .from('companies')
+        .update({
+          stage: rec.stage ?? null,
+          hq_city: rec.hq_city ?? null,
+          founded_year: rec.founded_year ?? null,
+          employee_count: rec.employee_count ?? null,
+          employee_band: rec.employee_band ?? null,
+          valuation: rec.valuation ?? null,
+          work_policy: rec.work_policy ?? null,
+          core_focus: rec.core_focus ?? null,
+          description: rec.description ?? null,
+          funding_summary: rec.funding_summary ?? null,
+        })
+        .eq('id', rec.id),
+    );
     updatedCompanies++;
 
     // Idempotent office sync: replace offices for this company cleanly.
-    const { error: delErr } = await supabase
-      .from('company_offices')
-      .delete()
-      .eq('company_id', rec.id);
-
-    if (delErr) {
-      throw new Error(`Failed clearing offices for ${rec.id}: ${delErr.message}`);
-    }
+    await withRetry(`Failed clearing offices for ${rec.id}`, () =>
+      supabase.from('company_offices').delete().eq('company_id', rec.id),
+    );
 
     const officeRows = rec.offices.map(o => ({
       company_id: rec.id,
@@ -320,10 +334,9 @@ async function main() {
       is_hq: o.is_hq,
     }));
 
-    const { error: insErr } = await supabase.from('company_offices').insert(officeRows);
-    if (insErr) {
-      throw new Error(`Failed inserting offices for ${rec.id}: ${insErr.message}`);
-    }
+    await withRetry(`Failed inserting offices for ${rec.id}`, () =>
+      supabase.from('company_offices').insert(officeRows),
+    );
     syncedOffices += officeRows.length;
   }
 
