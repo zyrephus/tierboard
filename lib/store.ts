@@ -124,9 +124,21 @@ function candidatePool(state: StoreState, exclude: Set<string>, min: number): st
   return filtered.length >= min ? filtered : all;
 }
 
+const MAX_VOTE_PENALTY = 60;
+const VOTE_PENALTY_SCALE = 8;
+
+/**
+ * Logarithmic, capped vote-count penalty for matchmaking.
+ * Keeps newly added / low-vote companies boosted without starving
+ * established high-vote companies from entering fresh matchups.
+ */
+export function votePenalty(votes: number): number {
+  return Math.min(MAX_VOTE_PENALTY, Math.log2(Math.max(0, votes) + 1) * VOTE_PENALTY_SCALE);
+}
+
 /**
  * Pick a fresh random pair, excluding any recently-seen / specified ids.
- * Uses close-elo + under-sampled weighting heuristic.
+ * Uses close-elo + softened under-sampled weighting heuristic.
  */
 export function pickFreshPair(state: StoreState, _cohort: CohortId, exclude?: Excludable): [string, string] | null {
   const ids = candidatePool(state, toExcludeSet(exclude), 2);
@@ -139,7 +151,7 @@ export function pickFreshPair(state: StoreState, _cohort: CohortId, exclude?: Ex
     if (a === b) continue;
     const ca = state.companies[a], cb = state.companies[b];
     const diff = Math.abs(ca.elo - cb.elo);
-    const undervote = -(ca.votes + cb.votes) * 0.5;
+    const undervote = -(votePenalty(ca.votes) + votePenalty(cb.votes));
     const score = -diff + undervote + Math.random() * 200;
     if (score > bestScore) { bestScore = score; best = [a, b]; }
   }
@@ -165,7 +177,7 @@ export function pickChallenger(championId: string, state: StoreState, _cohort: C
     const id = ids[Math.floor(Math.random() * ids.length)];
     const c = state.companies[id];
     const diff = Math.abs(champion.elo - c.elo);
-    const undervote = -(champion.votes + c.votes) * 0.5;
+    const undervote = -votePenalty(c.votes);
     const score = -diff + undervote + Math.random() * 200;
     if (score > bestScore) { bestScore = score; best = id; }
   }

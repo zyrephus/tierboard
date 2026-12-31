@@ -113,9 +113,49 @@ export default function MethodologyPage() {
           </div>
         </section>
 
-        {/* Section 3: Order independence */}
+        {/* Section 3: Recency weighting */}
         <section className="method-section">
           <div className="method-section-label">03</div>
+          <h2 className="method-section-title">
+            Recent sentiment carries more weight
+          </h2>
+          <p className="method-body">
+            Company prestige isn't static — breakout launches, layoffs, and
+            leadership changes shift how people feel. If every vote since day
+            one counted equally, hundreds of old votes would lock established
+            companies in place.
+          </p>
+          <p className="method-body">
+            Each vote is weighted by its age using a{" "}
+            <strong>30-day half-life</strong> with a{" "}
+            <span className="method-mono">0.05</span> floor so quieter
+            companies stay anchored:
+          </p>
+          <div className="method-formula">
+            <span className="method-mono method-formula-text">
+              Weight = max(0.05, 2^(−age_days / 30))
+            </span>
+          </div>
+          <p className="method-body">
+            A vote cast today counts for{" "}
+            <span className="method-mono">1.0</span>, a vote from 30 days ago
+            counts for <span className="method-mono">0.5</span>, a vote from
+            60 days ago counts for <span className="method-mono">0.25</span>,
+            and older votes bottom out at{" "}
+            <span className="method-mono">0.05</span>.
+          </p>
+          <div className="method-callout">
+            <span className="method-callout-label">RECENCY DECAY</span>
+            <span className="method-callout-body">
+              30-day half-life, <span className="method-mono">0.05</span>{" "}
+              floor. Recent votes move the board without erasing history.
+            </span>
+          </div>
+        </section>
+
+        {/* Section 4: Order independence */}
+        <section className="method-section">
+          <div className="method-section-label">04</div>
           <h2 className="method-section-title">
             Why the order of votes doesn't matter
           </h2>
@@ -127,22 +167,23 @@ export default function MethodologyPage() {
             same vote set.
           </p>
           <p className="method-body">
-            Bradley-Terry is a <strong>global fit</strong>. It doesn't replay
-            the log chronologically but rather solves for the single set of strength
-            values that best explains all votes simultaneously. The same votes,
-            in any order, always produce the same Aura for every company.
+            Bradley-Terry is a <strong>global fit</strong>. Even with recency
+            weighting, it doesn't replay the log sequentially — it solves for
+            the single set of strength values that best explains all weighted
+            votes simultaneously. Votes cast at the same time produce the exact
+            same Aura in any order.
           </p>
           <div className="method-callout method-callout-trust">
             <span className="method-callout-label">KEY PROPERTY</span>
             <span className="method-callout-body">
-              Shuffle the vote log. Run it again. The board is identical.
+              Same votes, same timestamps, any order — the board is identical.
             </span>
           </div>
         </section>
 
-        {/* Section 4: Update cadence */}
+        {/* Section 5: Update cadence */}
         <section className="method-section">
-          <div className="method-section-label">04</div>
+          <div className="method-section-label">05</div>
           <h2 className="method-section-title">When rankings update</h2>
           <p className="method-body">
             Rankings update <strong>hourly</strong>. Every vote is logged
