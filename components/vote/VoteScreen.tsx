@@ -48,7 +48,7 @@ export function VoteScreen({ state, cohort }: VoteScreenProps) {
   const [picked, setPicked] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(false);
   const [lastResult, setLastResult] = useState<LastResult | null>(null);
-  const animatedTotalVotes = useCountUp(state.totalVotes);
+  const animatedTotalVotes = useCountUp(state.totalVotes, 700, { onceKey: 'tierboard:totalVotesSeen' });
 
   // Clear the picked highlight whenever the matchup changes (next / cohort swap).
   // Cooldown is left to its own 2s timer so the input lock isn't cut short.
