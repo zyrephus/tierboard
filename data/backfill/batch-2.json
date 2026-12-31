@@ -1,0 +1,4563 @@
+[
+  {
+    "id": "dell",
+    "stage": "Public",
+    "hq_city": "Round Rock, TX",
+    "founded_year": 1984,
+    "employee_count": 108000,
+    "employee_band": "10k+",
+    "valuation": "$75B",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Servers",
+      "PCs",
+      "Enterprise Storage"
+    ],
+    "description": "Multinational technology company designing personal computers, servers, networking gear, and data center storage infrastructure.",
+    "funding_summary": "Public (NYSE: DELL); returned to public markets in 2018.",
+    "offices": [
+      {
+        "city": "Round Rock",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.5523,
+        "lng": -97.6836,
+        "is_hq": true
+      },
+      {
+        "city": "Hopkinton",
+        "country": "United States",
+        "region": "boston",
+        "macro_region": "North America",
+        "lat": 42.226,
+        "lng": -71.5226,
+        "is_hq": false
+      },
+      {
+        "city": "Santa Clara",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.3861,
+        "lng": -121.969,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.268,
+        "lng": -6.197,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "discord",
+    "stage": "Late",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2015,
+    "employee_count": 1000,
+    "employee_band": "1k–10k",
+    "valuation": "$8.5B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Voice & Chat",
+      "Communities",
+      "Gaming Social"
+    ],
+    "description": "Communication platform providing voice, video, and text servers used primarily by gaming and online communities.",
+    "funding_summary": "Private; last priced at $15B (Series H, 2021), secondary estimates ~$7B–$10B.",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7659,
+        "lng": -122.4019,
+        "is_hq": true
+      },
+      {
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "region": "amsterdam",
+        "macro_region": "Europe",
+        "lat": 52.3676,
+        "lng": 4.9041,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "disney",
+    "stage": "Public",
+    "hq_city": "Burbank, CA",
+    "founded_year": 1923,
+    "employee_count": 233000,
+    "employee_band": "10k+",
+    "valuation": "$195B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Entertainment",
+      "Streaming",
+      "Theme Parks"
+    ],
+    "description": "Global entertainment conglomerate operating film studios, theme parks, media networks, and streaming services including Disney+.",
+    "funding_summary": "Public (NYSE: DIS).",
+    "offices": [
+      {
+        "city": "Burbank",
+        "country": "United States",
+        "region": "la",
+        "macro_region": "North America",
+        "lat": 34.1564,
+        "lng": -118.3255,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.772,
+        "lng": -73.9845,
+        "is_hq": false
+      },
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6101,
+        "lng": -122.3421,
+        "is_hq": false
+      },
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7989,
+        "lng": -122.448,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.4885,
+        "lng": -0.2286,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "docker",
+    "stage": "Late",
+    "hq_city": "Palo Alto, CA",
+    "founded_year": 2013,
+    "employee_count": 750,
+    "employee_band": "250–1k",
+    "valuation": "$2.1B",
+    "work_policy": "Remote",
+    "core_focus": [
+      "Containers",
+      "Developer Tools",
+      "Cloud Native"
+    ],
+    "description": "Developer platform company building containerization tools, Docker Desktop, and container registry services for software teams.",
+    "funding_summary": "Private; last priced at $2.1B (Series C, 2022).",
+    "offices": [
+      {
+        "city": "Palo Alto",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.4419,
+        "lng": -122.143,
+        "is_hq": true
+      },
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6062,
+        "lng": -122.3321,
+        "is_hq": false
+      },
+      {
+        "city": "Paris",
+        "country": "France",
+        "region": "paris",
+        "macro_region": "Europe",
+        "lat": 48.8566,
+        "lng": 2.3522,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "docusign",
+    "stage": "Public",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2003,
+    "employee_count": 6800,
+    "employee_band": "1k–10k",
+    "valuation": "$17B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "E-Signatures",
+      "Agreement Cloud",
+      "SaaS"
+    ],
+    "description": "Enterprise software company providing electronic signature and intelligent agreement management products.",
+    "funding_summary": "Public (NASDAQ: DOCU); IPO in 2018.",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7911,
+        "lng": -122.396,
+        "is_hq": true
+      },
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6079,
+        "lng": -122.3338,
+        "is_hq": false
+      },
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.8832,
+        "lng": -87.6324,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.3382,
+        "lng": -6.2454,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5155,
+        "lng": -0.0922,
+        "is_hq": false
+      },
+      {
+        "city": "Paris",
+        "country": "France",
+        "region": "paris",
+        "macro_region": "Europe",
+        "lat": 48.8698,
+        "lng": 2.3073,
+        "is_hq": false
+      },
+      {
+        "city": "Sydney",
+        "country": "Australia",
+        "region": "sydney",
+        "macro_region": "Asia-Pacific",
+        "lat": -33.8688,
+        "lng": 151.2093,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "doordash",
+    "stage": "Public",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2013,
+    "employee_count": 23700,
+    "employee_band": "10k+",
+    "valuation": "$80B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Local Delivery",
+      "Marketplace",
+      "Logistics"
+    ],
+    "description": "Local commerce platform operating on-demand restaurant, grocery, and retail delivery across North America and Europe via Wolt.",
+    "funding_summary": "Public (NASDAQ: DASH); IPO in 2020.",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.787,
+        "lng": -122.3928,
+        "is_hq": true
+      },
+      {
+        "city": "Sunnyvale",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.3688,
+        "lng": -122.0363,
+        "is_hq": false
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7549,
+        "lng": -73.984,
+        "is_hq": false
+      },
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6062,
+        "lng": -122.3321,
+        "is_hq": false
+      },
+      {
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.6532,
+        "lng": -79.3832,
+        "is_hq": false
+      },
+      {
+        "city": "Berlin",
+        "country": "Germany",
+        "region": "berlin",
+        "macro_region": "Europe",
+        "lat": 52.52,
+        "lng": 13.405,
+        "is_hq": false
+      },
+      {
+        "city": "Helsinki",
+        "country": "Finland",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 60.1699,
+        "lng": 24.9384,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "draftkings",
+    "stage": "Public",
+    "hq_city": "Boston, MA",
+    "founded_year": 2012,
+    "employee_count": 5100,
+    "employee_band": "1k–10k",
+    "valuation": "$20B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Sports Betting",
+      "iGaming",
+      "Fantasy Sports"
+    ],
+    "description": "Digital sports entertainment and gaming company operating online sports betting, iGaming, and daily fantasy sports platforms.",
+    "funding_summary": "Public (NASDAQ: DKNG); SPAC merger in 2020.",
+    "offices": [
+      {
+        "city": "Boston",
+        "country": "United States",
+        "region": "boston",
+        "macro_region": "North America",
+        "lat": 42.3487,
+        "lng": -71.0764,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.741,
+        "lng": -73.9897,
+        "is_hq": false
+      },
+      {
+        "city": "Las Vegas",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 36.1147,
+        "lng": -115.1728,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.3498,
+        "lng": -6.2603,
+        "is_hq": false
+      },
+      {
+        "city": "Tel Aviv",
+        "country": "Israel",
+        "region": "telaviv",
+        "macro_region": "Other",
+        "lat": 32.0853,
+        "lng": 34.7818,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "dropbox",
+    "stage": "Public",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2007,
+    "employee_count": 2200,
+    "employee_band": "1k–10k",
+    "valuation": "$8.5B",
+    "work_policy": "Remote",
+    "core_focus": [
+      "Cloud Storage",
+      "Collaboration",
+      "AI Search"
+    ],
+    "description": "File hosting and collaboration software company offering cloud storage, sync, e-signatures, and AI-powered universal search via Dash.",
+    "funding_summary": "Public (NASDAQ: DBX); IPO in 2018.",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7703,
+        "lng": -122.3955,
+        "is_hq": true
+      },
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6149,
+        "lng": -122.337,
+        "is_hq": false
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.2672,
+        "lng": -97.7431,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.3414,
+        "lng": -6.2591,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "drw",
+    "stage": "Private",
+    "hq_city": "Chicago, IL",
+    "founded_year": 1992,
+    "employee_count": 1500,
+    "employee_band": "1k–10k",
+    "valuation": "—",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Proprietary Trading",
+      "Quantitative Research",
+      "Digital Assets"
+    ],
+    "description": "Diversified principal trading firm deploying proprietary capital across global equities, fixed income, commodities, FX, and crypto markets.",
+    "funding_summary": "Private, self-funded proprietary trading firm.",
+    "offices": [
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.8819,
+        "lng": -87.6416,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.713,
+        "lng": -74.015,
+        "is_hq": false
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.2672,
+        "lng": -97.7431,
+        "is_hq": false
+      },
+      {
+        "city": "Montreal",
+        "country": "Canada",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 45.497,
+        "lng": -73.5718,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5138,
+        "lng": -0.082,
+        "is_hq": false
+      },
+      {
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "region": "amsterdam",
+        "macro_region": "Europe",
+        "lat": 52.3409,
+        "lng": 4.8726,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2788,
+        "lng": 103.8513,
+        "is_hq": false
+      },
+      {
+        "city": "Hong Kong",
+        "country": "China",
+        "region": "hongkong",
+        "macro_region": "Asia-Pacific",
+        "lat": 22.2819,
+        "lng": 114.1588,
+        "is_hq": false
+      },
+      {
+        "city": "Tel Aviv",
+        "country": "Israel",
+        "region": "telaviv",
+        "macro_region": "Other",
+        "lat": 32.074,
+        "lng": 34.7918,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "duolingo",
+    "stage": "Public",
+    "hq_city": "Pittsburgh, PA",
+    "founded_year": 2011,
+    "employee_count": 850,
+    "employee_band": "250–1k",
+    "valuation": "$14B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "EdTech",
+      "Language Learning",
+      "Consumer Subscriptions"
+    ],
+    "description": "Educational technology company behind the gamified language learning app Duolingo and the Duolingo English Test.",
+    "funding_summary": "Public (NASDAQ: DUOL); IPO in 2021.",
+    "offices": [
+      {
+        "city": "Pittsburgh",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 40.465,
+        "lng": -79.9241,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.742,
+        "lng": -73.992,
+        "is_hq": false
+      },
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6062,
+        "lng": -122.3321,
+        "is_hq": false
+      },
+      {
+        "city": "Berlin",
+        "country": "Germany",
+        "region": "berlin",
+        "macro_region": "Europe",
+        "lat": 52.52,
+        "lng": 13.405,
+        "is_hq": false
+      },
+      {
+        "city": "Beijing",
+        "country": "China",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 39.9042,
+        "lng": 116.4074,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "ea",
+    "stage": "Public",
+    "hq_city": "Redwood City, CA",
+    "founded_year": 1982,
+    "employee_count": 14500,
+    "employee_band": "10k+",
+    "valuation": "$38B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Video Games",
+      "Interactive Media",
+      "Game Engines"
+    ],
+    "description": "Major video game publisher developing and distributing franchises including EA Sports FC, Madden NFL, The Sims, and Apex Legends.",
+    "funding_summary": "Public (NASDAQ: EA).",
+    "offices": [
+      {
+        "city": "Redwood City",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.5309,
+        "lng": -122.2646,
+        "is_hq": true
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.402,
+        "lng": -97.725,
+        "is_hq": false
+      },
+      {
+        "city": "Los Angeles",
+        "country": "United States",
+        "region": "la",
+        "macro_region": "North America",
+        "lat": 33.977,
+        "lng": -118.42,
+        "is_hq": false
+      },
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6101,
+        "lng": -122.2015,
+        "is_hq": false
+      },
+      {
+        "city": "Vancouver",
+        "country": "Canada",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 49.255,
+        "lng": -123.012,
+        "is_hq": false
+      },
+      {
+        "city": "Montreal",
+        "country": "Canada",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 45.5017,
+        "lng": -73.5673,
+        "is_hq": false
+      },
+      {
+        "city": "Guildford",
+        "country": "United Kingdom",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 51.2362,
+        "lng": -0.5704,
+        "is_hq": false
+      },
+      {
+        "city": "Stockholm",
+        "country": "Sweden",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 59.317,
+        "lng": 18.071,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "ebay",
+    "stage": "Public",
+    "hq_city": "San Jose, CA",
+    "founded_year": 1995,
+    "employee_count": 11500,
+    "employee_band": "10k+",
+    "valuation": "$32B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "E-Commerce",
+      "Online Marketplace",
+      "Payments"
+    ],
+    "description": "Global e-commerce marketplace connecting millions of buyers and sellers of new, used, and collectible goods worldwide.",
+    "funding_summary": "Public (NASDAQ: EBAY); IPO in 1998.",
+    "offices": [
+      {
+        "city": "San Jose",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.2961,
+        "lng": -121.9321,
+        "is_hq": true
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.4018,
+        "lng": -97.7263,
+        "is_hq": false
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7426,
+        "lng": -74.005,
+        "is_hq": false
+      },
+      {
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.6532,
+        "lng": -79.3832,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.4545,
+        "lng": -0.2116,
+        "is_hq": false
+      },
+      {
+        "city": "Berlin",
+        "country": "Germany",
+        "region": "berlin",
+        "macro_region": "Europe",
+        "lat": 52.391,
+        "lng": 13.197,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "is_hq": false
+      },
+      {
+        "city": "Shanghai",
+        "country": "China",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "elastic",
+    "stage": "Public",
+    "hq_city": "Mountain View, CA",
+    "founded_year": 2012,
+    "employee_count": 3500,
+    "employee_band": "1k–10k",
+    "valuation": "$10B",
+    "work_policy": "Remote",
+    "core_focus": [
+      "Search",
+      "Observability",
+      "Security Analytics"
+    ],
+    "description": "Enterprise search, observability, and security company behind Elasticsearch, Kibana, and the Elastic Stack.",
+    "funding_summary": "Public (NYSE: ESTC); IPO in 2018.",
+    "offices": [
+      {
+        "city": "Mountain View",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.4002,
+        "lng": -122.1051,
+        "is_hq": true
+      },
+      {
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "region": "amsterdam",
+        "macro_region": "Europe",
+        "lat": 52.3676,
+        "lng": 4.9041,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "eleven_labs",
+    "stage": "Late",
+    "hq_city": "London, United Kingdom",
+    "founded_year": 2022,
+    "employee_count": 350,
+    "employee_band": "250–1k",
+    "valuation": "$22B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Voice AI",
+      "Text-to-Speech",
+      "Audio Agents"
+    ],
+    "description": "AI audio research and product company building speech synthesis, voice cloning, dubbing, and conversational voice agents.",
+    "funding_summary": "Private; valued at $22B in Sept 2026 tender offer after $11B Series D (Feb 2026).",
+    "offices": [
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5137,
+        "lng": -0.1378,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7481,
+        "lng": -73.9826,
+        "is_hq": false
+      },
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7749,
+        "lng": -122.4194,
+        "is_hq": false
+      },
+      {
+        "city": "Warsaw",
+        "country": "Poland",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 52.2297,
+        "lng": 21.0122,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "endex",
+    "stage": "Early",
+    "hq_city": "New York, NY",
+    "founded_year": 2022,
+    "employee_count": 30,
+    "employee_band": "<50",
+    "valuation": "$65M",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Financial AI",
+      "AI Agents",
+      "Equity Research"
+    ],
+    "description": "AI startup building Excel- and office-native autonomous agents for financial modeling, equity research, and credit analysis.",
+    "funding_summary": "Private; backed by OpenAI Startup Fund and venture investors.",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.742,
+        "lng": -73.988,
+        "is_hq": true
+      }
+    ]
+  },
+  {
+    "id": "epic_games",
+    "stage": "Late",
+    "hq_city": "Cary, NC",
+    "founded_year": 1991,
+    "employee_count": 4200,
+    "employee_band": "1k–10k",
+    "valuation": "$10B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Game Engines",
+      "Fortnite",
+      "Digital Distribution"
+    ],
+    "description": "Interactive entertainment company creating Fortnite, Unreal Engine, and the Epic Games Store.",
+    "funding_summary": "Private; backed by Tencent, Sony, and Disney; secondary estimates ~$9.4B–$10.6B.",
+    "offices": [
+      {
+        "city": "Cary",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 35.7445,
+        "lng": -78.7958,
+        "is_hq": true
+      },
+      {
+        "city": "Bellevue",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6101,
+        "lng": -122.2015,
+        "is_hq": false
+      },
+      {
+        "city": "Montreal",
+        "country": "Canada",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 45.5017,
+        "lng": -73.5673,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Berlin",
+        "country": "Germany",
+        "region": "berlin",
+        "macro_region": "Europe",
+        "lat": 52.52,
+        "lng": 13.405,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      },
+      {
+        "city": "Seoul",
+        "country": "South Korea",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 37.5665,
+        "lng": 126.978,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "etched",
+    "stage": "Late",
+    "hq_city": "San Jose, CA",
+    "founded_year": 2022,
+    "employee_count": 500,
+    "employee_band": "250–1k",
+    "valuation": "$21B",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "AI Silicon",
+      "ASICs",
+      "Transformer Inference"
+    ],
+    "description": "Semiconductor company designing transformer-specific ASIC chips (Sohu) optimized for high-throughput LLM inference.",
+    "funding_summary": "Private; valued at $21B after $700M Series D led by Jane Street (Aug 2026).",
+    "offices": [
+      {
+        "city": "San Jose",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.3382,
+        "lng": -121.8863,
+        "is_hq": true
+      }
+    ]
+  },
+  {
+    "id": "etsy",
+    "stage": "Public",
+    "hq_city": "Brooklyn, NY",
+    "founded_year": 2005,
+    "employee_count": 2400,
+    "employee_band": "1k–10k",
+    "valuation": "$5.8B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "E-Commerce",
+      "Marketplace",
+      "Handmade Goods"
+    ],
+    "description": "Global e-commerce marketplace specializing in handmade, vintage, and craft items, also operating Depop.",
+    "funding_summary": "Public (NYSE: ETSY); IPO in 2015.",
+    "offices": [
+      {
+        "city": "Brooklyn",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.703,
+        "lng": -73.9886,
+        "is_hq": true
+      },
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7749,
+        "lng": -122.4194,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.3498,
+        "lng": -6.2603,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "exa",
+    "stage": "Growth",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2021,
+    "employee_count": 150,
+    "employee_band": "50–250",
+    "valuation": "$7B",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "AI Search",
+      "Retrieval API",
+      "Developer Infrastructure"
+    ],
+    "description": "AI-native web search engine and retrieval API purpose-built for LLMs and autonomous agents.",
+    "funding_summary": "Private; valued at $7B after $500M Series D led by Menlo Ventures (Dec 2026).",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7749,
+        "lng": -122.4194,
+        "is_hq": true
+      }
+    ]
+  },
+  {
+    "id": "expedia",
+    "stage": "Public",
+    "hq_city": "Seattle, WA",
+    "founded_year": 1996,
+    "employee_count": 16500,
+    "employee_band": "10k+",
+    "valuation": "$23B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Online Travel",
+      "Hospitality Tech",
+      "Marketplaces"
+    ],
+    "description": "Online travel company operating Expedia, Hotels.com, Vrbo, and B2B travel APIs globally.",
+    "funding_summary": "Public (NASDAQ: EXPE).",
+    "offices": [
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.625,
+        "lng": -122.371,
+        "is_hq": true
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.402,
+        "lng": -97.725,
+        "is_hq": false
+      },
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.8832,
+        "lng": -87.6324,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5194,
+        "lng": -0.127,
+        "is_hq": false
+      },
+      {
+        "city": "Gurugram",
+        "country": "India",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 28.4595,
+        "lng": 77.0266,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "faire",
+    "stage": "Late",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2017,
+    "employee_count": 1350,
+    "employee_band": "1k–10k",
+    "valuation": "$5.2B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "B2B Wholesale",
+      "Marketplace",
+      "SMB Retail"
+    ],
+    "description": "Online wholesale marketplace connecting independent retailers with emerging and established brands across North America and Europe.",
+    "funding_summary": "Private; valued at $5.2B via secondary tender offer.",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7687,
+        "lng": -122.4079,
+        "is_hq": true
+      },
+      {
+        "city": "Waterloo",
+        "country": "Canada",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 43.4643,
+        "lng": -80.5204,
+        "is_hq": false
+      },
+      {
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.6532,
+        "lng": -79.3832,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5142,
+        "lng": -0.0931,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "fanduel",
+    "stage": "Subsidiary",
+    "hq_city": "New York, NY",
+    "founded_year": 2009,
+    "employee_count": 3500,
+    "employee_band": "1k–10k",
+    "valuation": "—",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Sports Betting",
+      "iGaming",
+      "Fantasy Sports"
+    ],
+    "description": "Leading US online sportsbook, casino, and daily fantasy sports platform; majority-owned subsidiary of Flutter Entertainment.",
+    "funding_summary": "Subsidiary of public parent Flutter Entertainment (NYSE: FLUT).",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7429,
+        "lng": -73.9885,
+        "is_hq": true
+      },
+      {
+        "city": "Atlanta",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 33.749,
+        "lng": -84.388,
+        "is_hq": false
+      },
+      {
+        "city": "Los Angeles",
+        "country": "United States",
+        "region": "la",
+        "macro_region": "North America",
+        "lat": 34.0522,
+        "lng": -118.2437,
+        "is_hq": false
+      },
+      {
+        "city": "Edinburgh",
+        "country": "United Kingdom",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 55.9533,
+        "lng": -3.1883,
+        "is_hq": false
+      },
+      {
+        "city": "Cluj-Napoca",
+        "country": "Romania",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 46.7712,
+        "lng": 23.6236,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "fidelity",
+    "stage": "Private",
+    "hq_city": "Boston, MA",
+    "founded_year": 1946,
+    "employee_count": 77000,
+    "employee_band": "10k+",
+    "valuation": "—",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Asset Management",
+      "Brokerage",
+      "Fintech"
+    ],
+    "description": "Privately held financial services corporation providing investment management, retirement services, and retail brokerage.",
+    "funding_summary": "Private, family-controlled financial institution.",
+    "offices": [
+      {
+        "city": "Boston",
+        "country": "United States",
+        "region": "boston",
+        "macro_region": "North America",
+        "lat": 42.351,
+        "lng": -71.0545,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.758,
+        "lng": -73.9855,
+        "is_hq": false
+      },
+      {
+        "city": "Durham",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 35.9101,
+        "lng": -78.8986,
+        "is_hq": false
+      },
+      {
+        "city": "Westlake",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 32.9912,
+        "lng": -97.1945,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.3498,
+        "lng": -6.2603,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "figma",
+    "stage": "Public",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2012,
+    "employee_count": 1886,
+    "employee_band": "1k–10k",
+    "valuation": "$12B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Design Tools",
+      "Collaboration",
+      "Developer Handoff"
+    ],
+    "description": "Collaborative web-based interface design, prototyping, and developer handoff platform.",
+    "funding_summary": "Public (NYSE: FIG); IPO priced at $33/share in July 2025.",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7864,
+        "lng": -122.403,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7282,
+        "lng": -73.9942,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5155,
+        "lng": -0.0922,
+        "is_hq": false
+      },
+      {
+        "city": "Berlin",
+        "country": "Germany",
+        "region": "berlin",
+        "macro_region": "Europe",
+        "lat": 52.52,
+        "lng": 13.405,
+        "is_hq": false
+      },
+      {
+        "city": "Paris",
+        "country": "France",
+        "region": "paris",
+        "macro_region": "Europe",
+        "lat": 48.8566,
+        "lng": 2.3522,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "figure",
+    "stage": "Late",
+    "hq_city": "Sunnyvale, CA",
+    "founded_year": 2022,
+    "employee_count": 1050,
+    "employee_band": "1k–10k",
+    "valuation": "$39B",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Humanoid Robotics",
+      "Embodied AI",
+      "Manufacturing"
+    ],
+    "description": "AI robotics company developing general-purpose autonomous humanoid robots for logistics, manufacturing, and warehouse work.",
+    "funding_summary": "Private; valued at $39B following Series C; over $1.85B total funding raised.",
+    "offices": [
+      {
+        "city": "Sunnyvale",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.4064,
+        "lng": -122.0148,
+        "is_hq": true
+      },
+      {
+        "city": "San Jose",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.3382,
+        "lng": -121.8863,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "five_rings",
+    "stage": "Private",
+    "hq_city": "New York, NY",
+    "founded_year": 2009,
+    "employee_count": 350,
+    "employee_band": "250–1k",
+    "valuation": "—",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Proprietary Trading",
+      "Market Making",
+      "Quantitative Research"
+    ],
+    "description": "Quantitative proprietary trading firm specializing in high-frequency market making and systematic strategies across global markets.",
+    "funding_summary": "Private, self-funded proprietary trading firm.",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7121,
+        "lng": -74.0151,
+        "is_hq": true
+      },
+      {
+        "city": "Boca Raton",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 26.3683,
+        "lng": -80.1289,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5184,
+        "lng": -0.0793,
+        "is_hq": false
+      },
+      {
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "region": "amsterdam",
+        "macro_region": "Europe",
+        "lat": 52.3375,
+        "lng": 4.8732,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "ford",
+    "stage": "Public",
+    "hq_city": "Dearborn, MI",
+    "founded_year": 1903,
+    "employee_count": 171000,
+    "employee_band": "10k+",
+    "valuation": "$42B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Automotive",
+      "Electric Vehicles",
+      "Connected Software"
+    ],
+    "description": "Global automaker manufacturing trucks, SUVs, electric vehicles, and embedded connected-vehicle software platforms.",
+    "funding_summary": "Public (NYSE: F).",
+    "offices": [
+      {
+        "city": "Dearborn",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 42.3223,
+        "lng": -83.1763,
+        "is_hq": true
+      },
+      {
+        "city": "Palo Alto",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.402,
+        "lng": -122.148,
+        "is_hq": false
+      },
+      {
+        "city": "Detroit",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 42.3314,
+        "lng": -83.0458,
+        "is_hq": false
+      },
+      {
+        "city": "Cologne",
+        "country": "Germany",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 50.9375,
+        "lng": 6.9603,
+        "is_hq": false
+      },
+      {
+        "city": "Chennai",
+        "country": "India",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 13.0827,
+        "lng": 80.2707,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "gemini",
+    "stage": "Public",
+    "hq_city": "New York, NY",
+    "founded_year": 2014,
+    "employee_count": 600,
+    "employee_band": "250–1k",
+    "valuation": "$250M",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Cryptocurrency",
+      "Exchange",
+      "Custody"
+    ],
+    "description": "Regulated cryptocurrency exchange and custodian enabling spot trading, institutional custody, and digital asset services.",
+    "funding_summary": "Public (NASDAQ: GEMI); IPO priced at $28/share in September 2025.",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.751,
+        "lng": -73.978,
+        "is_hq": true
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      },
+      {
+        "city": "Gurugram",
+        "country": "India",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 28.4595,
+        "lng": 77.0266,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "genius_ai",
+    "stage": "Late",
+    "hq_city": "New York, NY",
+    "founded_year": 2016,
+    "employee_count": 450,
+    "employee_band": "250–1k",
+    "valuation": "$1.15B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Vertical AI",
+      "Payments",
+      "Scheduling"
+    ],
+    "description": "Vertical AI and fintech platform (formerly GlossGenius) automating scheduling, payments, marketing, and back-office workflows for service businesses.",
+    "funding_summary": "Private; valued at $1.15B after $44M Series D led by Lux Capital (July 2026).",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7425,
+        "lng": -73.9885,
+        "is_hq": true
+      }
+    ]
+  },
+  {
+    "id": "geotab",
+    "stage": "Private",
+    "hq_city": "Oakville, Canada",
+    "founded_year": 2000,
+    "employee_count": 3500,
+    "employee_band": "1k–10k",
+    "valuation": "—",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Fleet Telematics",
+      "IoT Data",
+      "Connected Vehicles"
+    ],
+    "description": "Bootstrapped connected-vehicle and fleet telematics company providing GPS tracking, diagnostics, and data analytics for commercial fleets.",
+    "funding_summary": "Private, bootstrapped; surpassed $1B annual revenue.",
+    "offices": [
+      {
+        "city": "Oakville",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.4675,
+        "lng": -79.6877,
+        "is_hq": true
+      },
+      {
+        "city": "Atlanta",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 33.749,
+        "lng": -84.388,
+        "is_hq": false
+      },
+      {
+        "city": "Las Vegas",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 36.1699,
+        "lng": -115.1398,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Madrid",
+        "country": "Spain",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 40.4168,
+        "lng": -3.7038,
+        "is_hq": false
+      },
+      {
+        "city": "Adelaide",
+        "country": "Australia",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": -34.9285,
+        "lng": 138.6007,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "github",
+    "stage": "Subsidiary",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2008,
+    "employee_count": 3000,
+    "employee_band": "1k–10k",
+    "valuation": "—",
+    "work_policy": "Remote",
+    "core_focus": [
+      "Developer Tools",
+      "Git Hosting",
+      "AI Coding"
+    ],
+    "description": "Source code hosting, CI/CD, and AI coding assistant platform (GitHub Copilot) used by developers worldwide; subsidiary of Microsoft.",
+    "funding_summary": "Subsidiary of Microsoft (acquired for $7.5B in 2018).",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7823,
+        "lng": -122.3912,
+        "is_hq": true
+      },
+      {
+        "city": "Bellevue",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6101,
+        "lng": -122.2015,
+        "is_hq": false
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.758,
+        "lng": -73.9855,
+        "is_hq": false
+      },
+      {
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "region": "amsterdam",
+        "macro_region": "Europe",
+        "lat": 52.3676,
+        "lng": 4.9041,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "gitlab",
+    "stage": "Public",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2011,
+    "employee_count": 2300,
+    "employee_band": "1k–10k",
+    "valuation": "$10B",
+    "work_policy": "Remote",
+    "core_focus": [
+      "DevSecOps",
+      "CI/CD",
+      "Developer Platform"
+    ],
+    "description": "All-remote software company providing a unified DevSecOps platform for planning, source control, CI/CD, and security.",
+    "funding_summary": "Public (NASDAQ: GTLB); IPO in 2021.",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7905,
+        "lng": -122.4033,
+        "is_hq": true
+      }
+    ]
+  },
+  {
+    "id": "glean",
+    "stage": "Late",
+    "hq_city": "Palo Alto, CA",
+    "founded_year": 2019,
+    "employee_count": 1200,
+    "employee_band": "1k–10k",
+    "valuation": "$7.2B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Enterprise Search",
+      "Work AI",
+      "AI Assistants"
+    ],
+    "description": "Enterprise AI platform connecting company SaaS applications into a permission-aware search engine and assistant.",
+    "funding_summary": "Private; valued at $7.2B after $150M Series F (2025).",
+    "offices": [
+      {
+        "city": "Palo Alto",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.4323,
+        "lng": -122.1458,
+        "is_hq": true
+      },
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7749,
+        "lng": -122.4194,
+        "is_hq": false
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7484,
+        "lng": -73.9857,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "goat",
+    "stage": "Late",
+    "hq_city": "Culver City, CA",
+    "founded_year": 2015,
+    "employee_count": 950,
+    "employee_band": "250–1k",
+    "valuation": "$3.7B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Sneaker Resale",
+      "E-Commerce",
+      "Authentication"
+    ],
+    "description": "Online marketplace and authentication platform for sneakers, apparel, and streetwear, also operating Flight Club and Grailed.",
+    "funding_summary": "Private; last priced at $3.7B (Series F, 2021).",
+    "offices": [
+      {
+        "city": "Culver City",
+        "country": "United States",
+        "region": "la",
+        "macro_region": "North America",
+        "lat": 34.0211,
+        "lng": -118.3965,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7282,
+        "lng": -73.9942,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Hong Kong",
+        "country": "China",
+        "region": "hongkong",
+        "macro_region": "Asia-Pacific",
+        "lat": 22.3193,
+        "lng": 114.1694,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "godaddy",
+    "stage": "Public",
+    "hq_city": "Tempe, AZ",
+    "founded_year": 1997,
+    "employee_count": 5800,
+    "employee_band": "1k–10k",
+    "valuation": "$25B",
+    "work_policy": "Remote",
+    "core_focus": [
+      "Domains",
+      "Web Hosting",
+      "SMB Commerce"
+    ],
+    "description": "Internet domain registrar and web hosting company offering website builders, email, and commerce tools for small businesses.",
+    "funding_summary": "Public (NYSE: GDDY); IPO in 2015.",
+    "offices": [
+      {
+        "city": "Tempe",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 33.4255,
+        "lng": -111.94,
+        "is_hq": true
+      },
+      {
+        "city": "Kirkland",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6769,
+        "lng": -122.206,
+        "is_hq": false
+      },
+      {
+        "city": "Sunnyvale",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.3688,
+        "lng": -122.0363,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Gurugram",
+        "country": "India",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 28.4595,
+        "lng": 77.0266,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "goldman_sachs",
+    "stage": "Public",
+    "hq_city": "New York, NY",
+    "founded_year": 1869,
+    "employee_count": 46500,
+    "employee_band": "10k+",
+    "valuation": "$185B",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Investment Banking",
+      "Global Markets",
+      "Asset Management"
+    ],
+    "description": "Global investment banking, securities, and asset management firm employing large quantitative and software engineering teams.",
+    "funding_summary": "Public (NYSE: GS); IPO in 1999.",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7145,
+        "lng": -74.0147,
+        "is_hq": true
+      },
+      {
+        "city": "Salt Lake City",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 40.7608,
+        "lng": -111.891,
+        "is_hq": false
+      },
+      {
+        "city": "Dallas",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 32.7767,
+        "lng": -96.797,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.515,
+        "lng": -0.103,
+        "is_hq": false
+      },
+      {
+        "city": "Warsaw",
+        "country": "Poland",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 52.2297,
+        "lng": 21.0122,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.936,
+        "lng": 77.694,
+        "is_hq": false
+      },
+      {
+        "city": "Hong Kong",
+        "country": "China",
+        "region": "hongkong",
+        "macro_region": "Asia-Pacific",
+        "lat": 22.284,
+        "lng": 114.156,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.281,
+        "lng": 103.851,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6604,
+        "lng": 139.7292,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "google",
+    "stage": "Public",
+    "hq_city": "Mountain View, CA",
+    "founded_year": 1998,
+    "employee_count": 183000,
+    "employee_band": "10k+",
+    "valuation": "$2.2T",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Search",
+      "Cloud Computing",
+      "AI Research"
+    ],
+    "description": "Multinational technology company operating Search, YouTube, Android, Google Cloud, and Gemini AI research under parent Alphabet.",
+    "funding_summary": "Public (NASDAQ: GOOGL) via parent Alphabet Inc.",
+    "offices": [
+      {
+        "city": "Mountain View",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.422,
+        "lng": -122.084,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7413,
+        "lng": -74.0028,
+        "is_hq": false
+      },
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6496,
+        "lng": -122.3481,
+        "is_hq": false
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.2658,
+        "lng": -97.749,
+        "is_hq": false
+      },
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.8781,
+        "lng": -87.6298,
+        "is_hq": false
+      },
+      {
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.6474,
+        "lng": -79.3979,
+        "is_hq": false
+      },
+      {
+        "city": "Montreal",
+        "country": "Canada",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 45.5019,
+        "lng": -73.5674,
+        "is_hq": false
+      },
+      {
+        "city": "Waterloo",
+        "country": "Canada",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 43.4643,
+        "lng": -80.5232,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5327,
+        "lng": -0.1258,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.3385,
+        "lng": -6.2365,
+        "is_hq": false
+      },
+      {
+        "city": "Zurich",
+        "country": "Switzerland",
+        "region": "zurich",
+        "macro_region": "Europe",
+        "lat": 47.3652,
+        "lng": 8.5249,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9916,
+        "lng": 77.6619,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2764,
+        "lng": 103.8,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6606,
+        "lng": 139.7292,
+        "is_hq": false
+      },
+      {
+        "city": "Sydney",
+        "country": "Australia",
+        "region": "sydney",
+        "macro_region": "Asia-Pacific",
+        "lat": -33.8669,
+        "lng": 151.1955,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "grafana",
+    "stage": "Late",
+    "hq_city": "New York, NY",
+    "founded_year": 2014,
+    "employee_count": 1950,
+    "employee_band": "1k–10k",
+    "valuation": "$13B",
+    "work_policy": "Remote",
+    "core_focus": [
+      "Observability",
+      "Open Source",
+      "Cloud Monitoring"
+    ],
+    "description": "Open-source observability company behind Grafana, Loki, Tempo, Mimir, and the managed Grafana Cloud platform.",
+    "funding_summary": "Private; valued at $13B after $400M Series E led by GIC.",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "is_hq": true
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "grammarly",
+    "stage": "Late",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2009,
+    "employee_count": 1400,
+    "employee_band": "1k–10k",
+    "valuation": "$13B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Writing AI",
+      "Productivity",
+      "Enterprise SaaS"
+    ],
+    "description": "AI communication and writing assistant company (operating under Superhuman Platform Inc. following Coda and Superhuman acquisitions).",
+    "funding_summary": "Private; valued at $13B with over $700M ARR and $1B growth financing.",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7928,
+        "lng": -122.3975,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.742,
+        "lng": -73.989,
+        "is_hq": false
+      },
+      {
+        "city": "Vancouver",
+        "country": "Canada",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 49.2827,
+        "lng": -123.1207,
+        "is_hq": false
+      },
+      {
+        "city": "Berlin",
+        "country": "Germany",
+        "region": "berlin",
+        "macro_region": "Europe",
+        "lat": 52.52,
+        "lng": 13.405,
+        "is_hq": false
+      },
+      {
+        "city": "Kyiv",
+        "country": "Ukraine",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 50.4501,
+        "lng": 30.5234,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "granola",
+    "stage": "Growth",
+    "hq_city": "London, United Kingdom",
+    "founded_year": 2023,
+    "employee_count": 165,
+    "employee_band": "50–250",
+    "valuation": "$1.5B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "AI Productivity",
+      "Meeting Notes",
+      "Consumer SaaS"
+    ],
+    "description": "AI-powered notepad that transcribes meetings and enhances rough human notes into structured summaries without joining calls as a bot.",
+    "funding_summary": "Private; valued at $1.5B after $125M Series C led by Index Ventures (Mar 2026).",
+    "offices": [
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": true
+      },
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7749,
+        "lng": -122.4194,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "greptile",
+    "stage": "Growth",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2023,
+    "employee_count": 45,
+    "employee_band": "<50",
+    "valuation": "$750M",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "AI Code Review",
+      "Developer Tools",
+      "Codebase Indexing"
+    ],
+    "description": "Developer tools startup building an AI code review agent that understands full repository context to catch bugs in pull requests.",
+    "funding_summary": "Private; valued at $750M after $50M Series B led by Menlo Ventures (Oct 2026).",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7749,
+        "lng": -122.4194,
+        "is_hq": true
+      }
+    ]
+  },
+  {
+    "id": "grindr",
+    "stage": "Public",
+    "hq_city": "West Hollywood, CA",
+    "founded_year": 2009,
+    "employee_count": 150,
+    "employee_band": "50–250",
+    "valuation": "$3.2B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Social Networking",
+      "Dating App",
+      "Mobile"
+    ],
+    "description": "Location-based social networking and dating app serving the LGBTQ+ community globally.",
+    "funding_summary": "Public (NYSE: GRND); SPAC merger in 2022.",
+    "offices": [
+      {
+        "city": "West Hollywood",
+        "country": "United States",
+        "region": "la",
+        "macro_region": "North America",
+        "lat": 34.0839,
+        "lng": -118.385,
+        "is_hq": true
+      },
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.8781,
+        "lng": -87.6298,
+        "is_hq": false
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "groq",
+    "stage": "Late",
+    "hq_city": "Mountain View, CA",
+    "founded_year": 2016,
+    "employee_count": 150,
+    "employee_band": "50–250",
+    "valuation": "$3.5B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "AI Inference",
+      "Inference Cloud",
+      "Data Centers"
+    ],
+    "description": "AI inference cloud provider operating ultra-low-latency LLM serving infrastructure following a Dec 2025 Nvidia IP/talent licensing deal.",
+    "funding_summary": "Private; ~$3.5B valuation (Aug 2026) post-Nvidia $17B–$20B licensing agreement (Dec 2025).",
+    "offices": [
+      {
+        "city": "Mountain View",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.3941,
+        "lng": -122.0792,
+        "is_hq": true
+      }
+    ]
+  },
+  {
+    "id": "gts",
+    "stage": "Private",
+    "hq_city": "New York, NY",
+    "founded_year": 2006,
+    "employee_count": 350,
+    "employee_band": "250–1k",
+    "valuation": "—",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Market Making",
+      "Electronic Trading",
+      "Quantitative Research"
+    ],
+    "description": "Electronic market maker and designated market maker on the New York Stock Exchange, providing liquidity across equities, futures, and FX.",
+    "funding_summary": "Private, self-funded proprietary trading firm.",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7405,
+        "lng": -73.995,
+        "is_hq": true
+      },
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.8781,
+        "lng": -87.6298,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Paris",
+        "country": "France",
+        "region": "paris",
+        "macro_region": "Europe",
+        "lat": 48.8566,
+        "lng": 2.3522,
+        "is_hq": false
+      },
+      {
+        "city": "Warsaw",
+        "country": "Poland",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 52.2297,
+        "lng": 21.0122,
+        "is_hq": false
+      },
+      {
+        "city": "Tel Aviv",
+        "country": "Israel",
+        "region": "telaviv",
+        "macro_region": "Other",
+        "lat": 32.0853,
+        "lng": 34.7818,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "harvey",
+    "stage": "Late",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2022,
+    "employee_count": 1600,
+    "employee_band": "1k–10k",
+    "valuation": "$15.5B",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Legal AI",
+      "Enterprise AI",
+      "Professional Services"
+    ],
+    "description": "Generative AI platform tailored for law firms, corporate legal departments, and professional services organizations.",
+    "funding_summary": "Private; valued at $15.5B following Series H (Sept 2026).",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7841,
+        "lng": -122.3986,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7484,
+        "lng": -73.9857,
+        "is_hq": false
+      },
+      {
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.6532,
+        "lng": -79.3832,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5155,
+        "lng": -0.0922,
+        "is_hq": false
+      },
+      {
+        "city": "Sydney",
+        "country": "Australia",
+        "region": "sydney",
+        "macro_region": "Asia-Pacific",
+        "lat": -33.8688,
+        "lng": 151.2093,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "home_depot",
+    "stage": "Public",
+    "hq_city": "Atlanta, GA",
+    "founded_year": 1978,
+    "employee_count": 465000,
+    "employee_band": "10k+",
+    "valuation": "$390B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Retail",
+      "Supply Chain Tech",
+      "E-Commerce"
+    ],
+    "description": "Largest home improvement retailer in the United States, operating major software engineering teams for e-commerce and supply chain logistics.",
+    "funding_summary": "Public (NYSE: HD).",
+    "offices": [
+      {
+        "city": "Atlanta",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 33.865,
+        "lng": -84.48,
+        "is_hq": true
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.2672,
+        "lng": -97.7431,
+        "is_hq": false
+      },
+      {
+        "city": "Dallas",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 32.7767,
+        "lng": -96.797,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "hp",
+    "stage": "Public",
+    "hq_city": "Palo Alto, CA",
+    "founded_year": 1939,
+    "employee_count": 58000,
+    "employee_band": "10k+",
+    "valuation": "$32B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Personal Computing",
+      "Printing",
+      "Hardware"
+    ],
+    "description": "Multinational hardware company manufacturing personal computers, printers, 3D printing systems, and commercial peripherals.",
+    "funding_summary": "Public (NYSE: HPQ); separated from HPE in 2015.",
+    "offices": [
+      {
+        "city": "Palo Alto",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.4167,
+        "lng": -122.1489,
+        "is_hq": true
+      },
+      {
+        "city": "Spring",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 30.0799,
+        "lng": -95.4172,
+        "is_hq": false
+      },
+      {
+        "city": "San Diego",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 33.019,
+        "lng": -117.087,
+        "is_hq": false
+      },
+      {
+        "city": "Vancouver",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 45.6387,
+        "lng": -122.6615,
+        "is_hq": false
+      },
+      {
+        "city": "Barcelona",
+        "country": "Spain",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 41.488,
+        "lng": 2.072,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2804,
+        "lng": 103.8165,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "hrt",
+    "stage": "Private",
+    "hq_city": "New York, NY",
+    "founded_year": 2002,
+    "employee_count": 1100,
+    "employee_band": "1k–10k",
+    "valuation": "—",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Quantitative Trading",
+      "Machine Learning",
+      "Low-Latency Systems"
+    ],
+    "description": "Multi-asset quantitative trading firm combining statistical research, machine learning, and high-performance systems engineering.",
+    "funding_summary": "Private, self-funded proprietary trading firm.",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7114,
+        "lng": -74.0117,
+        "is_hq": true
+      },
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.8832,
+        "lng": -87.6324,
+        "is_hq": false
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.2672,
+        "lng": -97.7431,
+        "is_hq": false
+      },
+      {
+        "city": "Boston",
+        "country": "United States",
+        "region": "boston",
+        "macro_region": "North America",
+        "lat": 42.3601,
+        "lng": -71.0589,
+        "is_hq": false
+      },
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6062,
+        "lng": -122.3321,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.515,
+        "lng": -0.085,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.3498,
+        "lng": -6.2603,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      },
+      {
+        "city": "Hong Kong",
+        "country": "China",
+        "region": "hongkong",
+        "macro_region": "Asia-Pacific",
+        "lat": 22.2819,
+        "lng": 114.1588,
+        "is_hq": false
+      },
+      {
+        "city": "Shanghai",
+        "country": "China",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "is_hq": false
+      },
+      {
+        "city": "Mumbai",
+        "country": "India",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 19.076,
+        "lng": 72.8777,
+        "is_hq": false
+      },
+      {
+        "city": "Seoul",
+        "country": "South Korea",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 37.5665,
+        "lng": 126.978,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "huawei",
+    "stage": "Private",
+    "hq_city": "Shenzhen, China",
+    "founded_year": 1987,
+    "employee_count": 208000,
+    "employee_band": "10k+",
+    "valuation": "—",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Telecom Infrastructure",
+      "Consumer Devices",
+      "Cloud & Silicon"
+    ],
+    "description": "Chinese multinational designing telecommunications infrastructure, smartphones, enterprise cloud services, and AI accelerators.",
+    "funding_summary": "Private, employee-owned via virtual restricted shares.",
+    "offices": [
+      {
+        "city": "Shenzhen",
+        "country": "China",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 22.656,
+        "lng": 114.058,
+        "is_hq": true
+      },
+      {
+        "city": "Shanghai",
+        "country": "China",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "is_hq": false
+      },
+      {
+        "city": "Beijing",
+        "country": "China",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 39.9042,
+        "lng": 116.4074,
+        "is_hq": false
+      },
+      {
+        "city": "Munich",
+        "country": "Germany",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 48.1351,
+        "lng": 11.582,
+        "is_hq": false
+      },
+      {
+        "city": "Zurich",
+        "country": "Switzerland",
+        "region": "zurich",
+        "macro_region": "Europe",
+        "lat": 47.3769,
+        "lng": 8.5417,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "hubspot",
+    "stage": "Public",
+    "hq_city": "Cambridge, MA",
+    "founded_year": 2006,
+    "employee_count": 8200,
+    "employee_band": "1k–10k",
+    "valuation": "$34B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "CRM",
+      "Marketing Automation",
+      "SaaS"
+    ],
+    "description": "Cloud software company providing an integrated CRM platform for marketing, sales, customer service, and content management.",
+    "funding_summary": "Public (NYSE: HUBS); IPO in 2014.",
+    "offices": [
+      {
+        "city": "Cambridge",
+        "country": "United States",
+        "region": "boston",
+        "macro_region": "North America",
+        "lat": 42.3668,
+        "lng": -71.0773,
+        "is_hq": true
+      },
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7897,
+        "lng": -122.4014,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.3385,
+        "lng": -6.245,
+        "is_hq": false
+      },
+      {
+        "city": "Berlin",
+        "country": "Germany",
+        "region": "berlin",
+        "macro_region": "Europe",
+        "lat": 52.52,
+        "lng": 13.405,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      },
+      {
+        "city": "Sydney",
+        "country": "Australia",
+        "region": "sydney",
+        "macro_region": "Asia-Pacific",
+        "lat": -33.8688,
+        "lng": 151.2093,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "hugging_face",
+    "stage": "Late",
+    "hq_city": "Brooklyn, NY",
+    "founded_year": 2016,
+    "employee_count": 350,
+    "employee_band": "250–1k",
+    "valuation": "$12.9B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Open-Source AI",
+      "ML Platform",
+      "Model Hub"
+    ],
+    "description": "Open-source machine learning platform hosting pre-trained models, datasets, Transformers library, and inference tooling.",
+    "funding_summary": "Private; last priced at $4.5B (Series D, 2023), reported ~$12.9B–$13B Nvidia deal context.",
+    "offices": [
+      {
+        "city": "Brooklyn",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7036,
+        "lng": -73.987,
+        "is_hq": true
+      },
+      {
+        "city": "Paris",
+        "country": "France",
+        "region": "paris",
+        "macro_region": "Europe",
+        "lat": 48.8541,
+        "lng": 2.3715,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "ibm",
+    "stage": "Public",
+    "hq_city": "Armonk, NY",
+    "founded_year": 1911,
+    "employee_count": 270000,
+    "employee_band": "10k+",
+    "valuation": "$215B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Hybrid Cloud",
+      "Enterprise AI",
+      "Consulting"
+    ],
+    "description": "Enterprise technology and consulting multinational operating Red Hat, mainframe infrastructure, watsonx AI, and quantum computing research.",
+    "funding_summary": "Public (NYSE: IBM).",
+    "offices": [
+      {
+        "city": "Armonk",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 41.108,
+        "lng": -73.7206,
+        "is_hq": true
+      },
+      {
+        "city": "Yorktown Heights",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 41.2097,
+        "lng": -73.8059,
+        "is_hq": false
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.4055,
+        "lng": -97.7182,
+        "is_hq": false
+      },
+      {
+        "city": "San Jose",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.2431,
+        "lng": -121.849,
+        "is_hq": false
+      },
+      {
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.849,
+        "lng": -79.354,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.3436,
+        "lng": -6.2475,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Zurich",
+        "country": "Switzerland",
+        "region": "zurich",
+        "macro_region": "Europe",
+        "lat": 47.309,
+        "lng": 8.545,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 13.0479,
+        "lng": 77.62,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "ideogram",
+    "stage": "Growth",
+    "hq_city": "Toronto, Canada",
+    "founded_year": 2022,
+    "employee_count": 65,
+    "employee_band": "50–250",
+    "valuation": "$320M",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Generative AI",
+      "Image Synthesis",
+      "Typography"
+    ],
+    "description": "AI research lab founded by ex-Google Brain researchers building text-to-image models known for accurate typography rendering.",
+    "funding_summary": "Private; last reported valuation ~$320M following Series A (2024).",
+    "offices": [
+      {
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.6532,
+        "lng": -79.3832,
+        "is_hq": true
+      },
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7749,
+        "lng": -122.4194,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "imc",
+    "stage": "Private",
+    "hq_city": "Amsterdam, Netherlands",
+    "founded_year": 1989,
+    "employee_count": 1400,
+    "employee_band": "1k–10k",
+    "valuation": "—",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Market Making",
+      "Options Trading",
+      "Quantitative Research"
+    ],
+    "description": "Global proprietary trading firm and market maker providing liquidity across options, equities, ETFs, and futures worldwide.",
+    "funding_summary": "Private, self-funded proprietary trading firm.",
+    "offices": [
+      {
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "region": "amsterdam",
+        "macro_region": "Europe",
+        "lat": 52.34103,
+        "lng": 4.85781,
+        "is_hq": true
+      },
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.87877,
+        "lng": -87.63597,
+        "is_hq": false
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.515,
+        "lng": -0.085,
+        "is_hq": false
+      },
+      {
+        "city": "Zug",
+        "country": "Switzerland",
+        "region": "zurich",
+        "macro_region": "Europe",
+        "lat": 47.1662,
+        "lng": 8.5155,
+        "is_hq": false
+      },
+      {
+        "city": "Sydney",
+        "country": "Australia",
+        "region": "sydney",
+        "macro_region": "Asia-Pacific",
+        "lat": -33.8688,
+        "lng": 151.2093,
+        "is_hq": false
+      },
+      {
+        "city": "Mumbai",
+        "country": "India",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 19.076,
+        "lng": 72.8777,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      },
+      {
+        "city": "Hong Kong",
+        "country": "China",
+        "region": "hongkong",
+        "macro_region": "Asia-Pacific",
+        "lat": 22.2819,
+        "lng": 114.1588,
+        "is_hq": false
+      },
+      {
+        "city": "Seoul",
+        "country": "South Korea",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 37.5665,
+        "lng": 126.978,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "instacart",
+    "stage": "Public",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2012,
+    "employee_count": 3500,
+    "employee_band": "1k–10k",
+    "valuation": "$11B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Grocery Delivery",
+      "Marketplace",
+      "Retail Media"
+    ],
+    "description": "Grocery delivery and pickup platform providing consumer ordering, retail media advertising, and e-commerce software for grocers.",
+    "funding_summary": "Public (NASDAQ: CART); IPO in 2023.",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.79152,
+        "lng": -122.39687,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.74844,
+        "lng": -73.98566,
+        "is_hq": false
+      },
+      {
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.64713,
+        "lng": -79.38715,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "intel",
+    "stage": "Public",
+    "hq_city": "Santa Clara, CA",
+    "founded_year": 1968,
+    "employee_count": 108900,
+    "employee_band": "10k+",
+    "valuation": "$95B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Semiconductors",
+      "CPUs",
+      "Foundry"
+    ],
+    "description": "Semiconductor designer and manufacturer producing x86 CPUs, data center chips, GPUs, and contract foundry fabrication services.",
+    "funding_summary": "Public (NASDAQ: INTC).",
+    "offices": [
+      {
+        "city": "Santa Clara",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.388,
+        "lng": -121.96358,
+        "is_hq": true
+      },
+      {
+        "city": "Hillsboro",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 45.53713,
+        "lng": -122.93352,
+        "is_hq": false
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.40406,
+        "lng": -97.71765,
+        "is_hq": false
+      },
+      {
+        "city": "Folsom",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 38.6649,
+        "lng": -121.1817,
+        "is_hq": false
+      },
+      {
+        "city": "Chandler",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 33.3062,
+        "lng": -111.8413,
+        "is_hq": false
+      },
+      {
+        "city": "Leixlip",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.364,
+        "lng": -6.494,
+        "is_hq": false
+      },
+      {
+        "city": "Haifa",
+        "country": "Israel",
+        "region": "other",
+        "macro_region": "Other",
+        "lat": 32.794,
+        "lng": 34.9896,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "intuit",
+    "stage": "Public",
+    "hq_city": "Mountain View, CA",
+    "founded_year": 1983,
+    "employee_count": 18800,
+    "employee_band": "10k+",
+    "valuation": "$175B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Tax Software",
+      "Small Business",
+      "Fintech"
+    ],
+    "description": "Financial software company behind TurboTax, QuickBooks, Credit Karma, and Mailchimp serving consumers and small businesses.",
+    "funding_summary": "Public (NASDAQ: INTU).",
+    "offices": [
+      {
+        "city": "Mountain View",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.40578,
+        "lng": -122.06618,
+        "is_hq": true
+      },
+      {
+        "city": "San Diego",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 32.9026,
+        "lng": -117.201,
+        "is_hq": false
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.72976,
+        "lng": -73.99125,
+        "is_hq": false
+      },
+      {
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.6532,
+        "lng": -79.3832,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Tel Aviv",
+        "country": "Israel",
+        "region": "telaviv",
+        "macro_region": "Other",
+        "lat": 32.0853,
+        "lng": 34.7818,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "jane_street",
+    "stage": "Private",
+    "hq_city": "New York, NY",
+    "founded_year": 2000,
+    "employee_count": 2600,
+    "employee_band": "1k–10k",
+    "valuation": "—",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Quantitative Trading",
+      "Market Making",
+      "ETF Liquidity"
+    ],
+    "description": "Global quantitative trading firm and liquidity provider across ETFs, equities, bonds, options, and currencies, known for OCaml systems engineering.",
+    "funding_summary": "Private, self-funded proprietary trading firm.",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.71361,
+        "lng": -74.0153,
+        "is_hq": true
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.51449,
+        "lng": -0.09372,
+        "is_hq": false
+      },
+      {
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "region": "amsterdam",
+        "macro_region": "Europe",
+        "lat": 52.3396,
+        "lng": 4.8732,
+        "is_hq": false
+      },
+      {
+        "city": "Hong Kong",
+        "country": "China",
+        "region": "hongkong",
+        "macro_region": "Asia-Pacific",
+        "lat": 22.282,
+        "lng": 114.159,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2835,
+        "lng": 103.8513,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "jpmorgan",
+    "stage": "Public",
+    "hq_city": "New York, NY",
+    "founded_year": 1799,
+    "employee_count": 317000,
+    "employee_band": "10k+",
+    "valuation": "$710B",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Investment Banking",
+      "Commercial Banking",
+      "Payments"
+    ],
+    "description": "Largest US bank by assets and investment banking revenue, operating global consumer banking, asset management, and trading technology platforms.",
+    "funding_summary": "Public (NYSE: JPM).",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.75618,
+        "lng": -73.97558,
+        "is_hq": true
+      },
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.8808,
+        "lng": -87.6298,
+        "is_hq": false
+      },
+      {
+        "city": "Seattle",
+        "country": "United States",
+        "region": "seattle",
+        "macro_region": "North America",
+        "lat": 47.6062,
+        "lng": -122.3321,
+        "is_hq": false
+      },
+      {
+        "city": "Plano",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 33.076,
+        "lng": -96.819,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.50503,
+        "lng": -0.01958,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9279,
+        "lng": 77.6846,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      },
+      {
+        "city": "Hong Kong",
+        "country": "China",
+        "region": "hongkong",
+        "macro_region": "Asia-Pacific",
+        "lat": 22.2819,
+        "lng": 114.1588,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "jump_trading",
+    "stage": "Private",
+    "hq_city": "Chicago, IL",
+    "founded_year": 1999,
+    "employee_count": 1400,
+    "employee_band": "1k–10k",
+    "valuation": "—",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Algorithmic Trading",
+      "Quantitative Research",
+      "High-Performance Computing"
+    ],
+    "description": "Research-driven proprietary trading firm specializing in algorithmic and high-frequency trading across futures, equities, options, and crypto.",
+    "funding_summary": "Private, self-funded proprietary trading firm.",
+    "offices": [
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.89669,
+        "lng": -87.64426,
+        "is_hq": true
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7436,
+        "lng": -73.9876,
+        "is_hq": false
+      },
+      {
+        "city": "Austin",
+        "country": "United States",
+        "region": "austin",
+        "macro_region": "North America",
+        "lat": 30.2673,
+        "lng": -97.7431,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.515,
+        "lng": -0.085,
+        "is_hq": false
+      },
+      {
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "region": "amsterdam",
+        "macro_region": "Europe",
+        "lat": 52.3676,
+        "lng": 4.9041,
+        "is_hq": false
+      },
+      {
+        "city": "Paris",
+        "country": "France",
+        "region": "paris",
+        "macro_region": "Europe",
+        "lat": 48.8566,
+        "lng": 2.3522,
+        "is_hq": false
+      },
+      {
+        "city": "Bristol",
+        "country": "United Kingdom",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 51.4545,
+        "lng": -2.5879,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      },
+      {
+        "city": "Hong Kong",
+        "country": "China",
+        "region": "hongkong",
+        "macro_region": "Asia-Pacific",
+        "lat": 22.2819,
+        "lng": 114.1588,
+        "is_hq": false
+      },
+      {
+        "city": "Shanghai",
+        "country": "China",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "is_hq": false
+      },
+      {
+        "city": "Mumbai",
+        "country": "India",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 19.076,
+        "lng": 72.8777,
+        "is_hq": false
+      },
+      {
+        "city": "Sydney",
+        "country": "Australia",
+        "region": "sydney",
+        "macro_region": "Asia-Pacific",
+        "lat": -33.8688,
+        "lng": 151.2093,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "kalshi",
+    "stage": "Late",
+    "hq_city": "New York, NY",
+    "founded_year": 2018,
+    "employee_count": 550,
+    "employee_band": "250–1k",
+    "valuation": "$40B",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Prediction Markets",
+      "Financial Exchange",
+      "Fintech"
+    ],
+    "description": "CFTC-regulated financial exchange enabling users and institutions to trade event contracts on economics, politics, sports, and weather.",
+    "funding_summary": "Private; valued at $40B following Series G (Oct 2026).",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7282,
+        "lng": -73.9942,
+        "is_hq": true
+      }
+    ]
+  },
+  {
+    "id": "khan_academy",
+    "stage": "Private",
+    "hq_city": "Mountain View, CA",
+    "founded_year": 2008,
+    "employee_count": 300,
+    "employee_band": "250–1k",
+    "valuation": "—",
+    "work_policy": "Remote",
+    "core_focus": [
+      "EdTech",
+      "Nonprofit",
+      "AI Tutoring"
+    ],
+    "description": "Nonprofit educational organization providing free online courses, practice exercises, and AI tutoring (Khanmigo) for students and teachers.",
+    "funding_summary": "Nonprofit 501(c)(3) funded by philanthropic grants and donations.",
+    "offices": [
+      {
+        "city": "Mountain View",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.394,
+        "lng": -122.078,
+        "is_hq": true
+      }
+    ]
+  },
+  {
+    "id": "kinaxis",
+    "stage": "Public",
+    "hq_city": "Ottawa, Canada",
+    "founded_year": 1984,
+    "employee_count": 1900,
+    "employee_band": "1k–10k",
+    "valuation": "$4.7B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Supply Chain",
+      "Enterprise SaaS",
+      "AI Planning"
+    ],
+    "description": "Canadian software company providing cloud-based supply chain orchestration and planning software (Maestro) for global enterprises.",
+    "funding_summary": "Public (TSX: KXS); market cap ~$4.7B USD.",
+    "offices": [
+      {
+        "city": "Ottawa",
+        "country": "Canada",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 45.2977,
+        "lng": -75.9141,
+        "is_hq": true
+      },
+      {
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "toronto",
+        "macro_region": "North America",
+        "lat": 43.6532,
+        "lng": -79.3832,
+        "is_hq": false
+      },
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.8781,
+        "lng": -87.6298,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Chennai",
+        "country": "India",
+        "region": "other",
+        "macro_region": "Asia-Pacific",
+        "lat": 13.0827,
+        "lng": 80.2707,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "klarna",
+    "stage": "Public",
+    "hq_city": "Stockholm, Sweden",
+    "founded_year": 2005,
+    "employee_count": 3500,
+    "employee_band": "1k–10k",
+    "valuation": "$15B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "BNPL",
+      "Payments",
+      "Fintech"
+    ],
+    "description": "Swedish fintech and digital banking platform offering buy-now-pay-later checkout, consumer shopping tools, and merchant payments.",
+    "funding_summary": "Public (NYSE: KLAR); IPO priced at $40/share ($15.1B) in September 2025.",
+    "offices": [
+      {
+        "city": "Stockholm",
+        "country": "Sweden",
+        "region": "other",
+        "macro_region": "Europe",
+        "lat": 59.3406,
+        "lng": 18.0569,
+        "is_hq": true
+      },
+      {
+        "city": "Berlin",
+        "country": "Germany",
+        "region": "berlin",
+        "macro_region": "Europe",
+        "lat": 52.52,
+        "lng": 13.405,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5045,
+        "lng": -0.115,
+        "is_hq": false
+      },
+      {
+        "city": "Columbus",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 39.9678,
+        "lng": -83.0017,
+        "is_hq": false
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7549,
+        "lng": -73.984,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "kraken",
+    "stage": "Late",
+    "hq_city": "Cheyenne, WY",
+    "founded_year": 2011,
+    "employee_count": 3000,
+    "employee_band": "1k–10k",
+    "valuation": "$18B",
+    "work_policy": "Remote",
+    "core_focus": [
+      "Cryptocurrency",
+      "Exchange",
+      "Derivatives"
+    ],
+    "description": "Global cryptocurrency exchange and digital asset platform operated by Payward, offering spot, futures, and institutional trading.",
+    "funding_summary": "Private; ~$15B–$20B private valuations, confidential S-1 filed Nov 2025.",
+    "offices": [
+      {
+        "city": "Cheyenne",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 41.13399,
+        "lng": -104.82025,
+        "is_hq": true
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "l3harris",
+    "stage": "Public",
+    "hq_city": "Melbourne, FL",
+    "founded_year": 2019,
+    "employee_count": 47000,
+    "employee_band": "10k+",
+    "valuation": "$44B",
+    "work_policy": "In-Office",
+    "core_focus": [
+      "Defense Tech",
+      "Aerospace",
+      "Space Systems"
+    ],
+    "description": "Aerospace and defense prime contractor supplying tactical communications, avionics, rocket propulsion (Aerojet Rocketdyne), and space systems.",
+    "funding_summary": "Public (NYSE: LHX); formed via 2019 merger of L3 Technologies and Harris Corp.",
+    "offices": [
+      {
+        "city": "Melbourne",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 28.0836,
+        "lng": -80.6081,
+        "is_hq": true
+      },
+      {
+        "city": "Arlington",
+        "country": "United States",
+        "region": "dc",
+        "macro_region": "North America",
+        "lat": 38.8816,
+        "lng": -77.091,
+        "is_hq": false
+      },
+      {
+        "city": "Salt Lake City",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 40.7608,
+        "lng": -111.891,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "lexisnexis",
+    "stage": "Subsidiary",
+    "hq_city": "New York, NY",
+    "founded_year": 1973,
+    "employee_count": 11000,
+    "employee_band": "10k+",
+    "valuation": "—",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Legal Tech",
+      "Risk Analytics",
+      "Data Services"
+    ],
+    "description": "Legal, regulatory, and business analytics provider offering research databases and risk-decisioning software; subsidiary of RELX plc.",
+    "funding_summary": "Subsidiary of public parent RELX plc (NYSE: RELX).",
+    "offices": [
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7527,
+        "lng": -73.9772,
+        "is_hq": true
+      },
+      {
+        "city": "Raleigh",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 35.7796,
+        "lng": -78.6382,
+        "is_hq": false
+      },
+      {
+        "city": "Atlanta",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 33.749,
+        "lng": -84.388,
+        "is_hq": false
+      },
+      {
+        "city": "Dayton",
+        "country": "United States",
+        "region": "other",
+        "macro_region": "North America",
+        "lat": 39.7589,
+        "lng": -84.1916,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5155,
+        "lng": -0.0922,
+        "is_hq": false
+      },
+      {
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "region": "amsterdam",
+        "macro_region": "Europe",
+        "lat": 52.3676,
+        "lng": 4.9041,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "lime",
+    "stage": "Public",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2017,
+    "employee_count": 1200,
+    "employee_band": "1k–10k",
+    "valuation": "$1.7B",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Micromobility",
+      "Electric Vehicles",
+      "Urban Transit"
+    ],
+    "description": "Shared electric micromobility operator (Neutron Holdings) providing e-scooter and e-bike rentals across cities worldwide.",
+    "funding_summary": "Public (NASDAQ: LIME); IPO valued at ~$1.66B.",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7876,
+        "lng": -122.4006,
+        "is_hq": true
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "is_hq": false
+      },
+      {
+        "city": "Berlin",
+        "country": "Germany",
+        "region": "berlin",
+        "macro_region": "Europe",
+        "lat": 52.52,
+        "lng": 13.405,
+        "is_hq": false
+      }
+    ]
+  },
+  {
+    "id": "linear",
+    "stage": "Late",
+    "hq_city": "San Francisco, CA",
+    "founded_year": 2019,
+    "employee_count": 160,
+    "employee_band": "50–250",
+    "valuation": "$2.5B",
+    "work_policy": "Remote",
+    "core_focus": [
+      "Issue Tracking",
+      "Product Management",
+      "Developer Tools"
+    ],
+    "description": "Software company building a fast, keyboard-first issue tracking and product planning platform for engineering teams.",
+    "funding_summary": "Private; valued at $2.5B following Aug 2026 tender offer (up from $1.25B Series C).",
+    "offices": [
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7641,
+        "lng": -122.4321,
+        "is_hq": true
+      }
+    ]
+  },
+  {
+    "id": "linkedin",
+    "stage": "Subsidiary",
+    "hq_city": "Sunnyvale, CA",
+    "founded_year": 2002,
+    "employee_count": 18500,
+    "employee_band": "10k+",
+    "valuation": "—",
+    "work_policy": "Hybrid",
+    "core_focus": [
+      "Professional Network",
+      "Recruiting",
+      "B2B Ads"
+    ],
+    "description": "Global professional networking, recruiting, and B2B marketing platform; subsidiary of Microsoft Corporation.",
+    "funding_summary": "Subsidiary of Microsoft (acquired for $26.2B in 2016).",
+    "offices": [
+      {
+        "city": "Sunnyvale",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.423,
+        "lng": -122.0296,
+        "is_hq": true
+      },
+      {
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "bay",
+        "macro_region": "North America",
+        "lat": 37.7863,
+        "lng": -122.3966,
+        "is_hq": false
+      },
+      {
+        "city": "New York",
+        "country": "United States",
+        "region": "nyc",
+        "macro_region": "North America",
+        "lat": 40.7406,
+        "lng": -73.9899,
+        "is_hq": false
+      },
+      {
+        "city": "Chicago",
+        "country": "United States",
+        "region": "chicago",
+        "macro_region": "North America",
+        "lat": 41.8832,
+        "lng": -87.6324,
+        "is_hq": false
+      },
+      {
+        "city": "Dublin",
+        "country": "Ireland",
+        "region": "dublin",
+        "macro_region": "Europe",
+        "lat": 53.338,
+        "lng": -6.245,
+        "is_hq": false
+      },
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "london",
+        "macro_region": "Europe",
+        "lat": 51.5155,
+        "lng": -0.0922,
+        "is_hq": false
+      },
+      {
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "bengaluru",
+        "macro_region": "Asia-Pacific",
+        "lat": 12.9716,
+        "lng": 77.5946,
+        "is_hq": false
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "singapore",
+        "macro_region": "Asia-Pacific",
+        "lat": 1.2834,
+        "lng": 103.851,
+        "is_hq": false
+      },
+      {
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "tokyo",
+        "macro_region": "Asia-Pacific",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "is_hq": false
+      }
+    ]
+  }
+]
