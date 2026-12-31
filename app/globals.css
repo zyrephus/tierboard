@@ -787,4 +787,16 @@ kbd {
   .co-stats { gap: 20px 28px; }
 }
 
-.tier-emblem { flex-shrink: 0; display: block; }
+.tier-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
