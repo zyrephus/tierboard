@@ -135,6 +135,7 @@ export const CardWebGLSurface = forwardRef<CardWebGLHandle, CardWebGLSurfaceProp
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       renderer.setPixelRatio(dpr);
+      renderer.setClearColor(0xf8f9fc, 1);
 
       const scene = new Scene();
       const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);

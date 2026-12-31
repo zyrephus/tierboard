@@ -9,7 +9,6 @@ import { PrestigeHistory, useCompanyHistory } from './PrestigeHistory';
 import { supabase } from '@/lib/supabase';
 import { useSectors } from '@/lib/sectors-context';
 import { TierEmblem } from '@/components/TierEmblem';
-import { CollectibleCompanyCard } from '@/components/CollectibleCompanyCard';
 import { tierFor } from '@/lib/tier';
 import { winProbability, sectorStandings, closestPeers, isRanked } from '@/lib/company';
 import { useCountUp } from '@/lib/useCountUp';
@@ -38,34 +37,27 @@ function Stat({ value, label, prefix = '', of }: { value: number; label: string;
 function CompanySkeleton() {
   return (
     <div className="co-page" aria-hidden="true">
-      <div className="co-hero">
-        <div className="co-hero-main">
-          <header className="co-head">
-            <div className="skeleton" style={{ width: 64, height: 64, borderRadius: 10 }} />
-            <div className="co-head-text">
-              <div className="skeleton" style={{ width: 180, height: 24 }} />
-              <div className="skeleton" style={{ width: '70%', height: 13 }} />
-              <div className="co-tags">
-                <div className="skeleton" style={{ width: 64, height: 17 }} />
-                <div className="skeleton" style={{ width: 52, height: 17 }} />
-              </div>
-              <div className="skeleton" style={{ width: 90, height: 17 }} />
-            </div>
-            <div className="skeleton" style={{ width: 52, height: 28 }} />
-          </header>
-
-          <div className="co-stats">
-            {[72, 88, 56, 40].map((w, i) => (
-              <div className="co-stat" key={i}>
-                <div className="skeleton" style={{ width: w, height: 26 }} />
-                <div className="skeleton" style={{ width: w * 0.8, height: 10 }} />
-              </div>
-            ))}
+      <header className="co-head">
+        <div className="skeleton" style={{ width: 64, height: 64, borderRadius: 10 }} />
+        <div className="co-head-text">
+          <div className="skeleton" style={{ width: 180, height: 24 }} />
+          <div className="skeleton" style={{ width: '70%', height: 13 }} />
+          <div className="co-tags">
+            <div className="skeleton" style={{ width: 64, height: 17 }} />
+            <div className="skeleton" style={{ width: 52, height: 17 }} />
           </div>
+          <div className="skeleton" style={{ width: 90, height: 17 }} />
         </div>
-        <div className="co-hero-card">
-          <div className="skeleton" style={{ width: '100%', height: 390, borderRadius: 16 }} />
-        </div>
+        <div className="skeleton" style={{ width: 52, height: 28 }} />
+      </header>
+
+      <div className="co-stats">
+        {[72, 88, 56, 40].map((w, i) => (
+          <div className="co-stat" key={i}>
+            <div className="skeleton" style={{ width: w, height: 26 }} />
+            <div className="skeleton" style={{ width: w * 0.8, height: 10 }} />
+          </div>
+        ))}
       </div>
 
       <section className="co-section">
@@ -140,64 +132,48 @@ export function CompanyScreen({ id, state }: { id: string; state: StoreState }) 
 
   return (
     <div className="co-page">
-      <div className="co-hero">
-        <div className="co-hero-main">
-          <header className="co-head">
-            <Logo company={company} size={64} />
-            <div className="co-head-text">
-              <h1 className="co-name">{company.name}</h1>
-              <p className="co-tagline">{company.tagline}</p>
-              <div className="co-tags">
-                {company.sectors.map(sid => <SectorPill key={sid} sectorId={sid} size="md" />)}
-              </div>
-              {company.websiteUrl && (
-                <a href={company.websiteUrl} target="_blank" rel="noopener noreferrer" className="co-website">
-                  {company.websiteUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-                  <span className="co-website-arrow">↗</span>
-                </a>
-              )}
-            </div>
-            <div className="co-rank">
-              {ranked && company.rank != null && <TierEmblem tier={tierFor(company.rank)} size={44} className="co-tier" />}
-              <div className="co-rank-text">
-                <span className="co-rank-num">{ranked ? <OverallRank rank={company.rank ?? 0} /> : '—'}</span>
-                <span className="co-rank-label">overall</span>
-              </div>
-            </div>
-          </header>
-
-          {!ranked ? (
-            <div className="co-unranked">
-              Not enough votes yet. {company.name} joins the board after the next hourly ranking run.
-            </div>
-          ) : (
-            <div className="co-stats">
-              <Stat value={Math.round(company.elo)} label="Prestige" />
-              {standings.map(s => (
-                <Stat key={s.sectorId} value={s.rank} of={s.total} prefix="#" label={`in ${sectorLabel(s.sectorId)}`} />
-              ))}
-              <Stat value={company.games} label="Matchups" />
-              <div className="co-stat">
-                <span className="co-stat-val co-stat-trend"><TrendArrow value={company.delta24h} /></span>
-                <span className="co-stat-label">24h</span>
-              </div>
-            </div>
+      <header className="co-head">
+        <Logo company={company} size={64} />
+        <div className="co-head-text">
+          <h1 className="co-name">{company.name}</h1>
+          <p className="co-tagline">{company.tagline}</p>
+          <div className="co-tags">
+            {company.sectors.map(sid => <SectorPill key={sid} sectorId={sid} size="md" />)}
+          </div>
+          {company.websiteUrl && (
+            <a href={company.websiteUrl} target="_blank" rel="noopener noreferrer" className="co-website">
+              {company.websiteUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+              <span className="co-website-arrow">↗</span>
+            </a>
           )}
         </div>
-
-        <div className="co-hero-card">
-          <CollectibleCompanyCard
-            company={company}
-            showTier={ranked}
-            rank={ranked ? company.rank : null}
-            aura={ranked ? Math.round(company.elo) : null}
-            variant="detail"
-          />
+        <div className="co-rank">
+          {ranked && company.rank != null && <TierEmblem tier={tierFor(company.rank)} size={44} className="co-tier" />}
+          <div className="co-rank-text">
+            <span className="co-rank-num">{ranked ? <OverallRank rank={company.rank ?? 0} /> : '—'}</span>
+            <span className="co-rank-label">overall</span>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {ranked && (
+      {!ranked ? (
+        <div className="co-unranked">
+          Not enough votes yet. {company.name} joins the board after the next hourly ranking run.
+        </div>
+      ) : (
         <>
+          <div className="co-stats">
+            <Stat value={Math.round(company.elo)} label="Prestige" />
+            {standings.map(s => (
+              <Stat key={s.sectorId} value={s.rank} of={s.total} prefix="#" label={`in ${sectorLabel(s.sectorId)}`} />
+            ))}
+            <Stat value={company.games} label="Matchups" />
+            <div className="co-stat">
+              <span className="co-stat-val co-stat-trend"><TrendArrow value={company.delta24h} /></span>
+              <span className="co-stat-label">24h</span>
+            </div>
+          </div>
+
           <PrestigeHistory history={history} />
 
           <section className="co-section">

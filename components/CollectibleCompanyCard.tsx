@@ -2,35 +2,36 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Logo } from '@/components/Logo';
+import { SectorPill } from '@/components/SectorPill';
 import { TierEmblem } from '@/components/TierEmblem';
-import { useSectors } from '@/lib/sectors-context';
 import { tierFor } from '@/lib/tier';
 import { isRanked } from '@/lib/company';
-import { buildCardMetadataRows, resolveCardTheme } from '@/lib/cardTheme';
+import { resolveCardTheme } from '@/lib/cardTheme';
+import { useLogoPalette } from '@/lib/useLogoPalette';
 import { CardWebGLSurface, type CardWebGLHandle } from './collectible/CardWebGLSurface';
 import type { CompanyState } from '@/lib/types';
 
 export interface CollectibleCompanyCardProps {
   company: CompanyState;
-  /** Show TierEmblem and rank/aura badge (true on /company/[id], false on /vote). */
+  /** Show TierEmblem on detail views; always false on /vote. */
   showTier?: boolean;
   /** Optional explicit overall rank (defaults to company.rank when showTier is true). */
   rank?: number | null;
-  /** Optional explicit Aura / Prestige score (defaults to company.elo when showTier is true). */
+  /** Optional explicit Aura / Prestige score (kept for prop compatibility). */
   aura?: number | null;
   /** Interactive voting mode handler. Renders as a `<button>` when provided. */
   onSelect?: () => void;
   /** Disable selection/hover motion (e.g. during voting cooldown). */
   disabled?: boolean;
-  /** Highlight card as the reigning gauntlet champion. */
+  /** Kept for caller compatibility; not rendered on the card to avoid visual bias. */
   isChampion?: boolean;
   /** Transient picked state after user votes for this card. */
   picked?: boolean;
   /** Transient dimmed state when the opposing card was voted for. */
   dimmed?: boolean;
-  /** Display the bottom voting call-to-action strip. */
+  /** Kept for caller compatibility. */
   showFooterCta?: boolean;
-  /** Optional keyboard shortcut badge shown in the footer CTA (e.g. "←" or "→"). */
+  /** Kept for caller compatibility. */
   hotkeyLabel?: string;
   /** Optional alignment/side class hint ('left' | 'right'). */
   side?: 'left' | 'right';
@@ -42,7 +43,7 @@ export interface CollectibleCompanyCardProps {
   ariaLabel?: string;
 }
 
-const MAX_TILT_DEG = 9.5;
+const MAX_TILT_DEG = 7.5;
 const LERP_SPEED = 0.14;
 const SETTLE_EPS = 0.0025;
 
@@ -50,20 +51,15 @@ export function CollectibleCompanyCard({
   company,
   showTier = false,
   rank,
-  aura,
   onSelect,
   disabled = false,
-  isChampion = false,
   picked = false,
   dimmed = false,
-  showFooterCta = false,
-  hotkeyLabel,
   side,
   variant = onSelect ? 'vote' : 'detail',
   className = '',
   ariaLabel,
 }: CollectibleCompanyCardProps) {
-  const sectors = useSectors();
   const stageRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const webglRef = useRef<CardWebGLHandle>(null);
@@ -73,8 +69,9 @@ export function CollectibleCompanyCard({
 
   const ranked = isRanked(company);
   const resolvedRank = showTier ? (rank !== undefined ? rank : ranked ? company.rank : null) : null;
-  const resolvedAura = showTier ? (aura !== undefined ? aura : ranked ? Math.round(company.elo) : null) : null;
   const tier = showTier && resolvedRank != null ? tierFor(resolvedRank) : null;
+
+  const logoPalette = useLogoPalette(company.id, company.logoUrl);
 
   const theme = useMemo(
     () =>
@@ -83,17 +80,11 @@ export function CollectibleCompanyCard({
         sectors: company.sectors,
         showTier,
         tier,
+        logoHue: logoPalette.primaryHue,
+        logoSecondaryHue: logoPalette.secondaryHue,
       }),
-    [company.id, company.sectors, showTier, tier],
+    [company.id, company.sectors, showTier, tier, logoPalette.primaryHue, logoPalette.secondaryHue],
   );
-
-  const metaRows = useMemo(() => buildCardMetadataRows(company, sectors), [company, sectors]);
-
-  const primarySectorLabel = useMemo(() => {
-    const first = company.sectors[0];
-    if (!first) return null;
-    return sectors.find(s => s.id === first)?.label ?? first;
-  }, [company.sectors, sectors]);
 
   // Reactive `prefers-reduced-motion: reduce` listener
   useEffect(() => {
@@ -144,15 +135,6 @@ export function CollectibleCompanyCard({
       stageEl.style.setProperty('--cc-mx', `${(mx * 100).toFixed(2)}%`);
       stageEl.style.setProperty('--cc-my', `${(my * 100).toFixed(2)}%`);
       stageEl.style.setProperty('--cc-hover', hover.toFixed(4));
-      if (allowMotion) {
-        const px = ((0.5 - mx) * 10 * hover).toFixed(2);
-        const py = ((0.5 - my) * 10 * hover).toFixed(2);
-        stageEl.style.setProperty('--cc-px', `${px}px`);
-        stageEl.style.setProperty('--cc-py', `${py}px`);
-      } else {
-        stageEl.style.setProperty('--cc-px', '0px');
-        stageEl.style.setProperty('--cc-py', '0px');
-      }
     }
 
     webglRef.current?.renderFrame({
@@ -294,6 +276,7 @@ export function CollectibleCompanyCard({
     '--cc-back-border': theme.backingBorder,
     '--cc-accent': theme.accentCss,
     '--cc-accent-soft': theme.accentSoftCss,
+    '--cc-accent-border': theme.accentBorderCss,
     '--cc-glow': theme.glowCss,
   } as React.CSSProperties;
 
@@ -304,88 +287,55 @@ export function CollectibleCompanyCard({
         accentRgb={theme.accentRgb}
         secondaryRgb={theme.secondaryRgb}
         picked={picked}
-        isChampion={isChampion}
+        isChampion={false}
         onModeChange={setRendererMode}
       />
       <div className="cc-css-fallback" aria-hidden="true" />
       <div className="cc-bezel" aria-hidden="true" />
 
-      <div className="cc-content">
-        <div className="cc-top-strip">
-          <div className="cc-top-left">
-            {isChampion ? (
-              <span className="cc-chip cc-chip--champion">
-                <span aria-hidden="true">♛</span> Champion
-              </span>
-            ) : primarySectorLabel ? (
-              <span className="cc-chip cc-chip--sector">{primarySectorLabel}</span>
-            ) : (
-              <span className="cc-chip cc-chip--sector">Tech</span>
-            )}
-          </div>
-
-          <div className="cc-top-right">
-            {showTier && tier ? (
-              <div className="cc-tier-badge">
-                {resolvedRank != null && <span className="cc-rank-pill">#{resolvedRank}</span>}
-                <TierEmblem tier={tier} size={30} />
-              </div>
-            ) : (
-              <span className="cc-edition-mark" aria-hidden="true">
-                TB·CARD
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="cc-header">
-          <div className="cc-logo-mount">
-            <Logo company={company} size={variant === 'detail' ? 48 : 54} />
-          </div>
-          <div className="cc-identity">
+      <div className="cc-body">
+        {/* Top Row: Company Name (left) + Logo (right) on the same line */}
+        <div className="cc-head-row">
+          <div className="cc-title-group">
             <h2 className="card-name cc-name">{company.name}</h2>
-            <p className="cc-tagline">{company.tagline}</p>
+            {company.sectors.length > 0 && (
+              <div className="cc-sectors">
+                {company.sectors.map(sid => (
+                  <SectorPill key={sid} sectorId={sid} size="md" />
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="cc-logo-wrap">
+            <Logo company={company} size={variant === 'detail' ? 54 : 60} />
           </div>
         </div>
 
-        <div className="cc-divider" aria-hidden="true" />
+        {/* Short company tagline */}
+        <p className="cc-tagline">{company.tagline}</p>
 
-        <dl className="cc-specs">
-          {metaRows.map(row => (
-            <div className="cc-spec-row" key={row.label}>
-              <dt className="cc-spec-key">{row.label}</dt>
-              <dd className={`cc-spec-val${row.mono ? ' cc-spec-val--mono' : ''}`} title={row.value}>
-                {row.value}
-              </dd>
+        {/* Neutral Metadata Footer (Based full-width, Founded + Stage below so nothing clips) */}
+        <dl className="cc-meta-footer">
+          <div className="cc-meta-cell cc-meta-cell--full">
+            <dt className="cc-meta-key">Based</dt>
+            <dd className="cc-meta-val">{company.hqCity ?? '—'}</dd>
+          </div>
+          <div className="cc-meta-cell">
+            <dt className="cc-meta-key">Founded</dt>
+            <dd className="cc-meta-val cc-meta-val--mono">
+              {company.foundedYear != null ? String(company.foundedYear) : '—'}
+            </dd>
+          </div>
+          <div className="cc-meta-cell cc-meta-cell--right">
+            <dt className="cc-meta-key">Stage</dt>
+            <dd className="cc-meta-val">{company.stage ?? '—'}</dd>
+          </div>
+          {showTier && tier && (
+            <div className="cc-meta-tier">
+              <TierEmblem tier={tier} size={28} />
             </div>
-          ))}
+          )}
         </dl>
-
-        {showTier && (resolvedAura != null || resolvedRank != null) && (
-          <div className="cc-footer cc-footer--detail">
-            <div className="cc-footer-metric">
-              <span className="cc-footer-label">AURA</span>
-              <span className="cc-footer-value">
-                {resolvedAura != null ? resolvedAura.toLocaleString('en-US') : '—'}
-              </span>
-            </div>
-            <div className="cc-footer-metric cc-footer-metric--right">
-              <span className="cc-footer-label">RANK</span>
-              <span className="cc-footer-value">
-                {resolvedRank != null ? `#${resolvedRank}` : 'UNRANKED'}
-              </span>
-            </div>
-          </div>
-        )}
-
-        {showFooterCta && (
-          <div className="cc-footer cc-footer--cta">
-            <span className="cc-cta-text">
-              {picked ? `Picked ${company.name}` : `Vote for ${company.name}`}
-            </span>
-            {hotkeyLabel && <span className="cc-cta-key">{hotkeyLabel}</span>}
-          </div>
-        )}
       </div>
 
       <div className="cc-glaze" aria-hidden="true" />
@@ -397,7 +347,6 @@ export function CollectibleCompanyCard({
     `cc-card--${variant}`,
     picked ? 'picked' : '',
     dimmed ? 'dimmed' : '',
-    isChampion ? 'cc-card--champion' : '',
     side ? `side-${side}` : '',
     className,
   ]
@@ -412,9 +361,6 @@ export function CollectibleCompanyCard({
       data-renderer={rendererMode}
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
     >
-      <div className="cc-stack-back cc-stack-back--far" aria-hidden="true" />
-      <div className="cc-stack-back cc-stack-back--near" aria-hidden="true" />
-
       <div ref={tiltRef} className="cc-tilt-shell">
         {onSelect ? (
           <button
@@ -424,7 +370,7 @@ export function CollectibleCompanyCard({
             disabled={disabled}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
-            aria-label={ariaLabel ?? `Vote for ${company.name}${isChampion ? ' (reigning champion)' : ''}`}
+            aria-label={ariaLabel ?? `Vote for ${company.name}`}
           >
             {cardInner}
           </button>
