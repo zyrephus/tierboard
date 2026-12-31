@@ -203,7 +203,7 @@ kbd {
   margin: 0; font-size: 18px; font-weight: 400; font-family: var(--font-mono);
   letter-spacing: -0.01em; line-height: 1.15; color: var(--text-muted);
 }
-.vote-meta { display: flex; gap: 28px; }
+.vote-meta { display: flex; justify-content: flex-end; gap: 28px; margin-left: auto; }
 .meta-stat { display: flex; flex-direction: column; gap: 2px; align-items: flex-end; }
 .meta-num { font-family: var(--font-mono); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums; }
 .meta-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--text-dim); text-transform: uppercase; }
@@ -566,8 +566,8 @@ kbd {
   .vote-screen { gap: 16px; }
   .vote-header { flex-direction: column; align-items: flex-start; gap: 14px; }
   .vote-prompt { font-size: 16px; }
-  .vote-meta { gap: 28px; }
-  .meta-stat { align-items: flex-start; }
+  .vote-meta { width: 100%; justify-content: flex-end; gap: 28px; margin-left: 0; }
+  .meta-stat { align-items: flex-end; }
   .meta-num { font-size: 20px; }
 
   /* Stack the two cards vertically; the company links share one row underneath. */
@@ -701,7 +701,7 @@ kbd {
 .wadd-max { margin-top: 8px; font-size: 11px; color: var(--text-dim); }
 
 /* ── Gauntlet streak indicator ───────────────────────────────────────── */
-.meta-streak { border-left: 1px solid var(--border); padding-left: 14px; }
+.meta-streak { border-right: 1px solid var(--border); padding-right: 28px; }
 .streak-num { color: oklch(0.55 0.16 145); }
 
 /* ── Vote result honest feedback ─────────────────────────────────────── */

@@ -120,16 +120,16 @@ export function VoteScreen({ state, cohort }: VoteScreenProps) {
       <div className="vote-header">
         <h1 className="vote-prompt">Would you rather work at</h1>
         <div className="vote-meta">
-          <div className="meta-stat">
-            <span className="meta-num">{Math.round(animatedTotalVotes).toLocaleString()}</span>
-            <span className="meta-label">total votes</span>
-          </div>
           {champion && gauntlet.streak > 0 && (
             <div className="meta-stat meta-streak" aria-label={`${champion.name} is reigning champion with ${gauntlet.streak} wins`}>
               <span className="meta-num streak-num">♛ {gauntlet.streak}-0</span>
               <span className="meta-label">{champion.name} reigning</span>
             </div>
           )}
+          <div className="meta-stat">
+            <span className="meta-num">{Math.round(animatedTotalVotes).toLocaleString()}</span>
+            <span className="meta-label">total votes</span>
+          </div>
         </div>
       </div>
 
