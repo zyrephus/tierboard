@@ -35,7 +35,7 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
   {
     id: 'openai',
     name: 'OpenAI',
-    tagline: 'Frontier AI research and deployment lab behind GPT and o-series models.',
+    tagline: 'Frontier AI research and deployment lab building reasoning models and safe general alignment.',
     logo_url: null,
     website_url: 'https://openai.com',
     elo: 1920,
@@ -119,7 +119,7 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     games: 1990,
     index_se: 7.0,
     stage: 'Late',
-    hq_city: 'South San Francisco',
+    hq_city: 'South San Francisco, CA',
     company_sectors: [{ sector_id: 'fintech' }, { sector_id: 'unicorn' }],
   },
   {
@@ -155,7 +155,7 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     games: 1825,
     index_se: 7.4,
     stage: 'Subsidiary',
-    hq_city: 'London',
+    hq_city: 'Cambridge, United Kingdom',
     company_sectors: [{ sector_id: 'ai' }, { sector_id: 'bigtech' }],
   },
   {
