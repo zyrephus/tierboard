@@ -1,7 +1,5 @@
 import { Logo } from '@/components/Logo';
 import { SectorPills } from '@/components/SectorPills';
-import { TierEmblem } from '@/components/TierEmblem';
-import { tierFor } from '@/lib/tier';
 import type { CompanyState, CohortId } from '@/lib/types';
 
 interface CompanyCardProps {
@@ -27,10 +25,7 @@ export function CompanyCard({ company, onClick, picked, dimmed, side, isChampion
         <SectorPills sectorIds={company.sectors} max={3} size="md" />
       </div>
       <div className="card-mid">
-        <div className="card-name-row">
-          <h2 className="card-name">{company.name}</h2>
-          {company.rank != null && <TierEmblem tier={tierFor(company.rank)} size={32} />}
-        </div>
+        <h2 className="card-name">{company.name}</h2>
         <p className="card-tagline">{company.tagline}</p>
       </div>
       <div className="card-bottom">

@@ -343,12 +343,6 @@ kbd {
 .cell { padding: 10px 8px; }
 .cell-rank { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); }
 .rank-num { font-size: 14px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; min-width: 24px; }
-.tier-badge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 4px; font-size: 10px; font-weight: 600; font-family: var(--font-mono); }
-.tier-S { background: oklch(0.95 0.04 25);  color: oklch(0.45 0.15 25);  border: 1px solid oklch(0.85 0.07 25); }
-.tier-A { background: oklch(0.95 0.04 60);  color: oklch(0.42 0.14 60);  border: 1px solid oklch(0.85 0.07 60); }
-.tier-B { background: oklch(0.95 0.04 290); color: oklch(0.4 0.15 290);  border: 1px solid oklch(0.85 0.07 290); }
-.tier-C { background: oklch(0.95 0.04 145); color: oklch(0.4 0.15 145);  border: 1px solid oklch(0.85 0.06 145); }
-.tier-D { background: oklch(0.95 0.005 0);  color: oklch(0.45 0.005 0);  border: 1px solid oklch(0.88 0.005 0); }
 .cell-company { display: flex; align-items: center; gap: 10px; }
 .row-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .row-name { font-size: 13px; font-weight: 500; color: var(--text); }
@@ -714,7 +708,8 @@ kbd {
 .co-website:hover { border-color: var(--border-strong); color: var(--text); }
 .co-website-arrow { color: var(--text-dim); transition: transform .12s; }
 .co-website:hover .co-website-arrow { transform: translate(1px, -1px); }
-.co-rank { text-align: right; flex-shrink: 0; }
+.co-rank { display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-shrink: 0; }
+.co-rank-text { text-align: right; }
 .co-rank-num { display: block; font-family: var(--font-mono); font-size: 28px; font-weight: 500; letter-spacing: -0.02em; }
 .co-rank-label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
 
@@ -768,6 +763,3 @@ kbd {
 }
 
 .tier-emblem { flex-shrink: 0; display: block; }
-.card-name-row { display: flex; align-items: center; gap: 10px; }
-.co-rank { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
-.co-rank > span { text-align: right; }

@@ -1,4 +1,4 @@
-﻿export type Tier = 'S' | 'A' | 'B' | 'C' | 'D' | 'F';
+export type Tier = 'S' | 'A' | 'B' | 'C' | 'D' | 'F';
 
 export function tierFor(rank: number): Tier {
   if (rank <= 20) return 'S';

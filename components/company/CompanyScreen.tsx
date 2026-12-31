@@ -149,8 +149,10 @@ export function CompanyScreen({ id, state }: { id: string; state: StoreState }) 
         </div>
         <div className="co-rank">
           {ranked && company.rank != null && <TierEmblem tier={tierFor(company.rank)} size={44} className="co-tier" />}
-          <span className="co-rank-num">{ranked ? <OverallRank rank={company.rank ?? 0} /> : '—'}</span>
-          <span className="co-rank-label">overall</span>
+          <div className="co-rank-text">
+            <span className="co-rank-num">{ranked ? <OverallRank rank={company.rank ?? 0} /> : '—'}</span>
+            <span className="co-rank-label">overall</span>
+          </div>
         </div>
       </header>
 
