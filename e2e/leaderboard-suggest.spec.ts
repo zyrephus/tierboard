@@ -24,6 +24,12 @@ test.describe('Flow 2: Leaderboard gate, filtering, sorting, and company suggest
     const totalCount = await rows.count();
     expect(totalCount).toBeGreaterThan(10);
 
+    // Verify streamlined columns: # | Company | Sector | Stage | HQ | Aura | 24h (no Votes / Movement)
+    const headers = await page.locator('.lb-thead .th span:first-child').allTextContents();
+    expect(headers).toEqual(['#', 'Company', 'Sector', 'Stage', 'HQ', 'Aura', '24h']);
+    await expect(rows.first().locator('.cell-stage')).toBeVisible();
+    await expect(rows.first().locator('.cell-hq')).toBeVisible();
+
     // 3. Search by company name
     const searchInput = page.locator('.lb-search input');
     await expect(searchInput).toBeEnabled();
