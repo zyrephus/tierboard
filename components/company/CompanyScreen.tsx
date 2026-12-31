@@ -8,6 +8,8 @@ import { TrendArrow } from '@/components/leaderboard/TrendArrow';
 import { PrestigeHistory, useCompanyHistory } from './PrestigeHistory';
 import { supabase } from '@/lib/supabase';
 import { useSectors } from '@/lib/sectors-context';
+import { TierEmblem } from '@/components/TierEmblem';
+import { tierFor } from '@/lib/tier';
 import { winProbability, sectorStandings, closestPeers, isRanked } from '@/lib/company';
 import { useCountUp } from '@/lib/useCountUp';
 import type { StoreState } from '@/lib/types';
@@ -146,6 +148,7 @@ export function CompanyScreen({ id, state }: { id: string; state: StoreState }) 
           )}
         </div>
         <div className="co-rank">
+          {ranked && company.rank != null && <TierEmblem tier={tierFor(company.rank)} size={44} className="co-tier" />}
           <span className="co-rank-num">{ranked ? <OverallRank rank={company.rank ?? 0} /> : '—'}</span>
           <span className="co-rank-label">overall</span>
         </div>

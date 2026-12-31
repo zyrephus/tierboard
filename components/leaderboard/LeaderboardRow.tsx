@@ -4,14 +4,8 @@ import { SectorPills } from '@/components/SectorPills';
 import { TrendArrow } from './TrendArrow';
 import { Sparkline } from './Sparkline';
 import type { RowData } from './types';
-
-function tierFor(rank: number): string {
-  if (rank <= 20) return 'S';
-  if (rank <= 50) return 'A';
-  if (rank <= 100) return 'B';
-  if (rank <= 200) return 'C';
-  return 'D';
-}
+import { TierEmblem } from '@/components/TierEmblem';
+import { tierFor } from '@/lib/tier';
 
 export function LeaderboardRow({ c, showTrend, gridCols, locked = false }: { c: RowData; showTrend: boolean; gridCols: string; locked?: boolean }) {
   const trend = c.delta24h || 0;
@@ -21,7 +15,7 @@ export function LeaderboardRow({ c, showTrend, gridCols, locked = false }: { c: 
     <>
       <div className="cell cell-rank">
         <span className="rank-num">{c.displayRank}</span>
-        <span className={`tier-badge tier-${tierBadge}`}>{tierBadge}</span>
+        <TierEmblem tier={tierBadge} size={22} />
       </div>
       <div className="cell cell-company">
         <Logo company={c} size={28} />

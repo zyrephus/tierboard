@@ -766,3 +766,8 @@ kbd {
   .co-peers { grid-template-columns: 1fr; }
   .co-stats { gap: 20px 28px; }
 }
+
+.tier-emblem { flex-shrink: 0; display: block; }
+.card-name-row { display: flex; align-items: center; gap: 10px; }
+.co-rank { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+.co-rank > span { text-align: right; }
