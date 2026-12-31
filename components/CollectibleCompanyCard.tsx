@@ -366,7 +366,7 @@ export function CollectibleCompanyCard({
             <div className="cc-footer-metric">
               <span className="cc-footer-label">AURA</span>
               <span className="cc-footer-value">
-                {resolvedAura != null ? resolvedAura.toLocaleString() : '—'}
+                {resolvedAura != null ? resolvedAura.toLocaleString('en-US') : '—'}
               </span>
             </div>
             <div className="cc-footer-metric cc-footer-metric--right">

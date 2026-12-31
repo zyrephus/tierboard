@@ -1,7 +1,16 @@
 'use client';
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
-import * as THREE from 'three';
+import {
+  Color,
+  Mesh,
+  OrthographicCamera,
+  PlaneGeometry,
+  Scene,
+  ShaderMaterial,
+  Vector2,
+  WebGLRenderer,
+} from 'three';
 import { CARD_FRAGMENT_SHADER, CARD_VERTEX_SHADER } from '@/lib/cardShader';
 
 export interface CardShaderFrameState {
@@ -41,10 +50,10 @@ export const CardWebGLSurface = forwardRef<CardWebGLHandle, CardWebGLSurfaceProp
   function CardWebGLSurface({ accentRgb, secondaryRgb, picked, isChampion, onModeChange }, ref) {
     const hostRef = useRef<HTMLDivElement>(null);
     const engineRef = useRef<{
-      renderer: THREE.WebGLRenderer;
-      scene: THREE.Scene;
-      camera: THREE.OrthographicCamera;
-      material: THREE.ShaderMaterial;
+      renderer: WebGLRenderer;
+      scene: Scene;
+      camera: OrthographicCamera;
+      material: ShaderMaterial;
       lastFrame: CardShaderFrameState;
     } | null>(null);
 
@@ -103,9 +112,9 @@ export const CardWebGLSurface = forwardRef<CardWebGLHandle, CardWebGLSurfaceProp
         return;
       }
 
-      let renderer: THREE.WebGLRenderer;
+      let renderer: WebGLRenderer;
       try {
-        renderer = new THREE.WebGLRenderer({
+        renderer = new WebGLRenderer({
           canvas,
           context: gl,
           alpha: false,
@@ -115,6 +124,11 @@ export const CardWebGLSurface = forwardRef<CardWebGLHandle, CardWebGLSurfaceProp
           preserveDrawingBuffer: true,
         });
       } catch {
+        try {
+          gl.getExtension('WEBGL_lose_context')?.loseContext();
+        } catch {
+          // Ignore if browser already released the context
+        }
         onModeChangeRef.current?.('css');
         return;
       }
@@ -122,33 +136,33 @@ export const CardWebGLSurface = forwardRef<CardWebGLHandle, CardWebGLSurfaceProp
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       renderer.setPixelRatio(dpr);
 
-      const scene = new THREE.Scene();
-      const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      const geometry = new THREE.PlaneGeometry(2, 2);
+      const scene = new Scene();
+      const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const geometry = new PlaneGeometry(2, 2);
 
       const init = latestStaticRef.current;
       const rect = host.getBoundingClientRect();
       const initW = Math.max(1, Math.round(rect.width || 320));
       const initH = Math.max(1, Math.round(rect.height || 440));
 
-      const material = new THREE.ShaderMaterial({
+      const material = new ShaderMaterial({
         vertexShader: CARD_VERTEX_SHADER,
         fragmentShader: CARD_FRAGMENT_SHADER,
         depthWrite: false,
         depthTest: false,
         uniforms: {
-          uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+          uMouse: { value: new Vector2(0.5, 0.5) },
           uHover: { value: 0 },
           uTime: { value: 0 },
-          uResolution: { value: new THREE.Vector2(initW, initH) },
-          uAccent: { value: new THREE.Color(...init.accentRgb) },
-          uAccentSecondary: { value: new THREE.Color(...init.secondaryRgb) },
+          uResolution: { value: new Vector2(initW, initH) },
+          uAccent: { value: new Color(...init.accentRgb) },
+          uAccentSecondary: { value: new Color(...init.secondaryRgb) },
           uPicked: { value: init.picked ? 1 : 0 },
           uChampion: { value: init.isChampion ? 1 : 0 },
         },
       });
 
-      const quad = new THREE.Mesh(geometry, material);
+      const quad = new Mesh(geometry, material);
       scene.add(quad);
 
       renderer.setSize(initW, initH, false);

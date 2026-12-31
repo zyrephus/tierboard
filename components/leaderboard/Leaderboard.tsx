@@ -130,7 +130,7 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
     else { setSortBy(key); setSortDir(key === 'name' || key === 'sector' || key === 'stage' || key === 'hq' ? 'asc' : 'desc'); }
   };
 
-  const gridCols = '90px 1fr 120px 100px 140px 84px 80px';
+  const gridCols = '84px 1fr 156px 108px 196px 88px 84px';
 
   function SortHead({ id, label, align = 'left' }: { id: SortKey; label: string; align?: 'left' | 'right' }) {
     return (
