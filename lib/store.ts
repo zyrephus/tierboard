@@ -2,7 +2,14 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase, getSessionId } from './supabase';
-import type { CompanyState, StoreState, CohortId } from './types';
+import type {
+  CompanyState,
+  StoreState,
+  CohortId,
+  CompanyStage,
+  EmployeeBand,
+  WorkPolicy,
+} from './types';
 import type { VoteSource } from './gauntlet';
 
 const USER_VOTES_KEY = 'tierboard:userVotes';
@@ -32,6 +39,16 @@ interface CompanyRow {
   website_url: string | null;
   games: number;
   index_se: number | null;
+  stage?: CompanyStage | null;
+  hq_city?: string | null;
+  founded_year?: number | null;
+  employee_count?: number | null;
+  employee_band?: EmployeeBand | null;
+  valuation?: string | null;
+  work_policy?: WorkPolicy | null;
+  core_focus?: string[] | null;
+  description?: string | null;
+  funding_summary?: string | null;
   company_sectors: { sector_id: string }[];
 }
 
@@ -68,6 +85,16 @@ function rowToState(r: CompanyRow): CompanyState {
     websiteUrl: r.website_url,
     games: r.games ?? 0,
     indexSe: r.index_se != null ? Number(r.index_se) : undefined,
+    stage: r.stage ?? null,
+    hqCity: r.hq_city ?? null,
+    foundedYear: r.founded_year ?? null,
+    employeeCount: r.employee_count ?? null,
+    employeeBand: r.employee_band ?? null,
+    valuation: r.valuation ?? null,
+    workPolicy: r.work_policy ?? null,
+    coreFocus: r.core_focus ?? null,
+    description: r.description ?? null,
+    fundingSummary: r.funding_summary ?? null,
     rank: null,
     rankPrev: null,
   };
@@ -162,7 +189,7 @@ export function useStore() {
       const [companiesRes, sectorsRes] = await Promise.all([
         supabase
           .from('companies')
-          .select('id, name, tagline, logo_url, website_url, elo, starting_elo, votes, wins, losses, delta_24h, games, index_se, company_sectors(sector_id)')
+          .select('id, name, tagline, logo_url, website_url, elo, starting_elo, votes, wins, losses, delta_24h, games, index_se, stage, hq_city, founded_year, employee_count, employee_band, valuation, work_policy, core_focus, description, funding_summary, company_sectors(sector_id)')
           .order('elo', { ascending: false }),
         supabase.from('sectors').select('id, label, tint, fg'),
       ]);
@@ -232,8 +259,18 @@ export function useStore() {
               wins:      next.wins      != null ? next.wins              : existing.wins,
               losses:    next.losses    != null ? next.losses            : existing.losses,
               delta24h:  next.delta_24h != null ? Number(next.delta_24h) : existing.delta24h,
-              games:     next.games     != null ? next.games             : existing.games,
-              indexSe:   next.index_se  != null ? Number(next.index_se)  : existing.indexSe,
+              games:          next.games           != null ? next.games                  : existing.games,
+              indexSe:        next.index_se        != null ? Number(next.index_se)       : existing.indexSe,
+              stage:          next.stage           !== undefined ? next.stage            : existing.stage,
+              hqCity:         next.hq_city         !== undefined ? next.hq_city          : existing.hqCity,
+              foundedYear:    next.founded_year    !== undefined ? next.founded_year     : existing.foundedYear,
+              employeeCount:  next.employee_count  !== undefined ? next.employee_count   : existing.employeeCount,
+              employeeBand:   next.employee_band   !== undefined ? next.employee_band    : existing.employeeBand,
+              valuation:      next.valuation       !== undefined ? next.valuation        : existing.valuation,
+              workPolicy:     next.work_policy     !== undefined ? next.work_policy      : existing.workPolicy,
+              coreFocus:      next.core_focus      !== undefined ? next.core_focus       : existing.coreFocus,
+              description:    next.description     !== undefined ? next.description      : existing.description,
+              fundingSummary: next.funding_summary !== undefined ? next.funding_summary  : existing.fundingSummary,
             };
             recomputeRanks(companies, prevRanks);
             const totalVotes = Math.round(

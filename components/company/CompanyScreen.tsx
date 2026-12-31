@@ -10,9 +10,9 @@ import { supabase } from '@/lib/supabase';
 import { useSectors } from '@/lib/sectors-context';
 import { winProbability, sectorStandings, closestPeers, isRanked } from '@/lib/company';
 import { useCountUp } from '@/lib/useCountUp';
-import type { StoreState } from '@/lib/types';
+import type { StoreState, MacroRegion } from '@/lib/types';
 
-interface Office { city: string; region: string | null; country: string; is_hq: boolean }
+interface Office { city: string; region: string | null; macro_region?: MacroRegion | null; country: string; is_hq: boolean }
 
 function OverallRank({ rank }: { rank: number }) {
   return <>#{Math.round(useCountUp(rank))}</>;
@@ -89,7 +89,7 @@ function useOffices(companyId: string) {
     let cancelled = false;
     supabase
       .from('company_offices')
-      .select('city, region, country, is_hq')
+      .select('city, region, macro_region, country, is_hq')
       .eq('company_id', companyId)
       .order('is_hq', { ascending: false })
       .then(({ data }) => { if (!cancelled) setOffices((data ?? []) as Office[]); });

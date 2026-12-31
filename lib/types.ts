@@ -12,6 +12,21 @@ export interface Cohort {
 
 export type CohortId = 'all' | 'swe' | 'pm' | 'quant' | 'design' | 'newgrad' | 'senior';
 
+export type CompanyStage = 'Public' | 'Late' | 'Growth' | 'Early' | 'Private' | 'Subsidiary';
+export type EmployeeBand = '<50' | '50–250' | '250–1k' | '1k–10k' | '10k+';
+export type WorkPolicy = 'In-Office' | 'Hybrid' | 'Remote';
+export type MacroRegion = 'North America' | 'Europe' | 'Asia-Pacific' | 'Other';
+
+export interface CompanyOffice {
+  city: string;
+  region: string | null;
+  macroRegion?: MacroRegion | null;
+  country: string | null;
+  lat?: number;
+  lng?: number;
+  isHq: boolean;
+}
+
 export interface CompanyBase {
   id: string;
   name: string;
@@ -26,6 +41,16 @@ export interface CompanyBase {
   websiteUrl: string | null;
   games: number;
   indexSe?: number;
+  stage?: CompanyStage | null;
+  hqCity?: string | null;
+  foundedYear?: number | null;
+  employeeCount?: number | null;
+  employeeBand?: EmployeeBand | null;
+  valuation?: string | null;
+  workPolicy?: WorkPolicy | null;
+  coreFocus?: string[] | null;
+  description?: string | null;
+  fundingSummary?: string | null;
 }
 
 export interface CompanyState extends CompanyBase {
