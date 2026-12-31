@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { SECTORS } from '../../lib/data';
-import type { CompanyStage } from '../../lib/types';
+import type { CompanyStage, EmployeeBand } from '../../lib/types';
 
 export function isLiveReadsMode(): boolean {
   if (process.env.PLAYWRIGHT_MOCK_API === '1') return false;
@@ -28,6 +28,9 @@ export interface MockCompanyRow {
   index_se: number;
   stage: CompanyStage | null;
   hq_city: string | null;
+  founded_year: number | null;
+  employee_band: EmployeeBand | null;
+  valuation: string | null;
   company_sectors: { sector_id: string }[];
 }
 
@@ -48,6 +51,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 6.2,
     stage: 'Late',
     hq_city: 'San Francisco',
+    founded_year: 2015,
+    employee_band: '1k–10k',
+    valuation: '$300B',
     company_sectors: [{ sector_id: 'ai' }],
   },
   {
@@ -66,6 +72,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 6.5,
     stage: 'Late',
     hq_city: 'San Francisco',
+    founded_year: 2021,
+    employee_band: '1k–10k',
+    valuation: '$61.5B',
     company_sectors: [{ sector_id: 'ai' }],
   },
   {
@@ -84,6 +93,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 5.9,
     stage: 'Private',
     hq_city: 'New York',
+    founded_year: 2000,
+    employee_band: '1k–10k',
+    valuation: 'Private',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -102,6 +114,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 6.8,
     stage: 'Private',
     hq_city: 'Miami',
+    founded_year: 1990,
+    employee_band: '1k–10k',
+    valuation: '$65B AUM',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -120,6 +135,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 7.0,
     stage: 'Late',
     hq_city: 'South San Francisco, CA',
+    founded_year: 2010,
+    employee_band: '1k–10k',
+    valuation: '$91.5B',
     company_sectors: [{ sector_id: 'fintech' }, { sector_id: 'unicorn' }],
   },
   {
@@ -138,6 +156,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 6.7,
     stage: 'Public',
     hq_city: 'Santa Clara',
+    founded_year: 1993,
+    employee_band: '10k+',
+    valuation: '$3.2T',
     company_sectors: [{ sector_id: 'hardware' }, { sector_id: 'ai' }],
   },
   {
@@ -156,6 +177,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 7.4,
     stage: 'Subsidiary',
     hq_city: 'Cambridge, United Kingdom',
+    founded_year: 2010,
+    employee_band: '1k–10k',
+    valuation: 'Alphabet',
     company_sectors: [{ sector_id: 'ai' }, { sector_id: 'bigtech' }],
   },
   {
@@ -174,6 +198,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 7.8,
     stage: 'Private',
     hq_city: 'New York',
+    founded_year: 2002,
+    employee_band: '250–1k',
+    valuation: 'Private',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -192,6 +219,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 6.9,
     stage: 'Public',
     hq_city: 'Menlo Park',
+    founded_year: 2004,
+    employee_band: '10k+',
+    valuation: '$1.6T',
     company_sectors: [{ sector_id: 'bigtech' }],
   },
   {
@@ -210,6 +240,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 6.6,
     stage: 'Public',
     hq_city: 'Mountain View',
+    founded_year: 1998,
+    employee_band: '10k+',
+    valuation: '$2.1T',
     company_sectors: [{ sector_id: 'bigtech' }],
   },
   {
@@ -228,6 +261,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 8.1,
     stage: 'Late',
     hq_city: 'Costa Mesa',
+    founded_year: 2017,
+    employee_band: '1k–10k',
+    valuation: '$28B',
     company_sectors: [{ sector_id: 'defense' }, { sector_id: 'unicorn' }],
   },
   {
@@ -246,6 +282,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 8.5,
     stage: 'Growth',
     hq_city: 'San Francisco',
+    founded_year: 2015,
+    employee_band: '250–1k',
+    valuation: '$3.25B',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'startup' }],
   },
   {
@@ -264,6 +303,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 8.3,
     stage: 'Late',
     hq_city: 'San Francisco',
+    founded_year: 2012,
+    employee_band: '1k–10k',
+    valuation: '$12.5B',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'unicorn' }],
   },
   {
@@ -282,6 +324,9 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     index_se: 8.9,
     stage: 'Early',
     hq_city: 'San Francisco',
+    founded_year: 2019,
+    employee_band: '50–250',
+    valuation: '$400M',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'startup' }],
   },
 ];

@@ -196,7 +196,10 @@ kbd {
   max-width: 1280px; margin: 0 auto; width: 100%;
   display: flex; flex-direction: column;
 }
-.vote-screen { display: flex; flex-direction: column; gap: 28px; flex: 1; }
+.main:has(.vote-screen) {
+  padding: 20px 24px 18px;
+}
+.vote-screen { display: flex; flex-direction: column; gap: 18px; flex: 1; width: 100%; max-width: 740px; margin: 0 auto; }
 .vote-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .prompt-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-dim); }
 .vote-prompt {
@@ -208,62 +211,331 @@ kbd {
 .meta-num { font-family: var(--font-mono); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums; }
 .meta-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--text-dim); text-transform: uppercase; }
 
-.matchup { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: 1fr auto; gap: 0; align-items: stretch; flex: 1; min-height: 400px; max-height: 600px; }
-.versus { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 24px; }
+.matchup { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto auto; gap: 0; align-items: stretch; align-content: center; flex: 1; width: 100%; }
+.versus { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 14px; align-self: stretch; }
 .versus-line { width: 1px; flex: 1; background: var(--border); }
 .versus-text {
   font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-dim);
   padding: 6px 10px; border: 1px solid var(--border); border-radius: 100px; background: var(--bg-elev);
 }
 
-.company-card {
-  display: flex; flex-direction: column; gap: 24px; padding: 28px;
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
-  text-align: left; transition: all .15s cubic-bezier(.3,.7,.4,1);
-  position: relative; overflow: hidden;
+.company-card--skeleton {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 432px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #253044 0%, #192233 58%, #131a28 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 16px 36px rgba(15, 23, 42, 0.16),
+    0 4px 12px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
-.company-card::before {
-  content: ''; position: absolute; inset: 0; border-radius: 12px;
-  pointer-events: none; border: 1px solid transparent; transition: border-color .15s;
+.cc-skeleton-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
-.company-card:hover {
-  border-color: var(--accent-soft); transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(0,0,0,.06), 0 2px 6px rgba(0,0,0,.04);
+.skeleton--dark {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.08) 63%);
+  background-size: 400% 100%;
 }
-.company-card:hover::before { border-color: var(--accent); }
-.company-card.picked {
-  border-color: var(--accent); background: var(--accent-bg);
-  transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.1), 0 0 0 4px var(--accent-bg);
+.company-link--skeleton {
+  pointer-events: none;
 }
-.company-card.dimmed { opacity: 0.3; transform: scale(0.98); }
 .company-link {
-  grid-row: 2; margin-top: 28px; /* matches .vote-screen gap so the link sits evenly between card and footer */
+  grid-row: 2; margin-top: 12px;
   height: 36px; line-height: 34px; text-align: center;
+  width: 100%; max-width: 320px; justify-self: center;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--text-muted);
-  padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 3px;
+  padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 6px;
   background: var(--bg-elev); box-shadow: 0 1px 0 var(--border-strong);
+  text-decoration: none;
 }
 .company-link.side-left { grid-column: 1; }
 .company-link.side-right { grid-column: 3; }
 .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .card-mid { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.card-name { margin: 0; font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
-.card-tagline { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text-muted); text-wrap: pretty; }
 .card-bottom { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; padding-top: 18px; border-top: 1px solid var(--border); }
 .card-stat { display: flex; flex-direction: column; gap: 2px; padding-right: 12px; }
-.stat-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; color: var(--text-dim); }
-.stat-num { font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
-.stat-num.trend.up { color: var(--green); }
-.stat-num.trend.down { color: var(--red); }
-.card-hotkey {
-  position: absolute; top: 12px; right: 14px;
-  font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.04em;
-  padding: 3px 7px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-soft);
-  opacity: 0; transition: opacity .15s;
+
+/* ── Collectible Three.js Company Card (Clean Light Pearl) ──────────── */
+.cc-stage {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  --cc-mx: 50%;
+  --cc-my: 50%;
+  --cc-hover: 0;
 }
-.company-card:hover .card-hotkey { opacity: 1; }
+.cc-stage--vote {
+  max-width: 320px;
+  justify-self: center;
+  align-self: stretch;
+  display: flex;
+  padding: 0;
+}
+.cc-stage--detail {
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 0;
+}
+.cc-stage--dimmed {
+  opacity: 0.36;
+  transition: opacity .22s ease;
+}
+
+.cc-tilt-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cc-card {
+  position: relative;
+  width: 100%;
+  min-height: 432px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: left;
+  background: #141c2c;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 16px 36px rgba(15, 23, 42, 0.20),
+    0 4px 12px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: box-shadow .2s ease, opacity .2s ease, transform .18s ease;
+}
+.cc-card--detail {
+  min-height: 400px;
+}
+button.cc-card {
+  appearance: none;
+  cursor: pointer;
+}
+button.cc-card:disabled {
+  cursor: default;
+}
+button.cc-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.cc-card:hover {
+  box-shadow:
+    0 24px 48px rgba(15, 23, 42, 0.26),
+    0 8px 24px var(--cc-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+.cc-card.picked {
+  box-shadow:
+    0 22px 48px var(--cc-glow),
+    0 0 0 2px var(--cc-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+.cc-card.dimmed {
+  transform: scale(0.98);
+  filter: saturate(0.72);
+}
+
+/* Full-card WebGL dark-toned surface + pure-CSS fallback */
+.cc-webgl-host {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.cc-webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cc-css-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 1;
+  transition: opacity .2s ease;
+  background:
+    radial-gradient(ellipse 64% 50% at var(--cc-mx) var(--cc-my), rgba(255, 255, 255, calc(0.12 + 0.14 * var(--cc-hover))) 0%, transparent 58%),
+    radial-gradient(ellipse 52% 44% at 76% 72%, rgba(255, 255, 255, 0.10) 0%, transparent 60%),
+    linear-gradient(155deg, var(--cc-accent) 0%, #161e2e 70%, #0e1420 100%);
+}
+.cc-stage[data-renderer="webgl"] .cc-css-fallback {
+  opacity: 0;
+}
+
+/* Crisp inset trading-card outline frame */
+.cc-bezel {
+  position: absolute;
+  inset: 8px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* Clean Editorial Card Body */
+.cc-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  padding: 26px 24px 22px;
+}
+.cc-card--detail .cc-body {
+  gap: 14px;
+  padding: 20px 20px 18px;
+}
+
+/* Header row: Company Name (left) + Logo (right) on the same line */
+.cc-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.cc-title-group {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.cc-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  color: #ffffff;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.cc-card--detail .cc-name {
+  font-size: 20px;
+}
+.cc-logo-wrap {
+  flex-shrink: 0;
+  border-radius: 10px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.24));
+}
+.cc-logo-wrap .logo {
+  border: 0 !important;
+}
+
+/* Sector Pills retain their native TierBoard colors */
+.cc-sectors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.cc-sectors .sector-pill {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+/* Short Company Tagline */
+.cc-tagline {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.80);
+}
+.cc-card--detail .cc-tagline {
+  font-size: 14px;
+}
+
+/* Neutral Metadata Footer (Based full-width, Founded + Stage cleanly below) */
+.cc-meta-footer {
+  margin: auto 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+.cc-meta-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.cc-meta-cell--full {
+  grid-column: 1 / -1;
+}
+.cc-meta-cell--right {
+  align-items: flex-end;
+  text-align: right;
+}
+.cc-meta-key {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+.cc-meta-val {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.cc-meta-val--mono {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.cc-meta-tier {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Soft glass specular glaze across card on hover */
+.cc-glaze {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: soft-light;
+  opacity: calc(var(--cc-hover) * 0.42);
+  background:
+    radial-gradient(circle at var(--cc-mx) var(--cc-my), rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.18) 34%, transparent 64%),
+    linear-gradient(125deg, transparent 24%, rgba(255, 255, 255, 0.5) 48%, transparent 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-card,
+  .cc-tilt-shell {
+    transition: none;
+  }
+  .cc-glaze {
+    opacity: 0;
+  }
+}
 
 .vote-footer {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
@@ -572,19 +844,16 @@ kbd {
 
   /* Stack the two cards vertically; the company links share one row underneath. */
   .matchup { grid-template-columns: 1fr 1fr; grid-template-rows: none; min-height: 0; max-height: none; gap: 0 10px; }
-  .company-card, .versus { grid-column: 1 / -1; }
-  .company-link { grid-row: auto; margin-top: 16px; }
+  .cc-stage, .company-card--skeleton, .versus { grid-column: 1 / -1; }
+  .cc-stage--vote { max-width: 100%; padding: 6px 6px; }
+  .company-link { grid-row: auto; margin-top: 16px; max-width: none; }
   .company-link.side-left { grid-column: 1; }
   .company-link.side-right { grid-column: 2; }
   .versus { flex-direction: row; padding: 6px 0; gap: 8px; }
   .versus-line { width: auto; height: 1px; flex: 1; }
 
-  .company-card { padding: 18px; gap: 16px; }
-  .company-card:hover { transform: none; box-shadow: none; border-color: var(--border); }
-  .company-card:hover::before { border-color: transparent; }
-  .company-card.picked { transform: none; }
-  .card-name { font-size: 22px; }
-  .stat-num { font-size: 15px; }
+  .cc-content { padding: 16px 16px 14px; gap: 11px; }
+  .cc-name { font-size: 19px; }
 
   /* Vote footer hidden on mobile */
   .vote-footer { display: none; }
@@ -620,10 +889,7 @@ kbd {
 
 @media (max-width: 420px) {
   .vote-prompt { font-size: 15px; }
-  .card-bottom { gap: 0; }
-  .card-stat { padding-right: 6px; }
-  .stat-num { font-size: 14px; }
-  .card-name { font-size: 20px; }
+  .cc-name { font-size: 18px; }
 }
 
 /* ── Chart (company ELO history) ──────────────────────────── */
@@ -713,8 +979,8 @@ kbd {
 
 /* ── Company page ────────────────────────────────────────────────────── */
 .co-page {
-  width: 100%; max-width: 750px; margin: 0 auto; padding: 24px 28px 32px;
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px;
+  width: 100%; max-width: 780px; margin: 0 auto; padding: 26px 30px 32px;
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
 }
 .co-missing { text-align: center; padding-top: 64px; }
 .co-missing h1 { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
@@ -740,7 +1006,7 @@ kbd {
 
 .co-unranked { margin-top: 24px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-soft); font-size: 13px; color: var(--text-muted); }
 
-.co-stats { display: flex; flex-wrap: wrap; gap: 32px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.co-stats { display: flex; flex-wrap: wrap; gap: 28px 32px; padding: 20px 0 0; }
 .co-stat { display: flex; flex-direction: column; gap: 3px; }
 .co-stat-val { font-family: var(--font-mono); font-size: 20px; font-weight: 500; letter-spacing: -0.01em; height: 26px; line-height: 26px; white-space: nowrap; }
 .co-stat-of { color: var(--text-dim); font-size: 14px; }
@@ -783,6 +1049,7 @@ kbd {
 .co-hq { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.04em; color: var(--accent-text); background: var(--accent-bg); padding: 1px 4px; border-radius: 3px; }
 
 @media (max-width: 640px) {
+  .co-page { padding: 18px 16px 24px; }
   .co-peers { grid-template-columns: 1fr; }
   .co-stats { gap: 20px 28px; }
 }

@@ -20,22 +20,42 @@ interface LastResult {
 
 function SkeletonCompanyCard() {
   return (
-    <div className="company-card" aria-hidden="true">
-      <div className="card-top">
-        <div className="skeleton" style={{ width: 72, height: 72, borderRadius: 12 }} />
-        <div className="skeleton" style={{ width: 90, height: 22 }} />
-      </div>
-      <div className="card-mid">
-        <div className="skeleton" style={{ width: '60%', height: 30, marginBottom: 6 }} />
-        <div className="skeleton" style={{ width: '90%', height: 14 }} />
-      </div>
-      <div className="card-bottom">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div className="card-stat" key={i}>
-            <div className="skeleton" style={{ width: 28, height: 9, marginBottom: 5 }} />
-            <div className="skeleton" style={{ width: 40, height: 18 }} />
+    <div className="cc-stage cc-stage--vote" aria-hidden="true">
+      <div className="company-card--skeleton">
+        <div className="cc-bezel" />
+        <div className="cc-body">
+          <div className="cc-head-row">
+            <div className="cc-title-group">
+              <div className="skeleton skeleton--dark" style={{ width: '72%', height: 24, borderRadius: 6 }} />
+              <div className="cc-sectors">
+                <div className="skeleton skeleton--dark" style={{ width: 64, height: 20, borderRadius: 4 }} />
+                <div className="skeleton skeleton--dark" style={{ width: 52, height: 20, borderRadius: 4 }} />
+              </div>
+            </div>
+            <div className="skeleton skeleton--dark" style={{ width: 60, height: 60, borderRadius: 10 }} />
           </div>
-        ))}
+
+          <div className="cc-skeleton-lines">
+            <div className="skeleton skeleton--dark" style={{ width: '96%', height: 14 }} />
+            <div className="skeleton skeleton--dark" style={{ width: '88%', height: 14 }} />
+            <div className="skeleton skeleton--dark" style={{ width: '58%', height: 14 }} />
+          </div>
+
+          <div className="cc-meta-footer">
+            <div className="cc-meta-cell cc-meta-cell--full">
+              <div className="skeleton skeleton--dark" style={{ width: 38, height: 9 }} />
+              <div className="skeleton skeleton--dark" style={{ width: '52%', height: 15, marginTop: 2 }} />
+            </div>
+            <div className="cc-meta-cell">
+              <div className="skeleton skeleton--dark" style={{ width: 48, height: 9 }} />
+              <div className="skeleton skeleton--dark" style={{ width: 42, height: 15, marginTop: 2 }} />
+            </div>
+            <div className="cc-meta-cell cc-meta-cell--right">
+              <div className="skeleton skeleton--dark" style={{ width: 38, height: 9 }} />
+              <div className="skeleton skeleton--dark" style={{ width: 54, height: 15, marginTop: 2 }} />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -107,6 +127,21 @@ export function VoteScreen({ state, cohort }: VoteScreenProps) {
             <div className="versus-line" />
           </div>
           <SkeletonCompanyCard />
+          <div className="company-link company-link--skeleton side-left" aria-hidden="true">
+            <span className="skeleton" style={{ width: 132, height: 10, display: 'inline-block', verticalAlign: 'middle' }} />
+          </div>
+          <div className="company-link company-link--skeleton side-right" aria-hidden="true">
+            <span className="skeleton" style={{ width: 132, height: 10, display: 'inline-block', verticalAlign: 'middle' }} />
+          </div>
+        </div>
+
+        <div className="vote-footer" aria-hidden="true">
+          <div className="footer-keys" style={{ opacity: 0.4 }}>
+            <span className="key-hint"><kbd>←</kbd><span>pick</span></span>
+            <span className="key-hint"><kbd>space</kbd><span>skip</span></span>
+            <span className="key-hint"><kbd>→</kbd><span>pick</span></span>
+          </div>
+          <div className="vote-result" />
         </div>
       </div>
     );
