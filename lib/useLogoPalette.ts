@@ -11,6 +11,7 @@ export interface LogoPalette {
 }
 
 const paletteCache = new Map<string, LogoPalette>();
+const inFlightCache = new Map<string, Promise<LogoPalette>>();
 
 function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
   const rn = r / 255;
@@ -95,6 +96,55 @@ function extractPaletteFromImage(img: HTMLImageElement): LogoPalette {
 }
 
 /**
+ * Eagerly preload and cache the dominant brand hue(s) for a company's logo.
+ * Deduplicates concurrent requests per `logoUrl` so pre-queued deck cards
+ * already have warm palettes in `paletteCache` before promoting to the front.
+ */
+export function preloadLogoPalette(companyId: string, logoUrl: string | null): Promise<LogoPalette> {
+  const monogramHue = hashStr(companyId) % 360;
+  if (!logoUrl) {
+    return Promise.resolve({ primaryHue: monogramHue, secondaryHue: null });
+  }
+
+  const cached = paletteCache.get(logoUrl);
+  if (cached) return Promise.resolve(cached);
+
+  const pending = inFlightCache.get(logoUrl);
+  if (pending) return pending;
+
+  if (typeof window === 'undefined' || typeof Image === 'undefined') {
+    return Promise.resolve({ primaryHue: null, secondaryHue: null });
+  }
+
+  const promise = new Promise<LogoPalette>(resolve => {
+    const img = new Image();
+    if (/^https?:\/\//i.test(logoUrl)) {
+      img.crossOrigin = 'anonymous';
+    }
+
+    const finish = (palette: LogoPalette) => {
+      paletteCache.set(logoUrl, palette);
+      inFlightCache.delete(logoUrl);
+      resolve(palette);
+    };
+
+    img.onload = () => {
+      finish(extractPaletteFromImage(img));
+    };
+
+    img.onerror = () => {
+      // When an image fails to load, <Logo> falls back to the monogram chip — match its hue.
+      finish({ primaryHue: monogramHue, secondaryHue: null });
+    };
+
+    img.src = logoUrl;
+  });
+
+  inFlightCache.set(logoUrl, promise);
+  return promise;
+}
+
+/**
  * Resolves the dominant brand hue(s) of a company's logo.
  * - For real image logos (`logoUrl`), samples a 20×20 offscreen canvas and caches the result.
  * - For monogram logos (no `logoUrl`), returns the exact deterministic hue used by `logoTint(id)`.
@@ -103,50 +153,30 @@ function extractPaletteFromImage(img: HTMLImageElement): LogoPalette {
  */
 export function useLogoPalette(companyId: string, logoUrl: string | null): LogoPalette {
   const monogramHue = hashStr(companyId) % 360;
+  const cacheKey = `${companyId}::${logoUrl ?? ''}`;
 
-  const [palette, setPalette] = useState<LogoPalette>(() => {
-    if (!logoUrl) return { primaryHue: monogramHue, secondaryHue: null };
-    return paletteCache.get(logoUrl) ?? { primaryHue: null, secondaryHue: null };
-  });
+  // Synchronous hit when monogram or already cached (zero-frame flash on deck promotion).
+  const syncPalette: LogoPalette | null = !logoUrl
+    ? { primaryHue: monogramHue, secondaryHue: null }
+    : (paletteCache.get(logoUrl) ?? null);
+
+  const [asyncResult, setAsyncResult] = useState<{ key: string; palette: LogoPalette } | null>(null);
 
   useEffect(() => {
-    if (!logoUrl) {
-      setPalette({ primaryHue: monogramHue, secondaryHue: null });
-      return;
-    }
-
-    const cached = paletteCache.get(logoUrl);
-    if (cached) {
-      setPalette(cached);
-      return;
-    }
+    if (!logoUrl || paletteCache.has(logoUrl)) return;
 
     let cancelled = false;
-    const img = new Image();
-    if (/^https?:\/\//i.test(logoUrl)) {
-      img.crossOrigin = 'anonymous';
-    }
-
-    img.onload = () => {
+    void preloadLogoPalette(companyId, logoUrl).then(extracted => {
       if (cancelled) return;
-      const extracted = extractPaletteFromImage(img);
-      paletteCache.set(logoUrl, extracted);
-      setPalette(extracted);
-    };
+      setAsyncResult({ key: cacheKey, palette: extracted });
+    });
 
-    img.onerror = () => {
-      if (cancelled) return;
-      // When an image fails to load, <Logo> falls back to the monogram chip — match its hue.
-      const fallback: LogoPalette = { primaryHue: monogramHue, secondaryHue: null };
-      paletteCache.set(logoUrl, fallback);
-      setPalette(fallback);
-    };
-
-    img.src = logoUrl;
     return () => {
       cancelled = true;
     };
-  }, [companyId, logoUrl, monogramHue]);
+  }, [companyId, logoUrl, cacheKey]);
 
-  return palette;
+  if (syncPalette) return syncPalette;
+  if (asyncResult && asyncResult.key === cacheKey) return asyncResult.palette;
+  return { primaryHue: null, secondaryHue: null };
 }

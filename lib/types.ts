@@ -1,3 +1,5 @@
+import type { VoteDeck } from './gauntlet';
+
 export interface Sector {
   id: string;
   label: string;
@@ -73,7 +75,8 @@ export interface StoreState {
   userVotes: number;
   history: VoteHistoryEntry[];
   loaded: boolean;
-  // First matchup, picked at load time so its two logos can be preloaded
-  // before first paint. Shell consumes this for the opening vote pair.
+  // First matchup + pre-queued stacked cards, picked at load time so all 6
+  // logos and palettes can be preloaded before first paint.
   initialPair: [string, string] | null;
+  initialDeck: VoteDeck | null;
 }

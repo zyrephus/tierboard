@@ -211,12 +211,189 @@ kbd {
 .meta-num { font-family: var(--font-mono); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums; }
 .meta-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--text-dim); text-transform: uppercase; }
 
-.matchup { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto auto; gap: 0; align-items: stretch; align-content: center; flex: 1; width: 100%; }
-.versus { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 14px; align-self: stretch; }
+.matchup { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto auto; gap: 0; align-items: stretch; align-content: center; flex: 1; width: 100%; padding-top: 28px; }
+.versus { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 14px; align-self: stretch; grid-column: 2; grid-row: 1; }
 .versus-line { width: 1px; flex: 1; background: var(--border); }
 .versus-text {
   font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-dim);
   padding: 6px 10px; border: 1px solid var(--border); border-radius: 100px; background: var(--bg-elev);
+}
+
+/* ── Pre-queued 2-Card Stacked Vote Deck ────────────────────────────── */
+.vote-deck {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 320px;
+  min-height: 432px;
+  justify-self: center;
+  align-self: stretch;
+  --deck-dir: 1;
+  --deck-x-1: 16px;
+  --deck-y-1: -20px;
+  --deck-r-1: 2.2deg;
+  --deck-s-1: 0.96;
+  --deck-x-2: 30px;
+  --deck-y-2: -37px;
+  --deck-r-2: 4.2deg;
+  --deck-s-2: 0.92;
+  --deck-x-enter: 40px;
+  --deck-y-enter: -48px;
+  --deck-r-enter: 5.4deg;
+  --deck-s-enter: 0.88;
+  --deck-x-exit: 84px;
+  --deck-y-exit: 14px;
+  --deck-r-exit: 6deg;
+}
+.vote-deck--left {
+  grid-column: 1;
+  grid-row: 1;
+  --deck-dir: -1;
+}
+.vote-deck--right {
+  grid-column: 3;
+  grid-row: 1;
+  --deck-dir: 1;
+}
+
+.vote-deck-slot {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  transform-origin: 50% 60%;
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease,
+    filter 300ms ease;
+  will-change: transform, opacity;
+}
+.vote-deck-slot--active {
+  z-index: 3;
+  opacity: 1;
+  filter: none;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+}
+.vote-deck-slot--preview {
+  pointer-events: none;
+  user-select: none;
+}
+.vote-deck-slot--depth-1 {
+  z-index: 2;
+  opacity: 0.95;
+  filter: brightness(0.92) saturate(0.96);
+  transform:
+    translate3d(calc(var(--deck-dir) * var(--deck-x-1)), var(--deck-y-1), 0)
+    scale(var(--deck-s-1))
+    rotate(calc(var(--deck-dir) * var(--deck-r-1)));
+}
+.vote-deck-slot--depth-2 {
+  z-index: 1;
+  opacity: 0.86;
+  filter: brightness(0.84) saturate(0.9);
+  transform:
+    translate3d(calc(var(--deck-dir) * var(--deck-x-2)), var(--deck-y-2), 0)
+    scale(var(--deck-s-2))
+    rotate(calc(var(--deck-dir) * var(--deck-r-2)));
+  animation: deck-card-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.vote-deck-slot--skeleton {
+  animation: none;
+}
+.vote-deck-slot--preview .cc-card {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.16),
+    0 3px 10px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.vote-deck-slot--depth-2 .cc-card {
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 8px 18px rgba(15, 23, 42, 0.13),
+    0 2px 6px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.vote-deck-slot--preview .cc-tagline {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.vote-deck-slot--exit {
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+  animation: deck-card-exit 340ms cubic-bezier(0.32, 0, 0.67, 0) forwards;
+}
+.vote-deck-slot--exit-dimmed {
+  animation: deck-card-exit-dimmed 340ms cubic-bezier(0.32, 0, 0.67, 0) forwards;
+}
+
+@keyframes deck-card-enter {
+  from {
+    opacity: 0;
+    transform:
+      translate3d(calc(var(--deck-dir) * var(--deck-x-enter)), var(--deck-y-enter), 0)
+      scale(var(--deck-s-enter))
+      rotate(calc(var(--deck-dir) * var(--deck-r-enter)));
+  }
+  to {
+    opacity: 0.86;
+    transform:
+      translate3d(calc(var(--deck-dir) * var(--deck-x-2)), var(--deck-y-2), 0)
+      scale(var(--deck-s-2))
+      rotate(calc(var(--deck-dir) * var(--deck-r-2)));
+  }
+}
+
+@keyframes deck-card-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform:
+      translate3d(calc(var(--deck-dir) * var(--deck-x-exit)), var(--deck-y-exit), 0)
+      scale(0.94)
+      rotate(calc(var(--deck-dir) * var(--deck-r-exit)));
+  }
+}
+
+@keyframes deck-card-exit-dimmed {
+  from {
+    opacity: 0.36;
+    transform: translate3d(0, 0, 0) scale(0.98) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform:
+      translate3d(calc(var(--deck-dir) * var(--deck-x-exit)), var(--deck-y-exit), 0)
+      scale(0.92)
+      rotate(calc(var(--deck-dir) * var(--deck-r-exit)));
+  }
+}
+
+.company-card--skeleton-back {
+  background: linear-gradient(155deg, #212c40 0%, #161f30 62%, #101724 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 920px) and (min-width: 769px) {
+  .vote-screen {
+    padding-inline: 24px;
+  }
+  .vote-deck {
+    --deck-x-1: 11px;
+    --deck-y-1: -18px;
+    --deck-r-1: 1.6deg;
+    --deck-x-2: 20px;
+    --deck-y-2: -33px;
+    --deck-r-2: 3.1deg;
+    --deck-x-enter: 28px;
+    --deck-y-enter: -42px;
+    --deck-x-exit: 52px;
+  }
 }
 
 .company-card--skeleton {
@@ -284,6 +461,10 @@ kbd {
   max-width: 300px;
   margin: 0 auto;
   padding: 0;
+}
+.cc-stage--preview {
+  pointer-events: none;
+  user-select: none;
 }
 .cc-stage--dimmed {
   opacity: 0.36;
@@ -373,9 +554,11 @@ button.cc-card:focus-visible {
   opacity: 1;
   transition: opacity .2s ease;
   background:
-    radial-gradient(ellipse 64% 50% at var(--cc-mx) var(--cc-my), rgba(255, 255, 255, calc(0.12 + 0.14 * var(--cc-hover))) 0%, transparent 58%),
-    radial-gradient(ellipse 52% 44% at 76% 72%, rgba(255, 255, 255, 0.10) 0%, transparent 60%),
-    linear-gradient(155deg, var(--cc-accent) 0%, #161e2e 70%, #0e1420 100%);
+    radial-gradient(ellipse 60% 50% at var(--cc-mx) var(--cc-my), rgba(255, 255, 255, calc(0.06 + 0.14 * var(--cc-hover))) 0%, transparent 56%),
+    radial-gradient(ellipse 56% 48% at 28% 38%, rgba(255, 255, 255, 0.13) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 44% at 76% 72%, rgba(255, 255, 255, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 68% 60% at 18% 84%, var(--cc-surface-corner, #0d121c) 0%, transparent 68%),
+    linear-gradient(155deg, var(--cc-surface-1, var(--cc-accent)) 0%, var(--cc-surface-2, #111723) 100%);
 }
 .cc-stage[data-renderer="webgl"] .cc-css-fallback {
   opacity: 0;
@@ -529,8 +712,14 @@ button.cc-card:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .cc-card,
-  .cc-tilt-shell {
+  .cc-tilt-shell,
+  .vote-deck-slot {
     transition: none;
+  }
+  .vote-deck-slot--depth-2,
+  .vote-deck-slot--exit,
+  .vote-deck-slot--exit-dimmed {
+    animation: none;
   }
   .cc-glaze {
     opacity: 0;
@@ -843,13 +1032,32 @@ button.cc-card:focus-visible {
   .meta-num { font-size: 20px; }
 
   /* Stack the two cards vertically; the company links share one row underneath. */
-  .matchup { grid-template-columns: 1fr 1fr; grid-template-rows: none; min-height: 0; max-height: none; gap: 0 10px; }
-  .cc-stage, .company-card--skeleton, .versus { grid-column: 1 / -1; }
-  .cc-stage--vote { max-width: 100%; padding: 6px 6px; }
+  .matchup { grid-template-columns: 1fr 1fr; grid-template-rows: none; min-height: 0; max-height: none; gap: 0 10px; padding-top: 0; }
+  .vote-deck, .cc-stage, .company-card--skeleton, .versus { grid-column: 1 / -1; grid-row: auto; }
+  .vote-deck {
+    max-width: 100%;
+    padding-top: 24px;
+    --deck-x-1: 0px;
+    --deck-y-1: -20px;
+    --deck-r-1: 0deg;
+    --deck-s-1: 0.96;
+    --deck-x-2: 0px;
+    --deck-y-2: -38px;
+    --deck-r-2: 0deg;
+    --deck-s-2: 0.92;
+    --deck-x-enter: 0px;
+    --deck-y-enter: -48px;
+    --deck-r-enter: 0deg;
+    --deck-s-enter: 0.88;
+    --deck-x-exit: 48px;
+    --deck-y-exit: 8px;
+    --deck-r-exit: 3deg;
+  }
+  .cc-stage--vote { max-width: 100%; padding: 0; }
   .company-link { grid-row: auto; margin-top: 16px; max-width: none; }
   .company-link.side-left { grid-column: 1; }
   .company-link.side-right { grid-column: 2; }
-  .versus { flex-direction: row; padding: 6px 0; gap: 8px; }
+  .versus { flex-direction: row; padding: 10px 0 4px; gap: 8px; }
   .versus-line { width: auto; height: 1px; flex: 1; }
 
   .cc-content { padding: 16px 16px 14px; gap: 11px; }

@@ -41,6 +41,16 @@ export interface CollectibleCompanyCardProps {
   className?: string;
   /** Custom aria-label for interactive mode. */
   ariaLabel?: string;
+  /**
+   * Enable the Three.js WebGL shader canvas. Set false on stacked preview/exiting
+   * cards so the vote screen strictly stays within a 2-WebGL-context budget.
+   */
+  useWebGL?: boolean;
+  /**
+   * Enable interactive hover tilt & button/article semantics.
+   * Set false for non-interactive stacked preview/exiting deck cards.
+   */
+  interactive?: boolean;
 }
 
 const MAX_TILT_DEG = 7.5;
@@ -59,6 +69,8 @@ export function CollectibleCompanyCard({
   variant = onSelect ? 'vote' : 'detail',
   className = '',
   ariaLabel,
+  useWebGL = true,
+  interactive = true,
 }: CollectibleCompanyCardProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -66,6 +78,8 @@ export function CollectibleCompanyCard({
 
   const [rendererMode, setRendererMode] = useState<'webgl' | 'css'>('css');
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  const effectiveRendererMode = useWebGL ? rendererMode : 'css';
 
   const ranked = isRanked(company);
   const resolvedRank = showTier ? (rank !== undefined ? rank : ranked ? company.rank : null) : null;
@@ -199,6 +213,7 @@ export function CollectibleCompanyCard({
 
   // Pause RAF when card leaves viewport or tab is hidden; cancel on unmount
   useEffect(() => {
+    if (!interactive) return;
     const stageEl = stageRef.current;
     let io: IntersectionObserver | null = null;
     if (stageEl && typeof IntersectionObserver !== 'undefined') {
@@ -232,11 +247,11 @@ export function CollectibleCompanyCard({
       io?.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [ensureLoop, stopLoop]);
+  }, [interactive, ensureLoop, stopLoop]);
 
-  // Snap to rest immediately if reduced motion turns on
+  // Snap to rest immediately if reduced motion turns on or card becomes non-interactive
   useEffect(() => {
-    if (reducedMotion) {
+    if (reducedMotion || !interactive) {
       stopLoop();
       motionRef.current.targetHover = 0;
       motionRef.current.hover = 0;
@@ -244,7 +259,12 @@ export function CollectibleCompanyCard({
       motionRef.current.my = 0.5;
       applyFrameToDomAndGpu(0.5, 0.5, 0, 0);
     }
-  }, [reducedMotion, stopLoop, applyFrameToDomAndGpu]);
+  }, [reducedMotion, interactive, stopLoop, applyFrameToDomAndGpu]);
+
+  // Reset rendererMode to css whenever WebGL is toggled off
+  useEffect(() => {
+    if (!useWebGL) setRendererMode('css');
+  }, [useWebGL]);
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLElement>) => {
@@ -278,18 +298,23 @@ export function CollectibleCompanyCard({
     '--cc-accent-soft': theme.accentSoftCss,
     '--cc-accent-border': theme.accentBorderCss,
     '--cc-glow': theme.glowCss,
+    '--cc-surface-1': theme.surfacePrimaryCss,
+    '--cc-surface-2': theme.surfaceSecondaryCss,
+    '--cc-surface-corner': theme.surfaceCornerCss,
   } as React.CSSProperties;
 
   const cardInner = (
     <>
-      <CardWebGLSurface
-        ref={webglRef}
-        accentRgb={theme.accentRgb}
-        secondaryRgb={theme.secondaryRgb}
-        picked={picked}
-        isChampion={false}
-        onModeChange={setRendererMode}
-      />
+      {useWebGL && (
+        <CardWebGLSurface
+          ref={webglRef}
+          accentRgb={theme.accentRgb}
+          secondaryRgb={theme.secondaryRgb}
+          picked={picked}
+          isChampion={false}
+          onModeChange={setRendererMode}
+        />
+      )}
       <div className="cc-css-fallback" aria-hidden="true" />
       <div className="cc-bezel" aria-hidden="true" />
 
@@ -356,13 +381,18 @@ export function CollectibleCompanyCard({
   return (
     <div
       ref={stageRef}
-      className={`cc-stage cc-stage--${variant}${side ? ` cc-stage--${side}` : ''}${picked ? ' cc-stage--picked' : ''}${dimmed ? ' cc-stage--dimmed' : ''}`}
+      className={`cc-stage cc-stage--${variant}${side ? ` cc-stage--${side}` : ''}${!interactive ? ' cc-stage--preview' : ''}${picked ? ' cc-stage--picked' : ''}${dimmed ? ' cc-stage--dimmed' : ''}`}
       style={stageStyle}
-      data-renderer={rendererMode}
+      data-renderer={effectiveRendererMode}
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
+      aria-hidden={!interactive || undefined}
     >
       <div ref={tiltRef} className="cc-tilt-shell">
-        {onSelect ? (
+        {!interactive ? (
+          <div className={stateClasses} aria-hidden="true">
+            {cardInner}
+          </div>
+        ) : onSelect ? (
           <button
             type="button"
             className={stateClasses}
