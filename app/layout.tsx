@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     description: "Community-driven prestige rankings for tech companies. Vote anonymously in head-to-head matchups — live ELO rankings updated in real time.",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "TierBoard — Most Prestigious Tech Companies",
     description: "Community-driven prestige rankings for tech companies. Vote anonymously in head-to-head matchups — live ELO rankings updated in real time.",
   },
