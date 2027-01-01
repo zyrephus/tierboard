@@ -11,6 +11,12 @@ import type {
   WorkPolicy,
 } from './types';
 import type { VoteSource } from './gauntlet';
+import {
+  clearVoteHistory,
+  loadVoteHistory,
+  MAX_VOTE_HISTORY,
+  saveVoteHistory,
+} from './voteHistory';
 
 const USER_VOTES_KEY = 'tierboard:userVotes';
 
@@ -218,10 +224,11 @@ export function useStore() {
       const totalVotes = Object.values(companies).reduce((s, c) => s + c.votes, 0) / 2;
       const userVotes = Number(localStorage.getItem(USER_VOTES_KEY) ?? 0);
       const sectors = (sectorsRes.data ?? []) as { id: string; label: string; tint: string; fg: string }[];
+      const history = loadVoteHistory();
 
       const base: StoreState = {
         companies, sectors, totalVotes: Math.round(totalVotes), userVotes,
-        history: [], loaded: false, initialPair: null,
+        history, loaded: false, initialPair: null,
       };
 
       // Pick the opening matchup now so its two logos join the priority preload.
@@ -311,11 +318,16 @@ export function useStore() {
       if (!w || !l) return prev;
       const userVotes = prev.userVotes + 1;
       try { localStorage.setItem(USER_VOTES_KEY, String(userVotes)); } catch {}
+      const nextHistory = [
+        { winner: winnerId, loser: loserId, delta: 0, ts: Date.now() },
+        ...prev.history,
+      ].slice(0, MAX_VOTE_HISTORY);
+      saveVoteHistory(nextHistory);
       return {
         ...prev,
         totalVotes: prev.totalVotes + 1,
         userVotes,
-        history: [{ winner: winnerId, loser: loserId, delta: 0, ts: Date.now() }, ...prev.history].slice(0, 50),
+        history: nextHistory,
       };
     });
 
@@ -340,6 +352,7 @@ export function useStore() {
   const reset = useCallback(() => {
     // Client-side reset only — DB is the source of truth and is not wiped here.
     try { localStorage.removeItem(USER_VOTES_KEY); } catch {}
+    clearVoteHistory();
     setState(prev => ({ ...prev, userVotes: 0, history: [] }));
   }, []);
 

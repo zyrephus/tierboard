@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'crypto';
+import { SECTORS } from '@/lib/data';
 import { clientIp, isRateLimited, suggestLimiters } from '@/lib/ratelimit';
 
 // Service-role client: inserts bypass RLS, so the suggestions table no longer
@@ -16,10 +17,7 @@ function hashIp(ip: string): string {
   return createHash('sha256').update(ip + (process.env.IP_HASH_SALT ?? 'tierboard')).digest('hex').slice(0, 16);
 }
 
-const VALID_SECTORS = new Set([
-  'ai', 'quant', 'bigtech', 'unicorn', 'startup',
-  'public', 'hardware', 'crypto', 'gaming', 'media', 'fintech', 'defense',
-]);
+const VALID_SECTORS = new Set(SECTORS.map(s => s.id));
 
 export async function POST(req: NextRequest) {
   const ip = clientIp(req);

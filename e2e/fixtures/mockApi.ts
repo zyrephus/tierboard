@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { SECTORS } from '../../lib/data';
-import type { CompanyStage, EmployeeBand } from '../../lib/types';
+import type { CompanyStage, EmployeeBand, MacroRegion, WorkPolicy } from '../../lib/types';
 
 export function isLiveReadsMode(): boolean {
   if (process.env.PLAYWRIGHT_MOCK_API === '1') return false;
@@ -29,9 +29,24 @@ export interface MockCompanyRow {
   stage: CompanyStage | null;
   hq_city: string | null;
   founded_year: number | null;
+  employee_count: number | null;
   employee_band: EmployeeBand | null;
   valuation: string | null;
+  work_policy: WorkPolicy | null;
+  core_focus: string[] | null;
+  description: string | null;
+  funding_summary: string | null;
   company_sectors: { sector_id: string }[];
+}
+
+export interface MockOfficeRow {
+  city: string;
+  region: string | null;
+  macro_region: MacroRegion | null;
+  country: string;
+  lat: number;
+  lng: number;
+  is_hq: boolean;
 }
 
 export const MOCK_COMPANIES: MockCompanyRow[] = [
@@ -52,8 +67,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Late',
     hq_city: 'San Francisco',
     founded_year: 2015,
+    employee_count: 3500,
     employee_band: '1k–10k',
     valuation: '$300B',
+    work_policy: 'In-Office',
+    core_focus: ['Frontier Models', 'ChatGPT', 'Reasoning', 'API Platform'],
+    description: 'OpenAI develops frontier AI models, ChatGPT, and developer APIs aimed at building safe artificial general intelligence.',
+    funding_summary: '$57.9B raised; backed by Microsoft, SoftBank, and Thrive Capital.',
     company_sectors: [{ sector_id: 'ai' }],
   },
   {
@@ -73,8 +93,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Late',
     hq_city: 'San Francisco',
     founded_year: 2021,
+    employee_count: 1800,
     employee_band: '1k–10k',
     valuation: '$61.5B',
+    work_policy: 'Hybrid',
+    core_focus: ['Claude Models', 'AI Safety', 'Constitutional AI', 'Developer Tools'],
+    description: 'Anthropic is an AI safety and research company building the Claude family of frontier models and coding agents.',
+    funding_summary: '$17.8B raised; backed by Amazon, Google, and Lightspeed.',
     company_sectors: [{ sector_id: 'ai' }],
   },
   {
@@ -94,8 +119,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Private',
     hq_city: 'New York',
     founded_year: 2000,
+    employee_count: 2600,
     employee_band: '1k–10k',
     valuation: 'Private',
+    work_policy: 'In-Office',
+    core_focus: ['Market Making', 'Quantitative Research', 'OCaml Systems', 'ETF Liquidity'],
+    description: 'Jane Street is a global quantitative trading firm and liquidity provider known for functional programming and research-driven markets.',
+    funding_summary: 'Privately held partnership; self-funded from trading operations.',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -115,8 +145,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Private',
     hq_city: 'Miami',
     founded_year: 1990,
+    employee_count: 4000,
     employee_band: '1k–10k',
     valuation: '$65B AUM',
+    work_policy: 'In-Office',
+    core_focus: ['Multi-Strategy Hedge Fund', 'Quantitative Trading', 'Fixed Income', 'Equities'],
+    description: 'Citadel is a multinational hedge fund and financial services firm operating across equities, commodities, credit, and quantitative strategies.',
+    funding_summary: 'Privately held investment firm managing over $65B in capital.',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -136,8 +171,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Late',
     hq_city: 'South San Francisco, CA',
     founded_year: 2010,
+    employee_count: 8500,
     employee_band: '1k–10k',
     valuation: '$91.5B',
+    work_policy: 'Hybrid',
+    core_focus: ['Payments Infrastructure', 'Billing & Tax', 'Treasury', 'Developer APIs'],
+    description: 'Stripe builds programmable payments, billing, and financial infrastructure powering online businesses from startups to global enterprises.',
+    funding_summary: '$9.8B raised; backed by Sequoia Capital, Thrive Capital, and Founders Fund.',
     company_sectors: [{ sector_id: 'fintech' }, { sector_id: 'unicorn' }],
   },
   {
@@ -157,8 +197,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Public',
     hq_city: 'Santa Clara',
     founded_year: 1993,
+    employee_count: 32000,
     employee_band: '10k+',
     valuation: '$3.2T',
+    work_policy: 'Hybrid',
+    core_focus: ['AI Accelerators', 'CUDA', 'Data Center Networking', 'Graphics'],
+    description: 'NVIDIA designs GPUs, accelerated computing systems, and the CUDA software stack underpinning AI training and inference worldwide.',
+    funding_summary: 'Publicly traded on NASDAQ (NVDA); IPO in 1999.',
     company_sectors: [{ sector_id: 'hardware' }, { sector_id: 'ai' }],
   },
   {
@@ -178,8 +223,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Subsidiary',
     hq_city: 'Cambridge, United Kingdom',
     founded_year: 2010,
+    employee_count: 3000,
     employee_band: '1k–10k',
     valuation: 'Alphabet',
+    work_policy: 'Hybrid',
+    core_focus: ['Gemini Models', 'AlphaFold', 'Reinforcement Learning', 'AI for Science'],
+    description: 'Google DeepMind is Alphabet’s flagship AI research laboratory developing Gemini models, AlphaFold, and foundational scientific AI systems.',
+    funding_summary: 'Acquired by Google in 2014; operates as an Alphabet subsidiary.',
     company_sectors: [{ sector_id: 'ai' }, { sector_id: 'bigtech' }],
   },
   {
@@ -199,8 +249,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Private',
     hq_city: 'New York',
     founded_year: 2002,
+    employee_count: 900,
     employee_band: '250–1k',
     valuation: 'Private',
+    work_policy: 'In-Office',
+    core_focus: ['Algorithmic Trading', 'Low-Latency C++', 'Machine Learning', 'Market Microstructure'],
+    description: 'Hudson River Trading is a multi-asset quantitative trading firm combining statistical modeling with ultra-low-latency engineering.',
+    funding_summary: 'Privately held; self-funded from quantitative trading operations.',
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -220,8 +275,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Public',
     hq_city: 'Menlo Park',
     founded_year: 2004,
+    employee_count: 72000,
     employee_band: '10k+',
     valuation: '$1.6T',
+    work_policy: 'Hybrid',
+    core_focus: ['Social Platforms', 'Llama AI', 'Ads Ranking', 'AR/VR Hardware'],
+    description: 'Meta builds global social and messaging products alongside open-weights Llama AI models and Reality Labs hardware.',
+    funding_summary: 'Publicly traded on NASDAQ (META); IPO in 2012.',
     company_sectors: [{ sector_id: 'bigtech' }],
   },
   {
@@ -241,8 +301,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Public',
     hq_city: 'Mountain View',
     founded_year: 1998,
+    employee_count: 180000,
     employee_band: '10k+',
     valuation: '$2.1T',
+    work_policy: 'Hybrid',
+    core_focus: ['Search', 'Google Cloud', 'Android', 'Distributed Infrastructure'],
+    description: 'Google operates global search, YouTube, Android, and Google Cloud atop planet-scale distributed infrastructure.',
+    funding_summary: 'Publicly traded as Alphabet Inc. on NASDAQ (GOOGL); IPO in 2004.',
     company_sectors: [{ sector_id: 'bigtech' }],
   },
   {
@@ -262,8 +327,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Late',
     hq_city: 'Costa Mesa',
     founded_year: 2017,
+    employee_count: 4500,
     employee_band: '1k–10k',
     valuation: '$28B',
+    work_policy: 'In-Office',
+    core_focus: ['Autonomous Systems', 'Lattice OS', 'Aerospace', 'Defense Manufacturing'],
+    description: 'Anduril Industries builds autonomous defense hardware and the Lattice AI command-and-control software platform.',
+    funding_summary: '$3.8B raised; backed by Founders Fund, Andreessen Horowitz, and Sands Capital.',
     company_sectors: [{ sector_id: 'defense' }, { sector_id: 'unicorn' }],
   },
   {
@@ -283,8 +353,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Growth',
     hq_city: 'San Francisco',
     founded_year: 2015,
+    employee_count: 600,
     employee_band: '250–1k',
     valuation: '$3.25B',
+    work_policy: 'Remote',
+    core_focus: ['Next.js', 'Edge Cloud', 'AI SDK', 'v0'],
+    description: 'Vercel provides the frontend cloud platform for deploying web applications and stewards Next.js and the AI SDK.',
+    funding_summary: '$563M raised; backed by Accel, GV, and Bedrock.',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'startup' }],
   },
   {
@@ -304,8 +379,13 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Late',
     hq_city: 'San Francisco',
     founded_year: 2012,
+    employee_count: 1500,
     employee_band: '1k–10k',
     valuation: '$12.5B',
+    work_policy: 'Hybrid',
+    core_focus: ['Interface Design', 'Design Systems', 'Prototyping', 'Multiplayer Canvas'],
+    description: 'Figma is a collaborative browser-based platform for UI design, design systems, whiteboarding, and developer handoff.',
+    funding_summary: '$333M raised; backed by Index Ventures, Greylock, and Kleiner Perkins.',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'unicorn' }],
   },
   {
@@ -325,28 +405,33 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     stage: 'Early',
     hq_city: 'San Francisco',
     founded_year: 2019,
+    employee_count: 90,
     employee_band: '50–250',
     valuation: '$400M',
+    work_policy: 'Remote',
+    core_focus: ['Issue Tracking', 'Product Roadmaps', 'Sync Engine', 'Developer Workflow'],
+    description: 'Linear builds fast, keyboard-first issue tracking and product planning software engineered for high-velocity teams.',
+    funding_summary: '$52M raised; backed by Accel and Sequoia Capital.',
     company_sectors: [{ sector_id: 'devtools' }, { sector_id: 'startup' }],
   },
 ];
 
-const MOCK_OFFICES: Record<string, { city: string; region: string | null; country: string; is_hq: boolean }[]> = {
+const MOCK_OFFICES: Record<string, MockOfficeRow[]> = {
   openai: [
-    { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
-    { city: 'New York', region: 'NY', country: 'US', is_hq: false },
-    { city: 'London', region: null, country: 'UK', is_hq: false },
-    { city: 'Dublin', region: null, country: 'IE', is_hq: false },
+    { city: 'San Francisco', region: 'CA', macro_region: 'North America', country: 'US', lat: 37.7749, lng: -122.4194, is_hq: true },
+    { city: 'New York', region: 'NY', macro_region: 'North America', country: 'US', lat: 40.7128, lng: -74.006, is_hq: false },
+    { city: 'London', region: null, macro_region: 'Europe', country: 'UK', lat: 51.5072, lng: -0.1276, is_hq: false },
+    { city: 'Dublin', region: null, macro_region: 'Europe', country: 'IE', lat: 53.3498, lng: -6.2603, is_hq: false },
   ],
   anthropic: [
-    { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
-    { city: 'New York', region: 'NY', country: 'US', is_hq: false },
-    { city: 'London', region: null, country: 'UK', is_hq: false },
+    { city: 'San Francisco', region: 'CA', macro_region: 'North America', country: 'US', lat: 37.7749, lng: -122.4194, is_hq: true },
+    { city: 'New York', region: 'NY', macro_region: 'North America', country: 'US', lat: 40.7128, lng: -74.006, is_hq: false },
+    { city: 'London', region: null, macro_region: 'Europe', country: 'UK', lat: 51.5072, lng: -0.1276, is_hq: false },
   ],
   stripe: [
-    { city: 'South San Francisco', region: 'CA', country: 'US', is_hq: true },
-    { city: 'Dublin', region: null, country: 'IE', is_hq: false },
-    { city: 'Seattle', region: 'WA', country: 'US', is_hq: false },
+    { city: 'South San Francisco', region: 'CA', macro_region: 'North America', country: 'US', lat: 37.6547, lng: -122.4077, is_hq: true },
+    { city: 'Dublin', region: null, macro_region: 'Europe', country: 'IE', lat: 53.3498, lng: -6.2603, is_hq: false },
+    { city: 'Seattle', region: 'WA', macro_region: 'North America', country: 'US', lat: 47.6062, lng: -122.3321, is_hq: false },
   ],
 };
 
@@ -437,7 +522,15 @@ export async function mockTierboardApi(page: Page): Promise<MockApiHandle> {
       const eqParam = url.searchParams.get('company_id') ?? '';
       const companyId = eqParam.replace(/^eq\./, '');
       const offices = MOCK_OFFICES[companyId] ?? [
-        { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
+        {
+          city: 'San Francisco',
+          region: 'CA',
+          macro_region: 'North America',
+          country: 'US',
+          lat: 37.7749,
+          lng: -122.4194,
+          is_hq: true,
+        },
       ];
       await route.fulfill({
         status: 200,
