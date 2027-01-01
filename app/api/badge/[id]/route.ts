@@ -13,6 +13,12 @@ const SVG_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
 } as const;
 
+const NO_STORE_SVG_HEADERS = {
+  'Content-Type': 'image/svg+xml; charset=utf-8',
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
+} as const;
+
 export async function GET(
   request: Request,
   context: { params: Promise<{ id: string }> },
@@ -32,7 +38,7 @@ export async function GET(
   if (!supabase) {
     return new NextResponse(renderNotFoundBadge(options), {
       status: 404,
-      headers: SVG_HEADERS,
+      headers: NO_STORE_SVG_HEADERS,
     });
   }
 
@@ -43,7 +49,14 @@ export async function GET(
       .eq('id', id)
       .maybeSingle();
 
-    if (error || !row) {
+    if (error) {
+      return new NextResponse(renderNotFoundBadge(options), {
+        status: 503,
+        headers: NO_STORE_SVG_HEADERS,
+      });
+    }
+
+    if (!row) {
       return new NextResponse(renderNotFoundBadge(options), {
         status: 404,
         headers: SVG_HEADERS,
@@ -53,12 +66,18 @@ export async function GET(
     const ranked = Number(row.games ?? 0) > 0;
     let rank: number | null = null;
     if (ranked) {
-      const { count } = await supabase
+      const { count, error: countError } = await supabase
         .from('companies')
         .select('id', { count: 'exact', head: true })
         .gt('games', 0)
         .gt('elo', row.elo);
-      rank = (count ?? 0) + 1;
+      if (countError || count === null) {
+        return new NextResponse(renderNotFoundBadge(options), {
+          status: 503,
+          headers: NO_STORE_SVG_HEADERS,
+        });
+      }
+      rank = count + 1;
     }
 
     const svg = renderPrestigeBadge(
@@ -78,8 +97,8 @@ export async function GET(
     });
   } catch {
     return new NextResponse(renderNotFoundBadge(options), {
-      status: 404,
-      headers: SVG_HEADERS,
+      status: 503,
+      headers: NO_STORE_SVG_HEADERS,
     });
   }
 }

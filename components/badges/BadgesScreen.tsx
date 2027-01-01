@@ -106,13 +106,7 @@ export function BadgesScreen() {
     };
   }, [selectedCompany]);
 
-  const lightSvgDataUri = useMemo(() => {
-    if (!badgeData) return null;
-    const svg = renderPrestigeBadge(badgeData, badgeOptions);
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  }, [badgeData, badgeOptions]);
-
-  const darkSvgDataUri = useMemo(() => {
+  const previewSvgDataUri = useMemo(() => {
     if (!badgeData) return null;
     const svg = renderPrestigeBadge(badgeData, badgeOptions);
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -130,16 +124,40 @@ export function BadgesScreen() {
     };
   }, [selectedCompany, badgeOptions]);
 
-  const handleCopy = useCallback((key: CopyKey, value: string) => {
+  const handleCopy = useCallback(async (key: CopyKey, value: string) => {
     if (!value) return;
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(value).catch(() => {});
+    let copiedOk = false;
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+        copiedOk = true;
+      }
+    } catch {
+      copiedOk = false;
     }
-    setCopiedKey(key);
-    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = setTimeout(() => {
-      setCopiedKey((prev) => (prev === key ? null : prev));
-    }, 1800);
+
+    if (!copiedOk && typeof document !== 'undefined') {
+      const area = document.createElement('textarea');
+      area.value = value;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        copiedOk = document.execCommand('copy');
+      } catch {
+        copiedOk = false;
+      }
+      document.body.removeChild(area);
+    }
+
+    if (copiedOk) {
+      setCopiedKey(key);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        setCopiedKey((prev) => (prev === key ? null : prev));
+      }, 1800);
+    }
   }, []);
 
   const selectedTier =
@@ -382,9 +400,9 @@ export function BadgesScreen() {
                     {selectedCompany?.name ?? 'TierBoard'}
                   </h3>
                   <div className={styles.readmeBadgeSlot}>
-                    {lightSvgDataUri ? (
+                    {previewSvgDataUri ? (
                       <img
-                        src={lightSvgDataUri}
+                        src={previewSvgDataUri}
                         alt={`${selectedCompany?.name ?? 'Company'} live prestige badge preview (light surface)`}
                         className={styles.badgeImg}
                       />
@@ -412,9 +430,9 @@ export function BadgesScreen() {
                     {selectedCompany?.name ?? 'TierBoard'}
                   </h3>
                   <div className={styles.readmeBadgeSlot}>
-                    {darkSvgDataUri ? (
+                    {previewSvgDataUri ? (
                       <img
-                        src={darkSvgDataUri}
+                        src={previewSvgDataUri}
                         alt={`${selectedCompany?.name ?? 'Company'} live prestige badge preview (dark surface)`}
                         className={styles.badgeImg}
                       />
