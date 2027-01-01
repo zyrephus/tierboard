@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useShell } from '@/components/Shell';
@@ -401,6 +401,15 @@ export function PosterWallScreen() {
   );
   const [copied, setCopied] = useState(false);
   const [exportingPng, setExportingPng] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   // Keep URL query params synced with view state so reloads and shared links restore exact lens.
   useEffect(() => {
@@ -504,15 +513,40 @@ export function PosterWallScreen() {
     if (typeof window === 'undefined') return;
     const qs = encodeWallParams(view);
     const shareUrl = `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ''}`;
+    let didCopy = false;
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(shareUrl);
+        didCopy = true;
       }
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
     } catch {
+      didCopy = false;
+    }
+
+    if (!didCopy && typeof document !== 'undefined') {
+      const area = document.createElement('textarea');
+      area.value = shareUrl;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        didCopy = document.execCommand('copy');
+      } catch {
+        didCopy = false;
+      }
+      document.body.removeChild(area);
+    }
+
+    if (didCopy) {
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        copyTimerRef.current = null;
+        setCopied(false);
+      }, 1800);
     }
   }, [view]);
 
