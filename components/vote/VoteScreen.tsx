@@ -3,7 +3,9 @@
 import { useState, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import Link from 'next/link';
 import { CompanyCard } from './CompanyCard';
+import { VoteKeycaps, type KeycapAction } from './VoteKeycaps';
 import { useShell } from '@/components/Shell';
+import { winProbability } from '@/lib/company';
 import { useCountUp } from '@/lib/useCountUp';
 import { DECK_QUEUE_SIZE } from '@/lib/gauntlet';
 import type { DeckSide } from '@/lib/gauntlet';
@@ -18,6 +20,7 @@ interface LastResult {
   winner: CompanyState;
   loser: CompanyState;
   upset: boolean;
+  consensusPct: number;
 }
 
 interface ExitingCard {
@@ -28,6 +31,17 @@ interface ExitingCard {
 }
 
 const EXIT_ANIM_MS = 360;
+const KEY_PRESS_MS = 150;
+
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (target.isContentEditable) return true;
+  return Boolean(
+    target.closest('[contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"]'),
+  );
+}
 
 function SkeletonCompanyCard({ side }: { side: DeckSide }) {
   return (
@@ -89,26 +103,63 @@ function SkeletonCompanyCard({ side }: { side: DeckSide }) {
 export function VoteScreen({ state, cohort }: VoteScreenProps) {
   // The matchup deck and gauntlet state are held in Shell so they persist across navigation.
   // VoteScreen only owns transient interaction state (picked highlight, cooldown, exit animation).
-  const { voteDeck, votePair: pair, nextVotePair, onVotePick, gauntlet } = useShell();
+  const { voteDeck, votePair: pair, nextVotePair, onVotePick, seedVoteCompany, gauntlet } = useShell();
   const [picked, setPicked] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(false);
   const [lastResult, setLastResult] = useState<LastResult | null>(null);
   const [exitingCards, setExitingCards] = useState<ExitingCard[]>([]);
+  const [pressedKey, setPressedKey] = useState<KeycapAction | null>(null);
   const animatedTotalVotes = useCountUp(state.totalVotes, 700, { onceKey: 'tierboard:totalVotesSeen' });
 
   const prevActiveRef = useRef<[string, string] | null>(null);
   const lastPickedRef = useRef<string | null>(null);
   const exitTokenRef = useRef(0);
   const exitTimersRef = useRef<number[]>([]);
+  const pressTimerRef = useRef<number | null>(null);
 
   const clearExitTimers = useCallback(() => {
     for (const id of exitTimersRef.current) window.clearTimeout(id);
     exitTimersRef.current = [];
   }, []);
 
+  const triggerKeyPress = useCallback((action: KeycapAction) => {
+    if (pressTimerRef.current !== null) {
+      window.clearTimeout(pressTimerRef.current);
+    }
+    setPressedKey(action);
+    pressTimerRef.current = window.setTimeout(() => {
+      setPressedKey(null);
+      pressTimerRef.current = null;
+    }, KEY_PRESS_MS);
+  }, []);
+
   useEffect(() => {
-    return () => clearExitTimers();
+    return () => {
+      clearExitTimers();
+      if (pressTimerRef.current !== null) {
+        window.clearTimeout(pressTimerRef.current);
+      }
+    };
   }, [clearExitTimers]);
+
+  // Honor /?company=<id> deep-links (both direct load and client navigation from /company/<id>).
+  // Clears the query param via replaceState after seeding so reloads behave normally.
+  useEffect(() => {
+    if (!state.loaded || !pair || typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    const requestedId = url.searchParams.get('company')?.trim();
+    if (!requestedId) return;
+
+    if (state.companies[requestedId] && (pair[0] !== requestedId || gauntlet.streak > 0)) {
+      prevActiveRef.current = null;
+      setLastResult(null);
+      seedVoteCompany(requestedId);
+    }
+
+    url.searchParams.delete('company');
+    const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+    window.history.replaceState(window.history.state, '', nextUrl);
+  }, [state.loaded, state.companies, pair, gauntlet.streak, seedVoteCompany]);
 
   // Spawn smooth slide-out overlays synchronously before paint whenever an active card
   // is replaced (pick, skip, or champion retirement). Preserves dimmed opacity for losers
@@ -177,12 +228,14 @@ export function VoteScreen({ state, cohort }: VoteScreenProps) {
     if (picked || cooldown || !pair) return;
     const loserId = pair[0] === winnerId ? pair[1] : pair[0];
     const w = state.companies[winnerId], l = state.companies[loserId];
-    // Upset = winner had less than 40% win probability based on current Aura
-    const pW = 1 / (1 + Math.pow(10, (l.elo - w.elo) / 400));
+    if (!w || !l) return;
+    // Upset = winner had less than 40% Bradley-Terry win probability (INDEX_SCALE = 120)
+    const pW = winProbability(w.elo, l.elo);
+    const consensusPct = Math.round(pW * 100);
     setPicked(winnerId);
     lastPickedRef.current = winnerId;
     setCooldown(true);
-    setLastResult({ winner: w, loser: l, upset: pW < 0.4 });
+    setLastResult({ winner: w, loser: l, upset: pW < 0.4, consensusPct });
     // Smooth transition to the next pair, but input stays locked for 2s.
     setTimeout(() => { onVotePick(winnerId); }, 380);
     setTimeout(() => setCooldown(false), 2000);
@@ -195,16 +248,51 @@ export function VoteScreen({ state, cohort }: VoteScreenProps) {
     nextVotePair();
   }, [picked, cooldown, nextVotePair]);
 
+  const handleKeycapLeft = useCallback(() => {
+    if (!pair || picked || cooldown) return;
+    triggerKeyPress('left');
+    onPick(pair[0]);
+  }, [pair, picked, cooldown, triggerKeyPress, onPick]);
+
+  const handleKeycapRight = useCallback(() => {
+    if (!pair || picked || cooldown) return;
+    triggerKeyPress('right');
+    onPick(pair[1]);
+  }, [pair, picked, cooldown, triggerKeyPress, onPick]);
+
+  const handleKeycapSkip = useCallback(() => {
+    if (!pair || picked || cooldown) return;
+    triggerKeyPress('skip');
+    onSkip();
+  }, [pair, picked, cooldown, triggerKeyPress, onSkip]);
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if ((e.target as HTMLElement).tagName === 'INPUT' || (e.target as HTMLElement).tagName === 'TEXTAREA') return;
-      if (e.key === 'ArrowLeft' || e.key === '1' || e.key === 'a') { e.preventDefault(); pair && onPick(pair[0]); }
-      else if (e.key === 'ArrowRight' || e.key === '2' || e.key === 'l') { e.preventDefault(); pair && onPick(pair[1]); }
-      else if (e.key === ' ' || e.key === 's') { e.preventDefault(); onSkip(); }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (isEditableTarget(e.target)) return;
+
+      const isLeft = e.key === 'ArrowLeft' || e.key === '1' || e.key === 'a';
+      const isRight = e.key === 'ArrowRight' || e.key === '2' || e.key === 'l';
+      const isSkip = e.key === ' ' || e.key === 's';
+      if (!isLeft && !isRight && !isSkip) return;
+
+      e.preventDefault();
+      if (e.repeat || !pair || picked || cooldown) return;
+
+      if (isLeft) {
+        triggerKeyPress('left');
+        onPick(pair[0]);
+      } else if (isRight) {
+        triggerKeyPress('right');
+        onPick(pair[1]);
+      } else if (isSkip) {
+        triggerKeyPress('skip');
+        onSkip();
+      }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [pair, onPick, onSkip]);
+  }, [pair, picked, cooldown, triggerKeyPress, onPick, onSkip]);
 
   const champion = gauntlet.championId ? state.companies[gauntlet.championId] : null;
 
@@ -237,11 +325,7 @@ export function VoteScreen({ state, cohort }: VoteScreenProps) {
         </div>
 
         <div className="vote-footer" aria-hidden="true">
-          <div className="footer-keys" style={{ opacity: 0.4 }}>
-            <span className="key-hint"><kbd>←</kbd><span>pick</span></span>
-            <span className="key-hint"><kbd>space</kbd><span>skip</span></span>
-            <span className="key-hint"><kbd>→</kbd><span>pick</span></span>
-          </div>
+          <VoteKeycaps skeleton />
           <div className="vote-result" />
         </div>
       </div>
@@ -371,17 +455,25 @@ export function VoteScreen({ state, cohort }: VoteScreenProps) {
       </div>
 
       <div className="vote-footer">
-        <div className="footer-keys">
-          <span className="key-hint"><kbd>←</kbd><span>pick</span></span>
-          <span className="key-hint" onClick={!(picked || cooldown) ? onSkip : undefined} style={(picked || cooldown) ? {opacity: 0.4} : {cursor: 'pointer'}}><kbd>space</kbd><span>skip</span></span>
-          <span className="key-hint"><kbd>→</kbd><span>pick</span></span>
-        </div>
-        <div className="vote-result">
+        <VoteKeycaps
+          onPickLeft={handleKeycapLeft}
+          onSkip={handleKeycapSkip}
+          onPickRight={handleKeycapRight}
+          leftName={a.name}
+          rightName={b.name}
+          disabled={Boolean(picked || cooldown)}
+          pressedKey={pressedKey}
+        />
+        <div className="vote-result" aria-live="polite">
           {lastResult && (
-            <span className="result-line">
-              <span className="result-arrow">↗</span>
-              <strong>{lastResult.winner.name}</strong>
-              {lastResult.upset && <span className="result-upset">UPSET</span>}
+            <span className="result-line" data-upset={lastResult.upset ? 'true' : 'false'}>
+              <span className={lastResult.upset ? 'result-upset-bolt' : 'result-arrow'} aria-hidden="true">
+                {lastResult.upset ? '⚡' : '↗'}
+              </span>
+              <strong className="result-winner">{lastResult.winner.name}</strong>
+              {lastResult.upset && <span className="result-upset">Upset</span>}
+              <span className="result-sep" aria-hidden="true">·</span>
+              <span className="result-consensus">{lastResult.consensusPct}% consensus</span>
             </span>
           )}
         </div>

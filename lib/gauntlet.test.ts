@@ -7,6 +7,7 @@ import {
   STREAK_CAP,
   DECK_QUEUE_SIZE,
   createVoteDeck,
+  createSeededVoteDeck,
   getDeckVisibleIds,
   promoteVoteDeckOnPick,
   promoteVoteDeckOnSkip,
@@ -320,4 +321,20 @@ test('small company pool degrades queue depth gracefully without duplicating vis
   assert.equal(deck.leftQueue.length, 1);
   assert.equal(deck.rightQueue.length, 1);
   assertDeckNoDuplicates(deck, 1);
+});
+
+test('createSeededVoteDeck places requested company on the left with a distinct challenger and 6 unique visible IDs', () => {
+  const pool = ['openai', 'anthropic', 'stripe', 'nvidia', 'meta', 'google', 'figma', 'linear'];
+  const pickers = makeDeterministicPickers(pool);
+
+  const deck = createSeededVoteDeck('stripe', pickers);
+  assert.ok(deck);
+  assert.equal(deck.active[0], 'stripe');
+  assert.notEqual(deck.active[1], 'stripe');
+  assertDeckNoDuplicates(deck);
+});
+
+test('createSeededVoteDeck returns null when no opponent is available', () => {
+  const pickers = makeDeterministicPickers(['stripe']);
+  assert.equal(createSeededVoteDeck('stripe', pickers), null);
 });

@@ -71,8 +71,8 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
     });
 
     // Wait for the 2s voting cooldown to finish before next interaction
-    const skipHint = page.locator('.footer-keys .key-hint', { hasText: 'skip' });
-    await expect(skipHint).toHaveCSS('cursor', 'pointer', { timeout: 5_000 });
+    const skipKeycap = page.locator('button[data-keycap="skip"]');
+    await expect(skipKeycap).toBeEnabled({ timeout: 5_000 });
 
     // Vote 2: pick the reigning champion again -> streak becomes 2-0 and source is 'gauntlet'
     await cards.nth(0).click();
@@ -83,8 +83,8 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
     expect(api.votes[1].source).toBe('gauntlet');
 
     // Wait for cooldown, then skip -> clears gauntlet champion and draws a fresh pair
-    await expect(skipHint).toHaveCSS('cursor', 'pointer', { timeout: 5_000 });
-    await skipHint.click();
+    await expect(skipKeycap).toBeEnabled({ timeout: 5_000 });
+    await skipKeycap.click();
     await expect(page.locator('.meta-streak')).toHaveCount(0);
 
     // Vote 3: pick the right-hand card -> reaches 3 votes (unlock threshold for full leaderboard)
@@ -229,17 +229,131 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
     expect(await page.locator('canvas.cc-webgl-canvas').count()).toBeLessThanOrEqual(2);
 
     // Wait for cooldown then click Skip -> both sides promote their top queued cards forward
-    const skipHint = page.locator('.footer-keys .key-hint', { hasText: 'skip' });
-    await expect(skipHint).toHaveCSS('cursor', 'pointer', { timeout: 5_000 });
+    const skipKeycap = page.locator('button[data-keycap="skip"]');
+    await expect(skipKeycap).toBeEnabled({ timeout: 5_000 });
 
     const preSkipLeft1 = await leftDepth1.getAttribute('data-company-id');
     const preSkipRight1 = await rightDepth1.getAttribute('data-company-id');
-    await skipHint.click();
+    await skipKeycap.click();
 
     await expect(leftActive).toHaveAttribute('data-company-id', preSkipLeft1!);
     await expect(rightActive).toHaveAttribute('data-company-id', preSkipRight1!);
     const afterSkipIds = await getVisibleIds();
     expect(new Set(afterSkipIds).size).toBe(6);
     expect(await page.locator('canvas.cc-webgl-canvas').count()).toBeLessThanOrEqual(2);
+  });
+
+  test('tactile blocky keycaps support pointer clicks, keyboard press states, and post-vote consensus readout', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const api = await mockTierboardApi(page);
+
+    await page.goto('/');
+    await expect(page.locator('button.company-card')).toHaveCount(2);
+
+    const leftKeycap = page.locator('button[data-keycap="left"]');
+    const skipKeycap = page.locator('button[data-keycap="skip"]');
+    const rightKeycap = page.locator('button[data-keycap="right"]');
+    const leftActive = page.locator('[data-deck-side="left"][data-deck-slot="0"]');
+    const rightActive = page.locator('[data-deck-side="right"][data-deck-slot="0"]');
+
+    await expect(leftKeycap).toBeVisible();
+    await expect(skipKeycap).toBeVisible();
+    await expect(rightKeycap).toBeVisible();
+    await expect(leftKeycap).toBeEnabled();
+    await expect(skipKeycap).toBeEnabled();
+    await expect(rightKeycap).toBeEnabled();
+
+    // Consensus readout must NEVER appear before voting
+    await expect(page.locator('.vote-result .result-line')).toHaveCount(0);
+
+    // Clicking the Left keycap picks the left card, locks keycaps during cooldown, and shows consensus %
+    const leftIdBefore = await leftActive.getAttribute('data-company-id');
+    const leftNameBefore = (await leftActive.locator('.card-name').textContent())?.trim() ?? '';
+    await leftKeycap.click();
+
+    await expect(leftKeycap).toBeDisabled();
+    await expect(skipKeycap).toBeDisabled();
+    await expect(rightKeycap).toBeDisabled();
+
+    const resultLine = page.locator('.vote-result .result-line');
+    await expect(resultLine).toBeVisible();
+    await expect(resultLine).toContainText(leftNameBefore);
+    await expect(resultLine.locator('.result-consensus')).toHaveText(/^\d+% consensus$/);
+    await expect.poll(() => api.votes.length).toBe(1);
+    expect(api.votes[0].winnerId).toBe(leftIdBefore);
+
+    // Wait for cooldown to lift
+    await expect(rightKeycap).toBeEnabled({ timeout: 5_000 });
+
+    // Pressing ArrowRight visually depresses the Right keycap (data-pressed="true") and votes right
+    const rightIdBefore = await rightActive.getAttribute('data-company-id');
+    await page.keyboard.press('ArrowRight');
+    await expect(rightKeycap).toHaveAttribute('data-pressed', 'true');
+    await expect(rightKeycap).toHaveAttribute('data-pressed', 'false', { timeout: 2_000 });
+    await expect.poll(() => api.votes.length).toBe(2);
+    expect(api.votes[1].winnerId).toBe(rightIdBefore);
+
+    // Wait for cooldown, then press Space to visually depress Skip and clear result readout
+    await expect(skipKeycap).toBeEnabled({ timeout: 5_000 });
+    const prevLeftId = await leftActive.getAttribute('data-company-id');
+    await page.keyboard.press('Space');
+    await expect(skipKeycap).toHaveAttribute('data-pressed', 'true');
+    await expect(skipKeycap).toHaveAttribute('data-pressed', 'false', { timeout: 2_000 });
+    await expect(page.locator('.vote-result .result-line')).toHaveCount(0);
+    await expect(leftActive).not.toHaveAttribute('data-company-id', prevLeftId!);
+
+    // Hotkeys must be ignored when focus is inside an editable element
+    const votesBeforeInput = api.votes.length;
+    await page.evaluate(() => {
+      const input = document.createElement('input');
+      input.id = 'test-hotkey-guard-input';
+      document.body.appendChild(input);
+      input.focus();
+    });
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForTimeout(200);
+    expect(api.votes.length).toBe(votesBeforeInput);
+    await page.evaluate(() => {
+      document.getElementById('test-hotkey-guard-input')?.remove();
+    });
+  });
+
+  test('deep-link /?company=stripe seeds Stripe on the left with 6 unique deck cards and clears query param', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await mockTierboardApi(page);
+
+    await page.goto('/?company=stripe');
+
+    const leftActive = page.locator('[data-deck-side="left"][data-deck-slot="0"]');
+    const rightActive = page.locator('[data-deck-side="right"][data-deck-slot="0"]');
+    const leftDepth1 = page.locator('[data-deck-side="left"][data-deck-slot="1"]');
+    const leftDepth2 = page.locator('[data-deck-side="left"][data-deck-slot="2"]');
+    const rightDepth1 = page.locator('[data-deck-side="right"][data-deck-slot="1"]');
+    const rightDepth2 = page.locator('[data-deck-side="right"][data-deck-slot="2"]');
+
+    await expect(leftActive).toHaveAttribute('data-company-id', 'stripe');
+    await expect(leftActive.locator('.card-name')).toHaveText('Stripe');
+
+    // Query parameter should be cleanly stripped via replaceState
+    await expect.poll(() => new URL(page.url()).search).toBe('');
+
+    // All 6 visible slots (2 active + 4 stacked previews) remain strictly unique
+    const ids = await Promise.all([
+      leftActive.getAttribute('data-company-id'),
+      rightActive.getAttribute('data-company-id'),
+      leftDepth1.getAttribute('data-company-id'),
+      leftDepth2.getAttribute('data-company-id'),
+      rightDepth1.getAttribute('data-company-id'),
+      rightDepth2.getAttribute('data-company-id'),
+    ]);
+    expect(ids[0]).toBe('stripe');
+    expect(ids.every(Boolean)).toBe(true);
+    expect(new Set(ids).size).toBe(6);
+
+    // Pick Stripe via keycap and verify consensus readout reflects Bradley-Terry winProbability
+    await page.locator('button[data-keycap="left"]').click();
+    const resultLine = page.locator('.vote-result .result-line');
+    await expect(resultLine).toContainText('Stripe');
+    await expect(resultLine.locator('.result-consensus')).toHaveText(/^\d+% consensus$/);
   });
 });
