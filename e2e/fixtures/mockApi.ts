@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { SECTORS } from '../../lib/data';
-import type { CompanyStage, EmployeeBand } from '../../lib/types';
+import type { CompanyStage, EmployeeBand, MacroRegion, WorkPolicy } from '../../lib/types';
 
 export function isLiveReadsMode(): boolean {
   if (process.env.PLAYWRIGHT_MOCK_API === '1') return false;
@@ -31,6 +31,10 @@ export interface MockCompanyRow {
   founded_year: number | null;
   employee_band: EmployeeBand | null;
   valuation: string | null;
+  work_policy?: WorkPolicy | null;
+  core_focus?: string[] | null;
+  description?: string | null;
+  funding_summary?: string | null;
   company_sectors: { sector_id: string }[];
 }
 
@@ -39,6 +43,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     id: 'openai',
     name: 'OpenAI',
     tagline: 'Frontier AI research and deployment lab building reasoning models and safe general alignment.',
+    description: 'OpenAI develops frontier reasoning and multimodal models powering ChatGPT, developer APIs, and enterprise AI infrastructure worldwide.',
+    funding_summary: '$57.9B raised · Latest $40B round at $300B valuation',
     logo_url: null,
     website_url: 'https://openai.com',
     elo: 1920,
@@ -54,12 +60,16 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     founded_year: 2015,
     employee_band: '1k–10k',
     valuation: '$300B',
+    work_policy: 'In-Office',
+    core_focus: ['Frontier LLMs', 'Reasoning Systems', 'Multimodal AI', 'AI Safety'],
     company_sectors: [{ sector_id: 'ai' }],
   },
   {
     id: 'anthropic',
     name: 'Anthropic',
     tagline: 'AI safety and research company building reliable, steerable Claude models.',
+    description: 'Anthropic is an AI safety and research lab building frontier Claude models with a focus on interpretability and enterprise reliability.',
+    funding_summary: '$18.2B raised · Backed by Amazon and Google',
     logo_url: null,
     website_url: 'https://anthropic.com',
     elo: 1905,
@@ -75,12 +85,15 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     founded_year: 2021,
     employee_band: '1k–10k',
     valuation: '$61.5B',
+    work_policy: 'Hybrid',
+    core_focus: ['AI Safety', 'Interpretability', 'Coding Agents'],
     company_sectors: [{ sector_id: 'ai' }],
   },
   {
     id: 'jane-street',
     name: 'Jane Street',
     tagline: 'Quantitative trading firm and global liquidity provider built on OCaml.',
+    description: 'Jane Street is a quantitative trading firm and global market maker operating across equities, ETFs, options, and fixed income.',
     logo_url: null,
     website_url: 'https://janestreet.com',
     elo: 1890,
@@ -96,6 +109,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     founded_year: 2000,
     employee_band: '1k–10k',
     valuation: 'Private',
+    work_policy: 'In-Office',
+    core_focus: ['Market Making', 'Quantitative Research', 'OCaml Systems'],
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
@@ -117,12 +132,15 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     founded_year: 1990,
     employee_band: '1k–10k',
     valuation: '$65B AUM',
+    work_policy: 'In-Office',
+    core_focus: ['Multi-Strategy', 'Systematic Trading', 'Risk Engineering'],
     company_sectors: [{ sector_id: 'quant' }],
   },
   {
     id: 'stripe',
     name: 'Stripe',
     tagline: 'Programmable financial infrastructure and payments APIs for the internet.',
+    description: 'Stripe builds global payments, billing, and treasury infrastructure powering internet commerce from startups to Fortune 500 enterprises.',
     logo_url: null,
     website_url: 'https://stripe.com',
     elo: 1810,
@@ -138,6 +156,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     founded_year: 2010,
     employee_band: '1k–10k',
     valuation: '$91.5B',
+    work_policy: 'Hybrid',
+    core_focus: ['Payments APIs', 'Billing Infrastructure', 'Developer Platform'],
     company_sectors: [{ sector_id: 'fintech' }, { sector_id: 'unicorn' }],
   },
   {
@@ -159,6 +179,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     founded_year: 1993,
     employee_band: '10k+',
     valuation: '$3.2T',
+    work_policy: 'Hybrid',
+    core_focus: ['AI Accelerators', 'CUDA', 'Data Center Networking'],
     company_sectors: [{ sector_id: 'hardware' }, { sector_id: 'ai' }],
   },
   {
@@ -180,6 +202,8 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
     founded_year: 2010,
     employee_band: '1k–10k',
     valuation: 'Alphabet',
+    work_policy: 'Hybrid',
+    core_focus: ['Foundation Models', 'Scientific AI', 'Reinforcement Learning'],
     company_sectors: [{ sector_id: 'ai' }, { sector_id: 'bigtech' }],
   },
   {
@@ -331,22 +355,29 @@ export const MOCK_COMPANIES: MockCompanyRow[] = [
   },
 ];
 
-const MOCK_OFFICES: Record<string, { city: string; region: string | null; country: string; is_hq: boolean }[]> = {
+const MOCK_OFFICES: Record<
+  string,
+  { city: string; region: string | null; macro_region: MacroRegion; country: string; is_hq: boolean }[]
+> = {
   openai: [
-    { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
-    { city: 'New York', region: 'NY', country: 'US', is_hq: false },
-    { city: 'London', region: null, country: 'UK', is_hq: false },
-    { city: 'Dublin', region: null, country: 'IE', is_hq: false },
+    { city: 'San Francisco', region: 'CA', macro_region: 'North America', country: 'US', is_hq: true },
+    { city: 'New York', region: 'NY', macro_region: 'North America', country: 'US', is_hq: false },
+    { city: 'Seattle', region: 'WA', macro_region: 'North America', country: 'US', is_hq: false },
+    { city: 'London', region: null, macro_region: 'Europe', country: 'UK', is_hq: false },
+    { city: 'Dublin', region: null, macro_region: 'Europe', country: 'IE', is_hq: false },
+    { city: 'Tokyo', region: null, macro_region: 'Asia-Pacific', country: 'JP', is_hq: false },
+    { city: 'Singapore', region: null, macro_region: 'Asia-Pacific', country: 'SG', is_hq: false },
   ],
   anthropic: [
-    { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
-    { city: 'New York', region: 'NY', country: 'US', is_hq: false },
-    { city: 'London', region: null, country: 'UK', is_hq: false },
+    { city: 'San Francisco', region: 'CA', macro_region: 'North America', country: 'US', is_hq: true },
+    { city: 'New York', region: 'NY', macro_region: 'North America', country: 'US', is_hq: false },
+    { city: 'London', region: null, macro_region: 'Europe', country: 'UK', is_hq: false },
   ],
   stripe: [
-    { city: 'South San Francisco', region: 'CA', country: 'US', is_hq: true },
-    { city: 'Dublin', region: null, country: 'IE', is_hq: false },
-    { city: 'Seattle', region: 'WA', country: 'US', is_hq: false },
+    { city: 'South San Francisco', region: 'CA', macro_region: 'North America', country: 'US', is_hq: true },
+    { city: 'Seattle', region: 'WA', macro_region: 'North America', country: 'US', is_hq: false },
+    { city: 'Dublin', region: null, macro_region: 'Europe', country: 'IE', is_hq: false },
+    { city: 'Singapore', region: null, macro_region: 'Asia-Pacific', country: 'SG', is_hq: false },
   ],
 };
 
@@ -437,7 +468,7 @@ export async function mockTierboardApi(page: Page): Promise<MockApiHandle> {
       const eqParam = url.searchParams.get('company_id') ?? '';
       const companyId = eqParam.replace(/^eq\./, '');
       const offices = MOCK_OFFICES[companyId] ?? [
-        { city: 'San Francisco', region: 'CA', country: 'US', is_hq: true },
+        { city: 'San Francisco', region: 'CA', macro_region: 'North America', country: 'US', is_hq: true },
       ];
       await route.fulfill({
         status: 200,
