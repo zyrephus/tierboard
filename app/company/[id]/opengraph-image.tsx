@@ -53,6 +53,7 @@ async function loadCompany(id: string): Promise<Data | null> {
       const { count } = await supabase
         .from("companies")
         .select("id", { count: "exact", head: true })
+        .gt("games", 0)
         .gt("elo", row.elo);
       rank = (count ?? 0) + 1;
     }

@@ -1,8 +1,6 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { test, expect } from '@playwright/test';
 
-const SHOT_DIR = path.join(__dirname, '..', 'tmp-pr-seo-screenshots');
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 
 test.describe('SEO: sitemap and OG images', () => {
   test('sitemap.xml lists static routes including /methodology', async ({ request }) => {
@@ -19,8 +17,7 @@ test.describe('SEO: sitemap and OG images', () => {
     expect(res.headers()['content-type']).toContain('image/png');
     const buf = await res.body();
     expect(buf.length).toBeGreaterThan(1000);
-    fs.mkdirSync(SHOT_DIR, { recursive: true });
-    fs.writeFileSync(path.join(SHOT_DIR, 'pr1-og-home.png'), buf);
+    expect(buf.subarray(0, 4).equals(PNG_MAGIC)).toBe(true);
   });
 
   test('company OG image renders as PNG (graceful fallback without DB)', async ({ request }) => {
@@ -29,7 +26,6 @@ test.describe('SEO: sitemap and OG images', () => {
     expect(res.headers()['content-type']).toContain('image/png');
     const buf = await res.body();
     expect(buf.length).toBeGreaterThan(1000);
-    fs.mkdirSync(SHOT_DIR, { recursive: true });
-    fs.writeFileSync(path.join(SHOT_DIR, 'pr1-og-company.png'), buf);
+    expect(buf.subarray(0, 4).equals(PNG_MAGIC)).toBe(true);
   });
 });
