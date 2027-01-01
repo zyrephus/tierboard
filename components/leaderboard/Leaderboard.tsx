@@ -5,12 +5,14 @@ import Link from 'next/link';
 import { LeaderboardRow } from './LeaderboardRow';
 import { SuggestModal } from './SuggestModal';
 import { SectorDropdown } from './SectorDropdown';
+import { MoversStrip } from './MoversStrip';
 import { effectiveElo } from '@/lib/store';
 import { useCountUp } from '@/lib/useCountUp';
 import { useShell } from '@/components/Shell';
 import { useSectors } from '@/lib/sectors-context';
-import type { StoreState, CohortId } from '@/lib/types';
+import type { StoreState, CohortId, CompanyStage, WorkPolicy } from '@/lib/types';
 import type { RowData } from './types';
+import styles from './leaderboard-extras.module.css';
 
 interface LeaderboardProps {
   state: StoreState;
@@ -23,6 +25,9 @@ type SortDir = 'asc' | 'desc';
 // Votes owed before the board past FREE_ROWS is legible.
 const VOTES_REQUIRED = 3;
 const FREE_ROWS = 10;
+
+const STAGE_OPTIONS: readonly CompanyStage[] = ['Public', 'Late', 'Growth', 'Early', 'Private', 'Subsidiary'];
+const WORK_POLICY_OPTIONS: readonly WorkPolicy[] = ['Remote', 'Hybrid', 'In-Office'];
 
 function SkeletonRow({ gridCols }: { gridCols: string }) {
   return (
@@ -62,9 +67,21 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
   const [sortDir, setSortDir] = useState<SortDir>('desc');
   const [query, setQuery] = useState('');
   const [sectorFilter, setSectorFilter] = useState('all');
+  const [stageFilter, setStageFilter] = useState<CompanyStage | null>(null);
+  const [workPolicyFilter, setWorkPolicyFilter] = useState<WorkPolicy | null>(null);
   const [modal, setModal] = useState<'missing_company' | 'tag_edit' | null>(null);
   const locked = state.loaded && state.userVotes < VOTES_REQUIRED;
   const animatedTotalVotes = useCountUp(state.totalVotes, 700, { onceKey: 'tierboard:totalVotesSeen' });
+
+  const allCompanies = useMemo(() => Object.values(state.companies), [state.companies]);
+  const hasActiveFilters = Boolean(query.trim() || sectorFilter !== 'all' || stageFilter || workPolicyFilter);
+
+  const resetFilters = () => {
+    setQuery('');
+    setSectorFilter('all');
+    setStageFilter(null);
+    setWorkPolicyFilter(null);
+  };
 
   const rows = useMemo<RowData[]>(() => {
     let arr: RowData[] = Object.values(state.companies).map(c => ({
@@ -79,12 +96,20 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
       return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
     });
     arr.forEach((c, i) => { c.displayRank = i + 1; });
-    if (query) {
-      const q = query.toLowerCase();
-      arr = arr.filter(c => c.name.toLowerCase().includes(q) || c.tagline.toLowerCase().includes(q));
+    const trimmedQuery = query.trim().toLowerCase();
+    if (trimmedQuery) {
+      arr = arr.filter(
+        c => c.name.toLowerCase().includes(trimmedQuery) || c.tagline.toLowerCase().includes(trimmedQuery),
+      );
     }
     if (sectorFilter !== 'all') {
       arr = arr.filter(c => c.sectors.includes(sectorFilter));
+    }
+    if (stageFilter) {
+      arr = arr.filter(c => c.stage === stageFilter);
+    }
+    if (workPolicyFilter) {
+      arr = arr.filter(c => c.workPolicy === workPolicyFilter);
     }
     arr.sort((a, b) => {
       let av: string | number, bv: string | number;
@@ -123,7 +148,7 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
       return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
     });
     return arr;
-  }, [state.companies, sortBy, sortDir, query, sectorFilter, cohort]);
+  }, [state.companies, sortBy, sortDir, query, sectorFilter, stageFilter, workPolicyFilter, cohort]);
 
   const toggleSort = (key: SortKey) => {
     if (sortBy === key) setSortDir(d => d === 'asc' ? 'desc' : 'asc');
@@ -183,9 +208,68 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
         </div>
       </div>
 
+      <div className={styles.filterBar} role="region" aria-label="Quick filters" data-testid="board-quick-filters">
+        <div className={styles.filterGroup}>
+          <span className={styles.filterLabel}>Stage</span>
+          <div className={styles.filterChips}>
+            {STAGE_OPTIONS.map(stage => {
+              const active = stageFilter === stage;
+              return (
+                <button
+                  key={stage}
+                  type="button"
+                  className={`${styles.filterChip} ${active ? styles.filterChipActive : ''}`}
+                  aria-pressed={active}
+                  disabled={locked}
+                  onClick={() => setStageFilter(prev => (prev === stage ? null : stage))}
+                >
+                  {stage}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <span className={styles.filterDivider} aria-hidden="true" />
+
+        <div className={styles.filterGroup}>
+          <span className={styles.filterLabel}>Work Policy</span>
+          <div className={styles.filterChips}>
+            {WORK_POLICY_OPTIONS.map(policy => {
+              const active = workPolicyFilter === policy;
+              return (
+                <button
+                  key={policy}
+                  type="button"
+                  className={`${styles.filterChip} ${active ? styles.filterChipActive : ''}`}
+                  aria-pressed={active}
+                  disabled={locked}
+                  onClick={() => setWorkPolicyFilter(prev => (prev === policy ? null : policy))}
+                >
+                  {policy}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {!locked && hasActiveFilters && (
+          <button
+            type="button"
+            className={styles.resetBtn}
+            onClick={resetFilters}
+          >
+            Reset filters
+          </button>
+        )}
+      </div>
+
       <div className="lb-results-count">
         {state.loaded ? (
           <>
+            {hasActiveFilters && (
+              <span>Showing <strong>{rows.length}</strong> of <strong>{allCompanies.length}</strong></span>
+            )}
             <span className="dot">·</span>
             <span><strong>{Math.round(animatedTotalVotes).toLocaleString()}</strong> total votes</span>
             <span className="dot">·</span>
@@ -195,6 +279,8 @@ export function Leaderboard({ state, cohort }: LeaderboardProps) {
           <span className="skeleton" style={{ width: 220, height: 12 }} />
         )}
       </div>
+
+      {state.loaded && !locked && <MoversStrip companies={allCompanies} />}
 
       <div className="lb-table">
         <div className="lb-thead" style={{ gridTemplateColumns: gridCols }}>
