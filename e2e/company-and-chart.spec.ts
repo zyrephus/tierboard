@@ -18,12 +18,38 @@ test.describe('Flow 3: Company profile deep dive and historical prestige chart',
     await expect(page).toHaveURL(/\/company\//);
 
     await expect(page.getByRole('heading', { name: 'OpenAI', level: 1 })).toBeVisible();
+    await expect(page.locator('.co-breadcrumb')).toContainText('Board');
+    await expect(page.locator('.co-breadcrumb')).toContainText('AI Lab');
     await expect(page.locator('.co-rank-num')).toHaveText(/^#\d+$/);
+    await expect(page.locator('.co-brief-item')).toHaveCount(3);
     await expect(page.locator('.co-stats')).toContainText('Prestige');
     await expect(page.locator('.co-stats')).toContainText('in AI Lab');
-    await expect(page.getByRole('heading', { name: 'Prestige history' })).toBeVisible();
+    await expect(page.locator('.co-meta-grid')).toContainText('Expected Win Rate');
+    await expect(page.getByRole('heading', { name: 'Rivals & Matchups' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Toss-up rivals' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Model favors OpenAI over' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Toughest matchups' })).toBeVisible();
     await expect(page.locator('.co-peer').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Prestige history' })).toBeVisible();
+    await expect(page.locator('.co-history-stats')).toContainText('Peak Aura');
+    await expect(page.getByRole('heading', { name: 'Global office hubs' })).toBeVisible();
+    await expect(page.locator('.co-office-regions')).toContainText('North America');
+    await expect(page.locator('.co-office-regions')).toContainText('Europe');
+    await expect(page.locator('.co-office .co-hq').first()).toHaveText('HQ');
+
+    // Sticky right rail: collectible card, about/website, vote CTA, closest rivals
+    await expect(page.locator('.co-rail .cc-card--detail')).toBeVisible();
+    const voteCta = page.locator('.co-vote-cta');
+    await expect(voteCta).toContainText('Put OpenAI in a matchup');
+    await expect(voteCta).toHaveAttribute('href', '/?company=openai');
+    await expect(page.getByRole('heading', { name: 'Closest rivals' })).toBeVisible();
+    await expect(page.locator('.co-rival-row').first()).toBeVisible();
+
+    // No horizontal overflow on desktop
+    const desktopOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(desktopOverflow).toBe(false);
 
     // Wait briefly for count-up animation and logos to settle before screenshot
     await page.waitForTimeout(600);
@@ -63,19 +89,9 @@ test.describe('Flow 3: Company profile deep dive and historical prestige chart',
     const rangeTabs = page.locator('.range-tabs button[role="tab"]:not([disabled])');
     const targetTab = rangeTabs.last();
     const targetRange = (await targetTab.textContent())?.trim() ?? 'ALL';
-    const rpcDone = page.waitForResponse(
-      res =>
-        res.url().includes('/rpc/get_elo_series') &&
-        res.request().method() === 'POST' &&
-        (res.request().postData() ?? '').includes(`"p_range":"${targetRange}"`),
-      { timeout: 25_000 },
-    );
     await targetTab.click();
     await expect(targetTab).toHaveAttribute('aria-selected', 'true');
-    const rpcRes = await rpcDone;
-    if (rpcRes.ok()) {
-      await expect(chartSvg).toHaveAttribute('aria-label', new RegExp(targetRange), { timeout: 15_000 });
-    }
+    await expect(chartSvg).toHaveAttribute('aria-label', new RegExp(targetRange), { timeout: 15_000 });
 
     // Let chart tween finish before capturing screenshot
     await page.waitForTimeout(500);
@@ -83,5 +99,21 @@ test.describe('Flow 3: Company profile deep dive and historical prestige chart',
       path: 'e2e/screenshots/flow-3b-prestige-chart.png',
       fullPage: false,
     });
+  });
+
+  test('renders company profile cleanly on mobile with zero horizontal overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await mockTierboardApi(page);
+
+    await page.goto('/company/openai');
+    await expect(page.getByRole('heading', { name: 'OpenAI', level: 1 })).toBeVisible();
+    await expect(page.locator('.co-rail .cc-card--detail')).toBeVisible();
+    await expect(page.locator('.co-vote-cta')).toHaveAttribute('href', '/?company=openai');
+    await expect(page.locator('.co-office-regions')).toContainText('North America');
+
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(mobileOverflow).toBe(false);
   });
 });
