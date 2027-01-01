@@ -143,4 +143,103 @@ test.describe('Flow 1: Pairwise voting, gauntlet streak, and leaderboard unlock'
     await page.locator('button.company-card').nth(0).click();
     await expect(totalVotesNum).toHaveText((initialTotalVotes + 1).toLocaleString());
   });
+
+  test('renders 2 pre-queued stacked cards behind each side and promotes cleanly on pick and skip', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await mockTierboardApi(page);
+
+    await page.goto('/');
+
+    const activeButtons = page.locator('button.company-card');
+    await expect(activeButtons).toHaveCount(2);
+
+    // Verify 2 stacked preview cards behind both left and right sides
+    const leftDepth1 = page.locator('[data-deck-side="left"][data-deck-slot="1"]');
+    const leftDepth2 = page.locator('[data-deck-side="left"][data-deck-slot="2"]');
+    const rightDepth1 = page.locator('[data-deck-side="right"][data-deck-slot="1"]');
+    const rightDepth2 = page.locator('[data-deck-side="right"][data-deck-slot="2"]');
+    const leftActive = page.locator('[data-deck-side="left"][data-deck-slot="0"]');
+    const rightActive = page.locator('[data-deck-side="right"][data-deck-slot="0"]');
+
+    await expect(leftDepth1).toHaveCount(1);
+    await expect(leftDepth2).toHaveCount(1);
+    await expect(rightDepth1).toHaveCount(1);
+    await expect(rightDepth2).toHaveCount(1);
+
+    // WebGL context budget strictly <= 2 canvases total (never 6!)
+    const initialCanvasCount = await page.locator('canvas.cc-webgl-canvas').count();
+    expect(initialCanvasCount).toBeLessThanOrEqual(2);
+
+    // All 6 visible slots (2 active + 4 stacked previews) must be distinct companies
+    const getVisibleIds = async () => {
+      return Promise.all([
+        leftActive.getAttribute('data-company-id'),
+        rightActive.getAttribute('data-company-id'),
+        leftDepth1.getAttribute('data-company-id'),
+        leftDepth2.getAttribute('data-company-id'),
+        rightDepth1.getAttribute('data-company-id'),
+        rightDepth2.getAttribute('data-company-id'),
+      ]);
+    };
+
+    const initialIds = await getVisibleIds();
+    expect(initialIds.every(Boolean)).toBe(true);
+    expect(new Set(initialIds).size).toBe(6);
+
+    // Verify no horizontal overflow and no overlap with VS divider or company links
+    const layoutMetrics = await page.evaluate(() => {
+      const noHorizontalOverflow =
+        document.documentElement.scrollWidth <= document.documentElement.clientWidth;
+      const vs = document.querySelector('.versus')?.getBoundingClientRect();
+      const leftSlots = Array.from(document.querySelectorAll('[data-deck-side="left"]')).map(el =>
+        el.getBoundingClientRect(),
+      );
+      const rightSlots = Array.from(document.querySelectorAll('[data-deck-side="right"]')).map(el =>
+        el.getBoundingClientRect(),
+      );
+      const links = Array.from(document.querySelectorAll('.company-link')).map(el =>
+        el.getBoundingClientRect(),
+      );
+
+      const leftClearsVs = vs ? leftSlots.every(r => r.right <= vs.left + 2) : true;
+      const rightClearsVs = vs ? rightSlots.every(r => r.left >= vs.right - 2) : true;
+      const minLinkTop = links.length ? Math.min(...links.map(l => l.top)) : Infinity;
+      const slotsClearLinks = [...leftSlots, ...rightSlots].every(r => r.bottom <= minLinkTop + 1);
+
+      return { noHorizontalOverflow, leftClearsVs, rightClearsVs, slotsClearLinks };
+    });
+    expect(layoutMetrics.noHorizontalOverflow).toBe(true);
+    expect(layoutMetrics.leftClearsVs).toBe(true);
+    expect(layoutMetrics.rightClearsVs).toBe(true);
+    expect(layoutMetrics.slotsClearLinks).toBe(true);
+
+    const [initLeft0, , initLeft1, initLeft2, initRight1, initRight2] = initialIds;
+
+    // Pick the left card -> left champion stays put (with its stack unchanged),
+    // right slot-1 promotes to active right, right slot-2 shifts to slot-1, and slot-2 replenishes.
+    await activeButtons.nth(0).click();
+    await expect(rightActive).toHaveAttribute('data-company-id', initRight1!);
+    await expect(leftActive).toHaveAttribute('data-company-id', initLeft0!);
+    await expect(leftDepth1).toHaveAttribute('data-company-id', initLeft1!);
+    await expect(leftDepth2).toHaveAttribute('data-company-id', initLeft2!);
+    await expect(rightDepth1).toHaveAttribute('data-company-id', initRight2!);
+
+    const afterPickIds = await getVisibleIds();
+    expect(new Set(afterPickIds).size).toBe(6);
+    expect(await page.locator('canvas.cc-webgl-canvas').count()).toBeLessThanOrEqual(2);
+
+    // Wait for cooldown then click Skip -> both sides promote their top queued cards forward
+    const skipHint = page.locator('.footer-keys .key-hint', { hasText: 'skip' });
+    await expect(skipHint).toHaveCSS('cursor', 'pointer', { timeout: 5_000 });
+
+    const preSkipLeft1 = await leftDepth1.getAttribute('data-company-id');
+    const preSkipRight1 = await rightDepth1.getAttribute('data-company-id');
+    await skipHint.click();
+
+    await expect(leftActive).toHaveAttribute('data-company-id', preSkipLeft1!);
+    await expect(rightActive).toHaveAttribute('data-company-id', preSkipRight1!);
+    const afterSkipIds = await getVisibleIds();
+    expect(new Set(afterSkipIds).size).toBe(6);
+    expect(await page.locator('canvas.cc-webgl-canvas').count()).toBeLessThanOrEqual(2);
+  });
 });

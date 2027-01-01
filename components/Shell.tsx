@@ -3,14 +3,18 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useStore, pickNextPair, pickFreshPair, pickChallenger } from '@/lib/store';
+import { useStore, createStoreDeckPickers, preloadDeckVisuals } from '@/lib/store';
 import { SectorsProvider } from '@/lib/sectors-context';
 import { CohortPicker } from './CohortPicker';
-import { advanceGauntlet, skipGauntlet } from '@/lib/gauntlet';
-import type { GauntletState } from '@/lib/gauntlet';
+import {
+  createVoteDeck,
+  promoteVoteDeckOnPick,
+  promoteVoteDeckOnSkip,
+  skipGauntlet,
+} from '@/lib/gauntlet';
+import type { GauntletState, VoteDeck, VoteSource } from '@/lib/gauntlet';
 import type { CohortId, StoreState } from '@/lib/types';
 import type { RangeKey } from '@/lib/chart';
-import type { VoteSource } from '@/lib/gauntlet';
 
 interface ShellValue {
   state: StoreState;
@@ -21,6 +25,7 @@ interface ShellValue {
   // re-deriving on mount, so the matchup, chart selection, and reveal animation
   // don't reset every time you switch tabs.
   votePair: [string, string] | null;
+  voteDeck: VoteDeck | null;
   nextVotePair: () => void;
   onVotePick: (winnerId: string) => void;
   gauntlet: GauntletState;
@@ -46,11 +51,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   // ── Persistent view state (see ShellValue) ──────────────────────────────
-  const [votePair, setVotePair] = useState<[string, string] | null>(null);
+  const [voteDeck, setVoteDeck] = useState<VoteDeck | null>(null);
   const [gauntlet, setGauntlet] = useState<GauntletState>({ championId: null, streak: 0 });
   const [chartSelected, setChartSelected] = useState<string[] | null>(null);
   const [chartRange, setChartRange] = useState<RangeKey>('1D');
   const [leaderboardRevealed, setLeaderboardRevealed] = useState(false);
+
+  const votePair: [string, string] | null = voteDeck ? voteDeck.active : null;
 
   // Recently-shown company ids (most recent first) so the same companies don't
   // reappear a few rounds later. Kept in a ref so it doesn't trigger re-renders
@@ -62,59 +69,57 @@ export function Shell({ children }: { children: React.ReactNode }) {
     seenRef.current = Array.from(new Set(next)).slice(0, RECENT_CAP);
   }, []);
 
-  // Skip: draw fresh pair, no champion carried, avoiding recently-seen companies.
+  // Skip: promote the top queued card on both sides, clear champion, and replenish both stacks.
   const nextVotePair = useCallback(() => {
+    const pickers = createStoreDeckPickers(state, cohort, seenRef.current);
+    if (voteDeck) {
+      const { deck, transition } = promoteVoteDeckOnSkip(voteDeck, pickers);
+      setGauntlet({ championId: transition.champion, streak: transition.streak });
+      setVoteDeck(deck);
+      pushSeen(deck.active[0], deck.active[1]);
+      void preloadDeckVisuals(state.companies, deck);
+      return;
+    }
     const transition = skipGauntlet();
     setGauntlet({ championId: transition.champion, streak: transition.streak });
-    const pair = pickFreshPair(state, cohort, seenRef.current);
-    setVotePair(pair);
-    if (pair) pushSeen(pair[0], pair[1]);
-  }, [state, cohort, pushSeen]);
+    const deck = createVoteDeck(pickers);
+    setVoteDeck(deck);
+    if (deck) {
+      pushSeen(deck.active[0], deck.active[1]);
+      void preloadDeckVisuals(state.companies, deck);
+    }
+  }, [state, cohort, voteDeck, pushSeen]);
 
   const markLeaderboardRevealed = useCallback(() => setLeaderboardRevealed(true), []);
 
-  // Called by VoteScreen after a pick — advances gauntlet then sets next pair.
+  // Called by VoteScreen after a pick — advances gauntlet then promotes the losing side's deck
+  // (or both sides when the reigning champion retires at STREAK_CAP).
   const onVotePick = useCallback((winnerId: string) => {
-    if (!votePair) return;
-    const transition = advanceGauntlet(gauntlet, winnerId, votePair);
-    vote(winnerId, votePair[0] === winnerId ? votePair[1] : votePair[0], transition.source);
+    if (!voteDeck) return;
+    const loserId = voteDeck.active[0] === winnerId ? voteDeck.active[1] : voteDeck.active[0];
+    const pickers = createStoreDeckPickers(state, cohort, seenRef.current);
+    const { deck, transition } = promoteVoteDeckOnPick(voteDeck, gauntlet, winnerId, pickers);
 
+    vote(winnerId, loserId, transition.source);
     setGauntlet({ championId: transition.champion, streak: transition.streak });
+    setVoteDeck(deck);
+    pushSeen(deck.active[0], deck.active[1]);
+    void preloadDeckVisuals(state.companies, deck);
+  }, [voteDeck, gauntlet, vote, state, cohort, pushSeen]);
 
-    if (transition.champion === null) {
-      // Retire or fresh draw — exclude the just-retired champion + recently seen.
-      const pair = pickFreshPair(state, cohort, [transition.excludeId, ...seenRef.current]);
-      setVotePair(pair);
-      if (pair) pushSeen(pair[0], pair[1]);
-    } else {
-      // Champion continues. Keep the reigning card on the SAME side it just won
-      // on (king of the hill stays put); the new challenger takes the other slot.
-      const challengerId = pickChallenger(transition.champion, state, cohort, seenRef.current);
-      if (challengerId) {
-        const champOnLeft = votePair[0] === transition.champion;
-        const pair: [string, string] = champOnLeft
-          ? [transition.champion, challengerId]
-          : [challengerId, transition.champion];
-        setVotePair(pair);
-        pushSeen(transition.champion, challengerId);
-      } else {
-        const pair = pickFreshPair(state, cohort, seenRef.current);
-        setVotePair(pair);
-        if (pair) pushSeen(pair[0], pair[1]);
-      }
-    }
-  }, [votePair, gauntlet, vote, state, cohort, pushSeen]);
-
-  // Pick the first matchup once data loads, then keep it across navigation.
+  // Pick the first pre-queued deck once data loads, then keep it across navigation.
   useEffect(() => {
     if (!state.loaded) return;
-    setVotePair(prev => {
+    setVoteDeck(prev => {
       if (prev) return prev;
-      // Use the pair picked at load time (its logos are already preloaded);
-      // fall back to a fresh pick only if it's somehow missing.
-      const pair = state.initialPair ?? pickNextPair(state, cohort);
-      seenRef.current = pair ? [pair[0], pair[1]] : [];
-      return pair;
+      // Use the deck picked at load time (all 6 logos & palettes are already preloaded);
+      // fall back to a fresh deck only if it's somehow missing.
+      const deck =
+        state.initialDeck ??
+        createVoteDeck(createStoreDeckPickers(state, cohort), { initialPair: state.initialPair });
+      seenRef.current = deck ? [deck.active[0], deck.active[1]] : [];
+      if (deck) void preloadDeckVisuals(state.companies, deck);
+      return deck;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.loaded]);
@@ -124,9 +129,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (firstCohort.current) { firstCohort.current = false; return; }
     setGauntlet({ championId: null, streak: 0 });
-    const pair = pickNextPair(state, cohort);
-    seenRef.current = pair ? [pair[0], pair[1]] : [];
-    setVotePair(pair);
+    const deck = createVoteDeck(createStoreDeckPickers(state, cohort));
+    seenRef.current = deck ? [deck.active[0], deck.active[1]] : [];
+    setVoteDeck(deck);
+    if (deck) void preloadDeckVisuals(state.companies, deck);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cohort]);
 
@@ -148,7 +154,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <SectorsProvider sectors={state.sectors}>
     <ShellContext.Provider value={{
       state, vote, cohort,
-      votePair, nextVotePair, onVotePick, gauntlet,
+      votePair, voteDeck, nextVotePair, onVotePick, gauntlet,
       chartSelected, setChartSelected,
       chartRange, setChartRange,
       leaderboardRevealed, markLeaderboardRevealed,

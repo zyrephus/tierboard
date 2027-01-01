@@ -5,11 +5,13 @@ interface CompanyCardProps {
   company: CompanyState;
   cohort: CohortId;
   side: 'left' | 'right';
-  onClick: () => void;
+  onClick?: () => void;
   picked: boolean;
   dimmed: boolean;
   isChampion?: boolean;
   disabled?: boolean;
+  useWebGL?: boolean;
+  interactive?: boolean;
 }
 
 export function CompanyCard({
@@ -20,12 +22,14 @@ export function CompanyCard({
   side,
   isChampion,
   disabled,
+  useWebGL = true,
+  interactive = true,
 }: CompanyCardProps) {
   return (
     <CollectibleCompanyCard
       company={company}
       showTier={false}
-      onSelect={onClick}
+      onSelect={interactive ? onClick : undefined}
       disabled={disabled}
       isChampion={isChampion}
       picked={picked}
@@ -34,7 +38,9 @@ export function CompanyCard({
       hotkeyLabel={side === 'left' ? '←' : '→'}
       side={side}
       variant="vote"
-      className="company-card"
+      useWebGL={useWebGL}
+      interactive={interactive}
+      className={interactive ? 'company-card' : 'company-card-preview'}
     />
   );
 }

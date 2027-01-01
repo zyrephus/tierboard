@@ -19,6 +19,10 @@ export interface CardTheme {
   accentSoftCss: string;
   accentBorderCss: string;
   glowCss: string;
+  /** Dark-toned CSS surface stops matching lib/cardShader.ts for zero-flash CSS<->WebGL parity. */
+  surfacePrimaryCss: string;
+  surfaceSecondaryCss: string;
+  surfaceCornerCss: string;
 }
 
 export interface CardMetaRow {
@@ -86,6 +90,17 @@ function hslToRgb(h: number, s: number, l: number): [number, number, number] {
   return [hue2rgb(hue + 1 / 3), hue2rgb(hue), hue2rgb(hue - 1 / 3)];
 }
 
+function mixShaderRgbCss(
+  base: [number, number, number],
+  tint: [number, number, number],
+  tintScale: number,
+  amount: number,
+): string {
+  const ch = (i: number) =>
+    Math.round(Math.min(1, Math.max(0, base[i] * (1 - amount) + tint[i] * tintScale * amount)) * 255);
+  return `rgb(${ch(0)} ${ch(1)} ${ch(2)})`;
+}
+
 /**
  * Resolve a collectible card's visual theme (backing card colors + WebGL foil RGB uniforms).
  * When `showTier` is false (e.g. on /vote), this strictly uses sector identity and NEVER
@@ -147,6 +162,10 @@ export function resolveCardTheme(options: {
     accentSoftCss: `oklch(0.955 ${(0.038 * chromaScale).toFixed(3)} ${hue})`,
     accentBorderCss: `oklch(0.84 ${(0.068 * chromaScale).toFixed(3)} ${hue} / 0.85)`,
     glowCss: `oklch(0.64 ${(0.095 * chromaScale).toFixed(3)} ${hue} / 0.16)`,
+    // Exact linear RGB parity with lib/cardShader.ts darkPrimary / darkSecondary / darkCorner
+    surfacePrimaryCss: mixShaderRgbCss([0.09, 0.11, 0.16], accentRgb, 0.62, 0.78),
+    surfaceSecondaryCss: mixShaderRgbCss([0.05, 0.07, 0.11], secondaryRgb, 0.44, 0.72),
+    surfaceCornerCss: mixShaderRgbCss([0.04, 0.05, 0.09], accentRgb, 0.34, 0.68),
   };
 }
 

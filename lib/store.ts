@@ -10,12 +10,23 @@ import type {
   EmployeeBand,
   WorkPolicy,
 } from './types';
-import type { VoteSource } from './gauntlet';
+import { createVoteDeck, getDeckVisibleIds } from './gauntlet';
+import type { DeckPickers, VoteDeck, VoteSource } from './gauntlet';
+import { preloadLogoPalette } from './useLogoPalette';
 
 const USER_VOTES_KEY = 'tierboard:userVotes';
 
 function emptyState(): StoreState {
-  return { companies: {}, sectors: [], totalVotes: 0, userVotes: 0, history: [], loaded: false, initialPair: null };
+  return {
+    companies: {},
+    sectors: [],
+    totalVotes: 0,
+    userVotes: 0,
+    history: [],
+    loaded: false,
+    initialPair: null,
+    initialDeck: null,
+  };
 }
 
 function recomputeRanks(companies: Record<string, CompanyState>, prevRanks: Record<string, number | null>) {
@@ -54,8 +65,10 @@ interface CompanyRow {
 
 // Preload logo images so rows reveal with their logos already painted (no pop-in).
 // Capped by a timeout so a slow/broken image never blocks the initial render.
-function preloadImages(urls: string[], timeoutMs = 2000): Promise<void> {
-  if (urls.length === 0) return Promise.resolve();
+export function preloadImages(urls: string[], timeoutMs = 2000): Promise<void> {
+  if (urls.length === 0 || typeof window === 'undefined' || typeof Image === 'undefined') {
+    return Promise.resolve();
+  }
   return new Promise(resolve => {
     let remaining = urls.length;
     const done = () => { if (--remaining <= 0) resolve(); };
@@ -67,6 +80,30 @@ function preloadImages(urls: string[], timeoutMs = 2000): Promise<void> {
       img.src = url;
     }
   });
+}
+
+/**
+ * Eagerly warm both logo images and extracted brand palettes for all cards
+ * currently in a vote deck (active pair + queued preview cards) so promoting
+ * a stacked card to the front is instantaneous with zero network or color flash.
+ */
+export function preloadDeckVisuals(
+  companies: Record<string, CompanyState>,
+  deck: VoteDeck | null,
+): Promise<void> {
+  if (!deck) return Promise.resolve();
+  const ids = [...getDeckVisibleIds(deck)];
+  const urls: string[] = [];
+  const palettePromises: Promise<unknown>[] = [];
+
+  for (const id of ids) {
+    const c = companies[id];
+    if (!c) continue;
+    if (c.logoUrl) urls.push(c.logoUrl);
+    palettePromises.push(preloadLogoPalette(c.id, c.logoUrl));
+  }
+
+  return Promise.all([preloadImages(urls, 1500), ...palettePromises]).then(() => undefined);
 }
 
 function rowToState(r: CompanyRow): CompanyState {
@@ -189,6 +226,89 @@ export function pickNextPair(state: StoreState, cohort: CohortId): [string, stri
   return pickFreshPair(state, cohort);
 }
 
+/**
+ * Pick a fresh pair that strictly respects `hardExclude` (never returning a
+ * hard-excluded id) while softly avoiding `softExclude` (recently seen ids)
+ * whenever at least 2 unseen candidates remain.
+ */
+export function pickDeckPair(
+  state: StoreState,
+  _cohort: CohortId,
+  hardExclude: ReadonlySet<string>,
+  softExclude?: Excludable,
+): [string, string] | null {
+  const all = Object.keys(state.companies);
+  const strictPool = all.filter(id => !hardExclude.has(id));
+  if (strictPool.length < 2) return null;
+
+  const soft = toExcludeSet(softExclude);
+  const preferredPool = strictPool.filter(id => !soft.has(id));
+  const ids = preferredPool.length >= 2 ? preferredPool : strictPool;
+
+  let best: [string, string] | null = null;
+  let bestScore = -Infinity;
+  for (let i = 0; i < 12; i++) {
+    const a = ids[Math.floor(Math.random() * ids.length)];
+    const b = ids[Math.floor(Math.random() * ids.length)];
+    if (a === b) continue;
+    const ca = state.companies[a], cb = state.companies[b];
+    const diff = Math.abs(ca.elo - cb.elo);
+    const undervote = -(votePenalty(ca.votes) + votePenalty(cb.votes));
+    const score = -diff + undervote + Math.random() * 200;
+    if (score > bestScore) { bestScore = score; best = [a, b]; }
+  }
+  return best ?? [ids[0], ids[1]];
+}
+
+/**
+ * Pick a single upcoming deck card (ELO-matched to `anchorId` when available)
+ * that strictly respects `hardExclude` and softly avoids `softExclude`.
+ * Returns null if no company exists outside `hardExclude`.
+ */
+export function pickDeckCard(
+  state: StoreState,
+  _cohort: CohortId,
+  anchorId: string | null,
+  hardExclude: ReadonlySet<string>,
+  softExclude?: Excludable,
+): string | null {
+  const all = Object.keys(state.companies);
+  const strictPool = all.filter(id => !hardExclude.has(id));
+  if (strictPool.length === 0) return null;
+
+  const soft = toExcludeSet(softExclude);
+  const preferredPool = strictPool.filter(id => !soft.has(id));
+  const ids = preferredPool.length >= 1 ? preferredPool : strictPool;
+
+  const anchor = anchorId ? state.companies[anchorId] : null;
+  let best: string | null = null;
+  let bestScore = -Infinity;
+  const samples = Math.min(12, Math.max(ids.length, 1));
+  for (let i = 0; i < samples; i++) {
+    const id = ids[Math.floor(Math.random() * ids.length)];
+    const c = state.companies[id];
+    const diff = anchor ? Math.abs(anchor.elo - c.elo) : 0;
+    const undervote = -votePenalty(c.votes);
+    const score = -diff + undervote + Math.random() * 200;
+    if (score > bestScore) { bestScore = score; best = id; }
+  }
+  return best ?? ids[0];
+}
+
+/**
+ * Build a `DeckPickers` adapter backed by `state` + soft recently-seen exclusion.
+ */
+export function createStoreDeckPickers(
+  state: StoreState,
+  cohort: CohortId,
+  softExclude?: Excludable,
+): DeckPickers {
+  return {
+    pickPair: (hardExclude) => pickDeckPair(state, cohort, hardExclude, softExclude),
+    pickOne: (anchorId, hardExclude) => pickDeckCard(state, cohort, anchorId, hardExclude, softExclude),
+  };
+}
+
 export function useStore() {
   const [state, setState] = useState<StoreState>(emptyState);
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
@@ -221,25 +341,34 @@ export function useStore() {
 
       const base: StoreState = {
         companies, sectors, totalVotes: Math.round(totalVotes), userVotes,
-        history: [], loaded: false, initialPair: null,
+        history: [], loaded: false, initialPair: null, initialDeck: null,
       };
 
-      // Pick the opening matchup now so its two logos join the priority preload.
-      const initialPair = pickFreshPair(base, 'all');
+      // Pick the opening matchup + 2 pre-queued stacked cards per side so all
+      // 6 logos and brand palettes join the priority preload before first paint.
+      const initialDeck = createVoteDeck(createStoreDeckPickers(base, 'all'));
+      const initialPair = initialDeck?.active ?? pickFreshPair(base, 'all');
 
-      // Preload only what the user sees first — the top 20 rows + the opening
-      // vote pair — before painting. The rest of the ~150 logos stream in the
-      // background so a slow tail never holds up the initial render.
+      // Preload only what the user sees first — the top 20 rows + all visible
+      // opening deck cards (active pair + 2 queued behind each side) — before
+      // painting. The rest of the ~150 logos stream in the background.
       const byElo = Object.values(companies).sort((a, b) => b.elo - a.elo);
       const allUrls = byElo.map(c => c.logoUrl).filter((u): u is string => !!u);
-      const pairUrls = (initialPair ?? [])
+      const deckIds = initialDeck ? [...getDeckVisibleIds(initialDeck)] : (initialPair ?? []);
+      const deckUrls = deckIds
         .map(id => companies[id]?.logoUrl)
         .filter((u): u is string => !!u);
-      const priority = new Set([...allUrls.slice(0, 20), ...pairUrls]);
-      await preloadImages([...priority]);
+      const priority = new Set([...allUrls.slice(0, 20), ...deckUrls]);
+      await Promise.all([
+        preloadImages([...priority]),
+        ...deckIds.map(id => {
+          const c = companies[id];
+          return c ? preloadLogoPalette(c.id, c.logoUrl) : Promise.resolve();
+        }),
+      ]);
       if (cancelled) return;
 
-      setState({ ...base, loaded: true, initialPair });
+      setState({ ...base, loaded: true, initialPair, initialDeck });
 
       // Warm the remaining logos without blocking first paint.
       void preloadImages(allUrls.filter(u => !priority.has(u)));
