@@ -15,7 +15,7 @@ import { MatchupOddsCalc } from './MatchupOddsCalc';
 import styles from './simulator.module.css';
 
 function parsePreset(raw: string | null): PresetKey {
-  if (raw && raw in LEAGUE_PRESETS) return raw as PresetKey;
+  if (raw && Object.hasOwn(LEAGUE_PRESETS, raw)) return raw as PresetKey;
   return 'balanced';
 }
 
