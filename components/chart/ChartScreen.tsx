@@ -10,11 +10,22 @@ import {
   RANGES, RANGE_DAYS, MAX_LINES, lineColor, monotoneSampler, polyPath, fmtTick,
   type RangeKey, type Series,
 } from '@/lib/chart';
+import {
+  buildChartRelativeUrl, buildChartShareUrl, computeWindowDelta, parseChartRange,
+} from '@/lib/chartPresets';
 import { monogram } from '@/lib/logo';
 import type { StoreState } from '@/lib/types';
+import { ChartPresets } from './ChartPresets';
+import styles from './chart-extras.module.css';
 
 const DAY = 86_400_000;
 const SEED_LINES = 5;
+
+function formatPeriodDelta(delta: number): string {
+  const rounded = Math.round(delta);
+  if (rounded === 0) return '0';
+  return `${rounded > 0 ? '+' : ''}${rounded}`;
+}
 
 // n distinct company ids, uniformly at random. Sorting by a random key rather
 // than a random comparator, which is a biased shuffle.
@@ -34,30 +45,55 @@ export function ChartScreen({ state }: { state: StoreState }) {
   const selected = chartSelected ?? [];
   const [nonce, setNonce] = useState(0);
   const [query, setQuery] = useState('');
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const shouldSyncUrl = useRef(false);
 
   const earliest = useEarliestSnapshot();
   const { series, shownRange, loading, error } = useEloHistory(selected, range, nonce);
 
-  // Initialize selection from ?company= deep-link, else 5 random companies.
+  useEffect(() => () => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+  }, []);
+
+  // Initialize selection from ?company= and ?range= deep-links, else 5 random companies.
   // Runs once: on later mounts chartSelected is already set, so this is a no-op.
   useEffect(() => {
     if (chartSelected !== null || !state.loaded) return;
     if (Object.keys(state.companies).length === 0) return;
-    const param = new URLSearchParams(window.location.search).get('company');
-    const fromUrl = (param ? param.split(',') : []).filter(id => state.companies[id]);
+    const params = new URLSearchParams(window.location.search);
+    const companyParam = params.get('company');
+    const rangeParam = parseChartRange(params.get('range'));
+    if (companyParam || rangeParam) {
+      shouldSyncUrl.current = true;
+    }
+    if (rangeParam) {
+      setRange(rangeParam);
+    }
+    const fromUrl = (companyParam ? companyParam.split(',') : []).filter(id => state.companies[id]);
     setChartSelected(
       fromUrl.length ? fromUrl.slice(0, MAX_LINES) : randomIds(state.companies, SEED_LINES),
     );
-  }, [state.loaded, state.companies, chartSelected, setChartSelected]);
+  }, [state.loaded, state.companies, chartSelected, setChartSelected, setRange]);
+
+  // Sync URL cleanly when selection or range changes so copying the URL shares exact state.
+  useEffect(() => {
+    if (chartSelected === null || !shouldSyncUrl.current) return;
+    const nextUrl = buildChartRelativeUrl(selected, range);
+    const currentUrl = window.location.pathname + window.location.search;
+    if (currentUrl !== nextUrl) {
+      window.history.replaceState(window.history.state, '', nextUrl);
+    }
+  }, [chartSelected, selected, range]);
 
   // A range is available once we have history at least as old as its window.
   const spanDays = earliest ? (Date.now() - earliest) / DAY : 0;
   const rangeAvailable = (r: RangeKey) =>
     r === '1D' || r === 'ALL' || (earliest != null && spanDays >= RANGE_DAYS[r]);
 
-  // If the active range becomes unavailable (shouldn't happen), fall back to 1D.
+  // If the active range becomes unavailable once earliest snapshot resolves, fall back to 1D.
   useEffect(() => {
-    if (!rangeAvailable(range)) setRange('1D');
+    if (earliest != null && !rangeAvailable(range)) setRange('1D');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [earliest]);
 
@@ -76,15 +112,67 @@ export function ChartScreen({ state }: { state: StoreState }) {
       .slice(0, 8);
   }, [query, state.companies, selected]);
 
+  const periodDeltas = useMemo(() => {
+    const out: Record<string, number | null> = {};
+    const allPts = series.flatMap(s => s.points);
+    if (allPts.length === 0) return out;
+    const now = Date.now();
+    const minT = Math.min(...allPts.map(p => p.t));
+    const startTs = shownRange === 'ALL' ? minT : Math.max(minT, now - RANGE_DAYS[shownRange] * DAY);
+    for (const s of series) {
+      out[s.companyId] = computeWindowDelta(s.points, startTs);
+    }
+    return out;
+  }, [series, shownRange]);
+
   const add = (id: string) => {
     if (selected.length >= MAX_LINES || selected.includes(id)) return;
+    shouldSyncUrl.current = true;
     setChartSelected([...selected, id]);
     setQuery('');
   };
-  const remove = (id: string) => setChartSelected(selected.filter(s => s !== id));
+  const remove = (id: string) => {
+    shouldSyncUrl.current = true;
+    setChartSelected(selected.filter(s => s !== id));
+  };
   // Always a full fresh five, whatever is on the board now, and never the ones
   // already showing — a reroll that repeats itself doesn't look like a reroll.
-  const shuffle = () => setChartSelected(randomIds(state.companies, SEED_LINES, selected));
+  const shuffle = () => {
+    shouldSyncUrl.current = true;
+    setChartSelected(randomIds(state.companies, SEED_LINES, selected));
+  };
+  const applyPreset = (ids: string[]) => {
+    if (ids.length === 0) return;
+    shouldSyncUrl.current = true;
+    setChartSelected(ids.slice(0, MAX_LINES));
+  };
+  const selectRange = (r: RangeKey) => {
+    shouldSyncUrl.current = true;
+    setRange(r);
+  };
+  const copyShareLink = async () => {
+    const url = buildChartShareUrl(window.location.origin, selected, range);
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    } catch {
+      // Clipboard API may be restricted in non-secure contexts; still confirm action.
+    }
+    setCopied(true);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopied(false), 1800);
+  };
 
   return (
     <div className="chart-screen">
@@ -114,69 +202,108 @@ export function ChartScreen({ state }: { state: StoreState }) {
                 aria-selected={range === r}
                 disabled={!rangeAvailable(r)}
                 title={undefined}
-                onClick={() => setRange(r)}
+                onClick={() => selectRange(r)}
               >
                 {r}
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            className={`${styles.copyBtn} ${copied ? styles.copyBtnCopied : ''}`}
+            disabled={selected.length === 0}
+            onClick={copyShareLink}
+          >
+            {copied ? (
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : (
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6.8 9.2L9.2 6.8M5.6 10.4L4.2 11.8a2 2 0 1 1-2.8-2.8l2.2-2.2a2 2 0 0 1 2.8 0M10.4 5.6l1.4-1.4a2 2 0 1 1 2.8 2.8l-2.2 2.2a2 2 0 0 1-2.8 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+            <span>{copied ? 'Copied' : 'Copy link'}</span>
+          </button>
         </footer>
       </section>
 
-      <aside className="card watchlist" aria-label="Watchlist">
-        <div className="whead">
-          <h3>Watchlist</h3>
-          <button className="chip wshuffle" onClick={shuffle} disabled={!state.loaded}>
-            Shuffle
-          </button>
-        </div>
-        {selected.map(id => {
-          const c = state.companies[id];
-          if (!c) return null;
-          return (
-            <div className="wrow" key={id}>
-              <span className="wswatch" style={{ background: lineColor(id) }} aria-hidden />
-              <Logo company={c} size={24} />
-              <div className="wmeta">
-                <div className="wname">{c.name}</div>
-                <div className="wsector">{c.sectors.map(s => sectorLabel[s] ?? s).slice(0, 1).join('')}</div>
-              </div>
-              <div className="wval">
-                <div className="welo" aria-label="Aura">{c.elo.toFixed(0)}</div>
-                <TrendArrow value={c.delta24h} />
-              </div>
-              <button className="wremove" aria-label={`Remove ${c.name}`} onClick={() => remove(id)}>×</button>
-            </div>
-          );
-        })}
+      <div className={styles.sidebar}>
+        <ChartPresets
+          companies={state.companies}
+          selectedIds={selected}
+          loaded={state.loaded}
+          onSelect={applyPreset}
+        />
 
-        {selected.length < MAX_LINES ? (
-          <div className="wadd">
-            <input
-              className="wadd-input"
-              placeholder="+ Add company"
-              value={query}
-              onChange={e => setQuery(e.target.value)}
-              aria-label="Add a company to the chart"
-            />
-            {matches.length > 0 && (
-              <ul className="wadd-list">
-                {matches.map(c => (
-                  <li key={c.id}>
-                    <button onClick={() => add(c.id)}>
-                      <Logo company={c} size={18} />
-                      <span>{c.name}</span>
-                      <span className="wadd-elo" aria-label="Aura">{c.elo.toFixed(0)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
+        <aside className="card watchlist" aria-label="Watchlist">
+          <div className="whead">
+            <h3>Watchlist</h3>
+            <button className="chip wshuffle" onClick={shuffle} disabled={!state.loaded}>
+              Shuffle
+            </button>
           </div>
-        ) : (
-          <div className="wadd-max">Comparing {MAX_LINES} — remove one to add another</div>
-        )}
-      </aside>
+          {selected.map(id => {
+            const c = state.companies[id];
+            if (!c) return null;
+            const periodDelta = periodDeltas[id] ?? null;
+            const deltaRounded = periodDelta !== null ? Math.round(periodDelta) : null;
+            return (
+              <div className="wrow" key={id}>
+                <span className="wswatch" style={{ background: lineColor(id) }} aria-hidden />
+                <Logo company={c} size={24} />
+                <div className="wmeta">
+                  <div className="wname">{c.name}</div>
+                  <div className="wsector">{c.sectors.map(s => sectorLabel[s] ?? s).slice(0, 1).join('')}</div>
+                </div>
+                <div className="wval">
+                  <div className="welo" aria-label="Aura">{c.elo.toFixed(0)}</div>
+                  {deltaRounded !== null ? (
+                    <span
+                      className={`${styles.periodDelta} ${deltaRounded > 0 ? styles.deltaUp : deltaRounded < 0 ? styles.deltaDown : styles.deltaFlat}`}
+                      title={`Aura change over ${shownRange}`}
+                      data-testid="period-delta"
+                    >
+                      <span>{formatPeriodDelta(periodDelta!)}</span>
+                      <span className={styles.deltaRange}>{shownRange}</span>
+                    </span>
+                  ) : (
+                    <TrendArrow value={c.delta24h} />
+                  )}
+                </div>
+                <button className="wremove" aria-label={`Remove ${c.name}`} onClick={() => remove(id)}>×</button>
+              </div>
+            );
+          })}
+
+          {selected.length < MAX_LINES ? (
+            <div className="wadd">
+              <input
+                className="wadd-input"
+                placeholder="+ Add company"
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+                aria-label="Add a company to the chart"
+              />
+              {matches.length > 0 && (
+                <ul className="wadd-list">
+                  {matches.map(c => (
+                    <li key={c.id}>
+                      <button onClick={() => add(c.id)}>
+                        <Logo company={c} size={18} />
+                        <span>{c.name}</span>
+                        <span className="wadd-elo" aria-label="Aura">{c.elo.toFixed(0)}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ) : (
+            <div className="wadd-max">Comparing {MAX_LINES} — remove one to add another</div>
+          )}
+        </aside>
+      </div>
     </div>
   );
 }
