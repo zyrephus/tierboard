@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useCallback } from 'react';
+import { useMemo, useState, useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useShell } from '@/components/Shell';
 import { useSectors } from '@/lib/sectors-context';
@@ -80,6 +80,15 @@ export function PulseScreen() {
   const { state } = useShell();
   const sectors = useSectors();
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const digest = useMemo(
     () =>
@@ -92,9 +101,17 @@ export function PulseScreen() {
 
   const handleCopyDigest = useCallback(async () => {
     const text = formatPulseBrief(digest);
+    let copiedOk = false;
     try {
-      await navigator.clipboard.writeText(text);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copiedOk = true;
+      }
     } catch {
+      copiedOk = false;
+    }
+
+    if (!copiedOk) {
       // Fallback for restricted clipboard environments
       const area = document.createElement('textarea');
       area.value = text;
@@ -103,14 +120,23 @@ export function PulseScreen() {
       document.body.appendChild(area);
       area.select();
       try {
-        document.execCommand('copy');
+        copiedOk = document.execCommand('copy');
       } catch {
-        // Ignore if unavailable
+        copiedOk = false;
       }
       document.body.removeChild(area);
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
+
+    if (copiedOk) {
+      setCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        copyTimerRef.current = null;
+        setCopied(false);
+      }, 2200);
+    }
   }, [digest]);
 
   if (!state.loaded) {
