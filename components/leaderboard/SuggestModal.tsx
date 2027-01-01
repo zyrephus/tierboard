@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import { SECTORS } from '@/lib/data';
 
 type ModalMode = 'missing_company' | 'tag_edit';
@@ -11,17 +11,72 @@ interface Props {
   onClose: () => void;
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function SuggestModal({ mode, onClose }: Props) {
   const [companyName, setCompanyName] = useState('');
   const [tagline, setTagline] = useState('');
   const [sectors, setSectors] = useState<string[]>([]);
   const [tagAction, setTagAction] = useState<'add' | 'remove'>('add');
   const [status, setStatus] = useState<Status>('idle');
+  const modalRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+
+  const titleId = useId();
+  const nameId = useId();
+  const taglineId = useId();
+  const actionLabelId = useId();
+  const sectorsLabelId = useId();
 
   useEffect(() => {
+    previouslyFocusedRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     nameRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+
+    return () => {
+      const prev = previouslyFocusedRef.current;
+      if (prev && prev.isConnected) {
+        prev.focus();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = Array.from(
+          modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter(el => el.offsetParent !== null);
+
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+
+        if (e.shiftKey) {
+          if (active === first || !modalRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (active === last || !modalRef.current.contains(active)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
@@ -62,28 +117,35 @@ export function SuggestModal({ mode, onClose }: Props) {
 
   return (
     <div className="modal-overlay" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="modal" role="dialog" aria-modal="true" aria-label={title}>
+      <div
+        ref={modalRef}
+        className="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+      >
         <div className="modal-header">
           <div className="modal-title-group">
             <span className="modal-eyebrow">{isNew ? 'MISSING COMPANY' : 'TAG CORRECTION'}</span>
-            <h2 className="modal-title">{title}</h2>
+            <h2 id={titleId} className="modal-title">{title}</h2>
           </div>
-          <button className="modal-close" onClick={onClose} aria-label="Close">×</button>
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Close">×</button>
         </div>
 
         {status === 'success' ? (
           <div className="modal-success">
             <div className="modal-success-icon">✓</div>
             <p>Thanks — we'll review your suggestion.</p>
-            <button className="modal-btn-primary" onClick={onClose}>Done</button>
+            <button type="button" className="modal-btn-primary" onClick={onClose}>Done</button>
           </div>
         ) : (
           <form onSubmit={submit} className="modal-form">
             <div className="modal-field">
-              <label className="modal-label">
+              <label htmlFor={nameId} className="modal-label">
                 {isNew ? 'Company name' : 'Company name'}
               </label>
               <input
+                id={nameId}
                 ref={nameRef}
                 className="modal-input"
                 type="text"
@@ -97,8 +159,11 @@ export function SuggestModal({ mode, onClose }: Props) {
 
             {isNew && (
               <div className="modal-field">
-                <label className="modal-label">Tagline <span className="modal-optional">(optional)</span></label>
+                <label htmlFor={taglineId} className="modal-label">
+                  Tagline <span className="modal-optional">(optional)</span>
+                </label>
                 <input
+                  id={taglineId}
                   className="modal-input"
                   type="text"
                   placeholder="One-line description"
@@ -111,8 +176,8 @@ export function SuggestModal({ mode, onClose }: Props) {
 
             {!isNew && (
               <div className="modal-field">
-                <label className="modal-label">Action</label>
-                <div className="modal-radio-group">
+                <span id={actionLabelId} className="modal-label">Action</span>
+                <div className="modal-radio-group" role="radiogroup" aria-labelledby={actionLabelId}>
                   <label className="modal-radio">
                     <input
                       type="radio"
@@ -138,22 +203,26 @@ export function SuggestModal({ mode, onClose }: Props) {
             )}
 
             <div className="modal-field">
-              <label className="modal-label">
+              <span id={sectorsLabelId} className="modal-label">
                 {isNew ? 'Sectors' : `Sectors to ${tagAction}`}
                 <span className="modal-optional"> · up to 4</span>
-              </label>
-              <div className="modal-sector-grid">
-                {SECTORS.map(s => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className={`modal-sector-chip ${sectors.includes(s.id) ? 'selected' : ''}`}
-                    style={sectors.includes(s.id) ? { background: s.tint, color: s.fg, borderColor: s.fg } : undefined}
-                    onClick={() => toggleSector(s.id)}
-                  >
-                    {s.label}
-                  </button>
-                ))}
+              </span>
+              <div className="modal-sector-grid" role="group" aria-labelledby={sectorsLabelId}>
+                {SECTORS.map(s => {
+                  const pressed = sectors.includes(s.id);
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      aria-pressed={pressed}
+                      className={`modal-sector-chip ${pressed ? 'selected' : ''}`}
+                      style={pressed ? { background: s.tint, color: s.fg, borderColor: s.fg } : undefined}
+                      onClick={() => toggleSector(s.id)}
+                    >
+                      {s.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
