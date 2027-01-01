@@ -189,6 +189,7 @@ export function DevelopersScreen() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ExplorerResult | null>(null);
   const copyTimerRef = useRef<number | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   const snippet = useMemo(
     () => buildSnippet(lang, selectedPreset.path),
@@ -196,14 +197,21 @@ export function DevelopersScreen() {
   );
 
   const runExplorer = useCallback(async (preset: ExplorerPreset) => {
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     setLoading(true);
     const started = performance.now();
     try {
       const res = await fetch(preset.path, {
         headers: { Accept: 'application/json' },
+        signal: controller.signal,
       });
+      if (abortControllerRef.current !== controller) return;
       const latencyMs = Math.max(1, Math.round(performance.now() - started));
       const text = await res.text();
+      if (abortControllerRef.current !== controller) return;
       let formatted = text;
       try {
         formatted = JSON.stringify(JSON.parse(text), null, 2);
@@ -220,6 +228,14 @@ export function DevelopersScreen() {
         ok: res.ok,
       });
     } catch (err) {
+      if (
+        controller.signal.aborted ||
+        (err instanceof DOMException && err.name === 'AbortError') ||
+        (err instanceof Error && err.name === 'AbortError')
+      ) {
+        return;
+      }
+      if (abortControllerRef.current !== controller) return;
       const latencyMs = Math.max(1, Math.round(performance.now() - started));
       setResult({
         status: 0,
@@ -240,12 +256,16 @@ export function DevelopersScreen() {
         ok: false,
       });
     } finally {
-      setLoading(false);
+      if (abortControllerRef.current === controller) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     return () => {
+      abortControllerRef.current?.abort();
+      abortControllerRef.current = null;
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
       }
@@ -258,16 +278,39 @@ export function DevelopersScreen() {
   };
 
   const handleCopy = async () => {
+    let didCopy = false;
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(snippet);
+        didCopy = true;
       }
     } catch {
-      // Clipboard may be unavailable in restricted contexts; still reflect copy feedback
+      didCopy = false;
     }
-    setCopied(true);
-    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800);
+
+    if (!didCopy && typeof document !== 'undefined') {
+      const area = document.createElement('textarea');
+      area.value = snippet;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        didCopy = document.execCommand('copy');
+      } catch {
+        didCopy = false;
+      }
+      document.body.removeChild(area);
+    }
+
+    if (didCopy) {
+      setCopied(true);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        copyTimerRef.current = null;
+        setCopied(false);
+      }, 1800);
+    }
   };
 
   return (
