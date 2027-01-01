@@ -1,0 +1,1251 @@
+/* ── Simulator Editorial Lab Layout ──────────────────────────────────── */
+.page {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 4px 0 48px;
+  min-width: 0;
+}
+
+.backRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 120ms;
+}
+
+.backLink:hover {
+  color: var(--text);
+}
+
+.backSep {
+  color: var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* ── Masthead ────────────────────────────────────────────────────────── */
+.masthead {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin: 0 0 8px;
+}
+
+.headline {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+
+.lede {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 68ch;
+  margin: 0 0 18px;
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tocLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: border-color 120ms, color 120ms, background 120ms;
+}
+
+.tocLink:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+.tocNum {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ── Numbered Hairline Sections ──────────────────────────────────────── */
+.section {
+  padding: 0 0 36px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 72px;
+  min-width: 0;
+}
+
+.section:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.sectionHeadingGroup {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.sectionNum {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.sectionTitle {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.sectionDesc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.formulaPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Elevated Lab Surface ────────────────────────────────────────────── */
+.panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.panelStack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.subPanel {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.subHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.subTitle {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.subHint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Controls, Pills, Buttons ────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pillGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.pill {
+  padding: 5px 11px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: border-color 120ms, color 120ms, background 120ms;
+}
+
+.pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+.pillActive {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.pillActive:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.segBtn {
+  border: 0;
+  background: transparent;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: background 120ms, color 120ms;
+}
+
+.segBtn:hover {
+  color: var(--text);
+}
+
+.segBtnActive {
+  background: var(--bg-elev);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--border);
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--text);
+  border: 1px solid var(--text);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--bg);
+  transition: opacity 120ms;
+}
+
+.primaryBtn:hover {
+  opacity: 0.86;
+}
+
+.ghostBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: border-color 120ms, color 120ms, background 120ms;
+}
+
+.ghostBtn:hover {
+  border-color: var(--accent-soft);
+  color: var(--text);
+  background: var(--accent-bg);
+}
+
+.pill:focus-visible,
+.segBtn:focus-visible,
+.primaryBtn:focus-visible,
+.ghostBtn:focus-visible,
+.matrixCellBtn:focus-visible,
+.selectInput:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.presetCaption {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding: 9px 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.presetCaptionText {
+  margin: 0;
+}
+
+/* ── Section 01: BT MM Solver Grid ───────────────────────────────────── */
+.btGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.matrixScroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elev);
+}
+
+.matrixTable {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.matrixTable th,
+.matrixTable td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 0;
+  text-align: center;
+}
+
+.matrixTable tr:last-child th,
+.matrixTable tr:last-child td {
+  border-bottom: 0;
+}
+
+.matrixTable th:last-child,
+.matrixTable td:last-child {
+  border-right: 0;
+}
+
+.matrixCorner {
+  padding: 8px 10px !important;
+  text-align: left !important;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: var(--bg-soft);
+  white-space: nowrap;
+}
+
+.matrixColHead {
+  padding: 8px 6px !important;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: var(--bg-soft);
+  min-width: 54px;
+}
+
+.matrixRowHead {
+  padding: 6px 10px !important;
+  text-align: left !important;
+  background: var(--bg-soft);
+  white-space: nowrap;
+}
+
+.teamLabelInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.teamSwatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.matrixDiag {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--bg-soft),
+    var(--bg-soft) 4px,
+    var(--bg-elev) 4px,
+    var(--bg-elev) 8px
+  );
+  color: var(--text-dim);
+  font-size: 11px;
+  height: 40px;
+}
+
+.matrixCellBtn {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  transition: background 100ms, color 100ms;
+}
+
+.matrixCellBtn:hover {
+  background: var(--accent-bg) !important;
+  color: var(--accent-text);
+}
+
+.matrixCellWin {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.matrixCellLoss {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.matrixCellEven {
+  background: var(--bg-elev);
+  color: var(--text-muted);
+}
+
+.matrixCellZero {
+  background: var(--bg-elev);
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.matrixCellSub {
+  font-size: 9px;
+  font-weight: 500;
+  opacity: 0.7;
+  line-height: 1;
+}
+
+/* ── Telemetry Strip & Standings Table ───────────────────────────────── */
+.telemetryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.telemetryCell {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.telemetryVal {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.telemetryLabel {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.standingsList {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-elev);
+}
+
+.standingsHead,
+.standingsRow {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 54px 58px 74px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.standingsHead {
+  height: 32px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.standingsRow {
+  min-height: 41px;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.standingsRow:last-child {
+  border-bottom: 0;
+}
+
+.rankMono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.teamCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 0;
+}
+
+.auraBarTrack {
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.auraBarFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 180ms ease-out;
+}
+
+.rightMono {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.auraStrong {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── SVG Figures ─────────────────────────────────────────────────────── */
+.svgWrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.svgChart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svgGrid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.svgBaseline {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.svgAxisLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--text-dim);
+}
+
+.svgDataLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.legendRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Section 02: Order-Independence Proof ────────────────────────────── */
+.proofKpiGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kpiCard {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kpiCardPass {
+  background: var(--green-bg);
+  border-color: oklch(0.84 0.08 145);
+}
+
+.kpiCardChurn {
+  background: var(--red-bg);
+  border-color: oklch(0.86 0.07 25);
+}
+
+.kpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kpiTitle {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.badgePass,
+.badgeChurn,
+.badgeNeutral {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.badgePass {
+  background: var(--bg-elev);
+  color: var(--green);
+  border: 1px solid oklch(0.82 0.09 145);
+}
+
+.badgeChurn {
+  background: var(--bg-elev);
+  color: var(--red);
+  border: 1px solid oklch(0.84 0.08 25);
+}
+
+.badgeNeutral {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-soft);
+}
+
+.kpiNumbers {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.kpiBig {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiBigPass {
+  color: var(--green);
+}
+
+.kpiBigChurn {
+  color: var(--red);
+}
+
+.kpiMeta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.proofPlotsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rankPlotBox {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 14px 10px;
+  background: var(--bg-elev);
+  min-width: 0;
+}
+
+.rankRow {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 68px;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rankRow:last-child {
+  border-bottom: 0;
+}
+
+.rankTeamName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rankSpreadTag {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rankSpreadZero {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.rankSpreadPos {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.rankAxisRow {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 68px;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.rankAxisTicks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  padding: 0 6px;
+}
+
+/* ── Section 03: Recency Decay Explorer ──────────────────────────────── */
+.recencyControls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sliderLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.rangeInput {
+  flex: 1 1 220px;
+  min-width: 160px;
+  accent-color: var(--accent);
+  height: 6px;
+  cursor: pointer;
+}
+
+.recencyStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.statCard {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.statCardAccent {
+  background: var(--accent-bg);
+  border-color: var(--accent-soft);
+}
+
+.statValue {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.statValueAccent {
+  color: var(--accent-text);
+}
+
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+
+.callout {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.calloutTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.monoInline {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ── Section 04: Live Matchup Odds Calculator ────────────────────────── */
+.oddsPickerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.pickerField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pickerLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.selectInput {
+  width: 100%;
+  padding: 9px 11px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.swapBtn {
+  height: 38px;
+  padding: 0 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: border-color 120ms, color 120ms, background 120ms;
+}
+
+.swapBtn:hover {
+  border-color: var(--accent-soft);
+  background: var(--accent-bg);
+  color: var(--accent-text);
+}
+
+.matchupCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.companySummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.companyLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.companyMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.companyNameLink {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.companyNameLink:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.companySub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.companyRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.companyAura {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.probBarWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.probBarLabels {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.probSideA,
+.probSideB {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.probPct {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.probPctA {
+  color: var(--accent-text);
+}
+
+.probPctB {
+  color: var(--text);
+}
+
+.probName {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.probBarTrack {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.probBarFillA {
+  background: var(--accent);
+  height: 100%;
+  transition: width 200ms ease-out;
+}
+
+.probBarFillB {
+  background: oklch(0.84 0.015 290);
+  height: 100%;
+  transition: width 200ms ease-out;
+}
+
+.oddsMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.upsetBadgeHigh {
+  color: var(--amber);
+}
+
+.upsetBadgeMed {
+  color: var(--accent-text);
+}
+
+.upsetBadgeLow {
+  color: var(--green);
+}
+
+.loadingBox {
+  padding: 28px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+}
+
+/* ── Responsive Breakpoints ──────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .btGrid,
+  .proofKpiGrid,
+  .proofPlotsGrid,
+  .matchupCards {
+    grid-template-columns: 1fr;
+  }
+
+  .telemetryGrid,
+  .recencyStats,
+  .oddsMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .headline {
+    font-size: 23px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .section {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+  }
+
+  .formulaPill {
+    font-size: 11px;
+    white-space: normal;
+  }
+
+  .oddsPickerRow {
+    grid-template-columns: 1fr;
+  }
+
+  .swapBtn {
+    width: 100%;
+  }
+
+  .standingsHead,
+  .standingsRow {
+    grid-template-columns: 26px minmax(0, 1fr) 46px 50px 64px;
+    gap: 5px;
+    padding: 0 9px;
+  }
+
+  .rankRow,
+  .rankAxisRow {
+    grid-template-columns: 64px minmax(0, 1fr) 58px;
+    gap: 6px;
+  }
+
+  .probPct {
+    font-size: 17px;
+  }
+}
