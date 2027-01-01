@@ -216,6 +216,37 @@ export function createVoteDeck(
 }
 
 /**
+ * Build a pre-queued vote deck seeded with a specific company on the left
+ * against an ELO-matched challenger on the right, keeping all visible slots
+ * (active pair + both queues) strictly unique.
+ */
+export function createSeededVoteDeck(
+  companyId: string,
+  pickers: DeckPickers,
+  options?: {
+    exclude?: Iterable<string | null | undefined>;
+    queueSize?: number;
+  },
+): VoteDeck | null {
+  if (!companyId) return null;
+  const hardExclude = new Set<string>([companyId]);
+  if (options?.exclude) {
+    for (const id of options.exclude) {
+      if (id) hardExclude.add(id);
+    }
+  }
+
+  const challengerId = pickers.pickOne(companyId, hardExclude);
+  if (!challengerId || challengerId === companyId) return null;
+
+  return createVoteDeck(pickers, {
+    initialPair: [companyId, challengerId],
+    exclude: options?.exclude,
+    queueSize: options?.queueSize,
+  });
+}
+
+/**
  * Promote both sides forward from their pre-queued stacks (used on Skip and champion retirement).
  */
 function promoteBothSides(

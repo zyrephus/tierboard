@@ -10,7 +10,7 @@ import type {
   EmployeeBand,
   WorkPolicy,
 } from './types';
-import { createVoteDeck, getDeckVisibleIds } from './gauntlet';
+import { createVoteDeck, createSeededVoteDeck, getDeckVisibleIds } from './gauntlet';
 import type { DeckPickers, VoteDeck, VoteSource } from './gauntlet';
 import { preloadLogoPalette } from './useLogoPalette';
 
@@ -346,7 +346,18 @@ export function useStore() {
 
       // Pick the opening matchup + 2 pre-queued stacked cards per side so all
       // 6 logos and brand palettes join the priority preload before first paint.
-      const initialDeck = createVoteDeck(createStoreDeckPickers(base, 'all'));
+      // Honor /?company=<id> deep-links on initial load so the seeded matchup is
+      // preloaded directly with zero flash.
+      const requestedCompanyId =
+        typeof window !== 'undefined' && window.location.pathname === '/'
+          ? new URLSearchParams(window.location.search).get('company')?.trim() || null
+          : null;
+      const storePickers = createStoreDeckPickers(base, 'all');
+      const seededDeck =
+        requestedCompanyId && base.companies[requestedCompanyId]
+          ? createSeededVoteDeck(requestedCompanyId, storePickers)
+          : null;
+      const initialDeck = seededDeck ?? createVoteDeck(storePickers);
       const initialPair = initialDeck?.active ?? pickFreshPair(base, 'all');
 
       // Preload only what the user sees first — the top 20 rows + all visible

@@ -727,26 +727,42 @@ button.cc-card:focus-visible {
 }
 
 .vote-footer {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
-  padding: 14px 18px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 16px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
 }
-.vote-result { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); min-height: 20px; }
-.result-line { display: inline-flex; align-items: center; gap: 8px; animation: result-in .25s ease-out; }
-.result-arrow { color: var(--green); font-weight: 600; }
+.vote-result {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
+  min-height: 22px; min-width: 0; flex: 1;
+  display: flex; align-items: center; justify-content: flex-end; text-align: right;
+}
+.result-line {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%;
+  white-space: nowrap; animation: result-in .22s ease-out;
+}
+.result-winner {
+  color: var(--text); font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.result-arrow { color: var(--green); font-weight: 600; flex-shrink: 0; }
+.result-upset-bolt { color: var(--amber); font-weight: 700; flex-shrink: 0; }
 .result-delta { color: var(--green); font-weight: 500; }
 .result-delta.down { color: var(--red); }
-.result-sep { color: var(--text-dim); margin: 0 2px; }
-.result-upset { margin-left: 6px; background: var(--amber); color: white; padding: 1px 6px; border-radius: 3px; font-size: 9px; letter-spacing: 0.08em; font-weight: 600; }
-.footer-keys { display: flex; align-items: center; gap: 16px; }
-.key-hint { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.result-sep { color: var(--text-dim); flex-shrink: 0; }
+.result-consensus { color: var(--text-dim); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.result-upset {
+  flex-shrink: 0;
+  background: oklch(0.955 0.055 75); color: oklch(0.45 0.14 60);
+  border: 1px solid oklch(0.86 0.085 70);
+  padding: 1px 6px; border-radius: 4px;
+  font-size: 9.5px; letter-spacing: 0.06em; font-weight: 600; text-transform: uppercase;
+}
 
-/* Lift-on-hover shared by the vote-screen chips: company links and footer key hints. */
-.company-link, .key-hint kbd, .key-hint { transition: all .15s cubic-bezier(.3,.7,.4,1); }
-.company-link:hover, .key-hint:hover kbd {
+/* Lift-on-hover for company page links */
+.company-link { transition: all .15s cubic-bezier(.3,.7,.4,1); }
+.company-link:hover {
   color: var(--text); border-color: var(--accent-soft); transform: translateY(-2px);
   box-shadow: 0 12px 32px rgba(0,0,0,.06), 0 2px 6px rgba(0,0,0,.04);
 }
-.key-hint:hover { color: var(--text-muted); }
 @keyframes result-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ── Status bar ─────────────────────────────────────────────────────── */
@@ -1063,8 +1079,21 @@ button.cc-card:focus-visible {
   .cc-content { padding: 16px 16px 14px; gap: 11px; }
   .cc-name { font-size: 19px; }
 
-  /* Vote footer hidden on mobile */
-  .vote-footer { display: none; }
+  /* Tactile keycaps + result indicator stack cleanly on mobile */
+  .vote-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+  .vote-result {
+    justify-content: center;
+    text-align: center;
+    min-height: 0;
+  }
+  .vote-result:empty {
+    display: none;
+  }
 
   /* Leaderboard (mobile): viewport-locked like desktop so the footer/buttons stay
      visible without scrolling the whole page. The topbar row is `auto` so the

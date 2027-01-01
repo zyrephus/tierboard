@@ -8,6 +8,7 @@ import { SectorsProvider } from '@/lib/sectors-context';
 import { CohortPicker } from './CohortPicker';
 import {
   createVoteDeck,
+  createSeededVoteDeck,
   promoteVoteDeckOnPick,
   promoteVoteDeckOnSkip,
   skipGauntlet,
@@ -28,6 +29,7 @@ interface ShellValue {
   voteDeck: VoteDeck | null;
   nextVotePair: () => void;
   onVotePick: (winnerId: string) => void;
+  seedVoteCompany: (companyId: string) => boolean;
   gauntlet: GauntletState;
   chartSelected: string[] | null;
   setChartSelected: (ids: string[]) => void;
@@ -92,6 +94,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   const markLeaderboardRevealed = useCallback(() => setLeaderboardRevealed(true), []);
 
+  // Seed a fresh 6-unique-card deck with `companyId` on the left vs. an ELO-matched
+  // challenger on the right (used for /?company=<id> deep-links).
+  const seedVoteCompany = useCallback((companyId: string): boolean => {
+    if (!state.companies[companyId]) return false;
+    const pickers = createStoreDeckPickers(state, cohort, seenRef.current);
+    const deck =
+      createSeededVoteDeck(companyId, pickers) ??
+      createSeededVoteDeck(companyId, createStoreDeckPickers(state, cohort));
+    if (!deck) return false;
+    setGauntlet({ championId: null, streak: 0 });
+    seenRef.current = [deck.active[0], deck.active[1]];
+    setVoteDeck(deck);
+    void preloadDeckVisuals(state.companies, deck);
+    return true;
+  }, [state, cohort]);
+
   // Called by VoteScreen after a pick — advances gauntlet then promotes the losing side's deck
   // (or both sides when the reigning champion retires at STREAK_CAP).
   const onVotePick = useCallback((winnerId: string) => {
@@ -154,7 +172,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <SectorsProvider sectors={state.sectors}>
     <ShellContext.Provider value={{
       state, vote, cohort,
-      votePair, voteDeck, nextVotePair, onVotePick, gauntlet,
+      votePair, voteDeck, nextVotePair, onVotePick, seedVoteCompany, gauntlet,
       chartSelected, setChartSelected,
       chartRange, setChartRange,
       leaderboardRevealed, markLeaderboardRevealed,
